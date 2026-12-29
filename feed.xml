@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>cysekeen 的笔记本</title>
+    <link>https://cysekeen.github.io/</link>
+    <description>CSAPP、Pwn 与 AI 使用心得学习笔记</description>
+    <language>zh-CN</language>
+    <lastBuildDate>2026-12-29T00:00:00+08:00</lastBuildDate>
+    <item>
+      <title>提示词越乱反而越好？拆解 xQc 的「咆哮编程」与那条 B 站视频后，我重新理解了提示词</title>
+      <link>https://cysekeen.github.io/posts/xqc-messy-prompts/</link>
+      <guid>https://cysekeen.github.io/posts/xqc-messy-prompts/</guid>
+      <pubDate>2026-12-29T08:00:00+08:00</pubDate>
+      <description>从 B 站视频 BV1mDUPzeEv3 出发，对照 xQc 连线原声英文逐字稿、13.8 小时原片片段标注研究与 6 篇提示词文献，用大白话拆清：为什么一句话提示词容易平庸、乱话里真正起作用的是什么、怎样把这套方法搬进 Pwn 与 AI 学习工作流。</description>
+    </item>
+  </channel>
+</rss>
