@@ -54,15 +54,368 @@
     </section>
 
     <div class="section-bar">
-      <h2>全部文章 <span class="count-pill" id="postCount">1</span></h2>
+      <h2>全部文章 <span class="count-pill" id="postCount">2</span></h2>
       <span class="muted" style="color:var(--muted);font-size:13px">按日期更新 · 支持标签筛选与关键词搜索</span>
     </div>
     <div class="filter-bar">
       <input type="search" class="search-input" id="postSearch" placeholder="搜索标题、内容或关键词（如 熵、Swarm、论文）…" aria-label="搜索文章">
-      <div class="tag-filters"><button type="button" class="tag-btn active" data-tag="all">全部</button><button type="button" class="tag-btn" data-tag="AI提示词">AI提示词</button><button type="button" class="tag-btn" data-tag="Vibe Coding">Vibe Coding</button><button type="button" class="tag-btn" data-tag="文献考证">文献考证</button><button type="button" class="tag-btn" data-tag="工作流">工作流</button><button type="button" class="tag-btn" data-tag="AI×安全">AI×安全</button></div>
+      <div class="tag-filters"><button type="button" class="tag-btn active" data-tag="all">全部</button><button type="button" class="tag-btn" data-tag="AI提示词">AI提示词</button><button type="button" class="tag-btn" data-tag="文献考证">文献考证</button><button type="button" class="tag-btn" data-tag="AI工作流">AI工作流</button><button type="button" class="tag-btn" data-tag="实证验证">实证验证</button><button type="button" class="tag-btn" data-tag="Agent">Agent</button><button type="button" class="tag-btn" data-tag="Vibe Coding">Vibe Coding</button><button type="button" class="tag-btn" data-tag="工作流">工作流</button><button type="button" class="tag-btn" data-tag="AI×安全">AI×安全</button></div>
     </div>
 
     <section class="post-list">
+      <a class="post-card" href="posts/seven-ai-prompts-verified/index.html" data-tags="AI提示词|文献考证|AI工作流|实证验证|Agent" data-desc="把最近刷屏的 7 条极简提示词逐句对照 Lauren Tan（@poteto）的英文原帖与 pstack 开源技能源码，结合 6 篇论文与官方工程报告，查清每条为什么有效、哪里被夸大，以及普通人怎么接进工作流。" data-body="写在前面：30 秒速查表
+最近刷屏的「7 条顶级 AI 提示词」，源头是工程师 Lauren Tan（@poteto，中文圈昵称「土豆姐」） 公开发布的几条帖子、一篇长文，以及她开源的技能库 pstack。为了判断它们到底是「神级咒语」还是「管理常识换了个洋名」，我把 7 条逐句对照了她的英文原帖，把 pstack 克隆到本地读了 60 个技能的 SKILL.md 源码，并核对了相关论文、Anthropic 官方工程报告和流传数字的原始出处。
+
+一句话结论这 7 条没有一条是神奇咒语，本质上是「管理一个能力很强、但没读心术、还爱抄近路的实习生」的常识压缩包。真正值钱的是顺序：对齐目标（1–3）→ 补词汇、提目标（4–5）→ 用运行证据验收（6）→ 把规矩写进代码和测试而不是小作文（7）。照抄时最该补的保险是：目标喊得越大，越要配硬验收，否则 AI 会用投机取巧来凑够你的数字。
+
+说明一下口径：这套方法在部分整理版里被归成「4 组心法」，在清单版里拆成「7 条」。下面按 7 个可单独复制的动作 逐条拆，每条都能在原文中找到出处。
+
+
+
+#
+让 AI 做什么
+核对评级
+一句话原因与最大注意点
+
+
+
+
+1
+用自己的话复述我的目标和问题
+靠谱，成本极低
+动手前暴露理解偏差最便宜；但只帮你「看出偏差」，不保证它自动猜中你没说的前提
+
+
+2
+反过来采访我，一次问一个问题
+靠谱，但要限轮次
+能挖出隐性经验；不限次数容易问个没完，且转载常漏掉「走真实例子」这半步
+
+
+3
+别讲黑话，说人话（/bro）
+好用，场景特定
+专治多窗口并行时的阅读疲劳；过度压缩会漏风险，要指定「只给拍板所需背景」
+
+
+4
+摊牌「我缺词汇」→ 教术语再重写需求
+很有价值
+术语是需求压缩包；pstack 的 /reframe 比一句「教教我」扎实得多
+
+
+5
+提「痴人说梦」的目标（提速 100 倍）
+方向放大器，高风险
+能逼 AI 跳出小修小补；但没有测试和回滚就喊 100 倍，等于鼓励它作弊
+
+
+6
+be empirical（拿实证证明）
+性价比最高
+逼 AI 交运行输出和截图，而不是一句「修好了」；还要防假测试、假基准
+
+
+7
+规则大扫除：文字规则转成代码检查
+方向对，别删光
+证据支持精简；但准确结论是删模型自己能查的介绍，留代码里看不出的硬规矩
+
+
+
+一、研究过程：我核对了什么
+全文所有判断只依据四类能点回去核验的材料，不转述二手鸡汤：
+
+英文原帖逐字稿：Lauren Tan 在 X 上 2026 年 9–12 月的原帖与 11 月 18 日长文《Automate anything with Grok Bot》。核对发现转载最常见的走样是砍后半句和把特定条件下的经验讲成普适定律。
+pstack 仓库源码：真实位置在 github.com/cursor/plugins/tree/main/pstack（网传的 poteto/pstack 实际是 404）。本地克隆清点共 60 个技能目录。有意思的是，/in-your-own-words 和 /bro 去掉头部后正文各只有一句话，而 /reframe、/sharpen、/no-prose、/correct 则是几十行结构化流程——该短的一句到位，该严的写成检查步骤。
+学术与官方工程证据：提示词改写、多约束遵循、目标设定、奖励投机（reward hacking）、两篇专门评测 AGENTS.md 的论文，以及 Anthropic 官方削减系统提示词的报告。
+数字台账与幻灯片原图：对照了按秒级时间戳整理其公开数字的第三方台账（poteto.fyi/facts/），并直接读取性能对比幻灯片原图核对分子分母。
+
+二、第 1 条：动手前，先让 AI 复述目标
+英文原句（2026-09-29 原帖）：
+
+restate in your own words what you think my goals are and what the problem i&#x27;m trying to solve is
+
+为什么有用：Lauren 自己常先开语音随口倒 10 分钟碎片想法，再补这一句复述。看一眼 AI 复述的两三行字，就能立刻发现它理解偏没偏（比如你想让棍子甩绳子带挂坠晃，它理解成了鼠标直接转模型）——很多返工不是模型笨，而是人漏说了前提，在写代码前暴露偏差最便宜。
+文献核对：UCLA 的 Rephrase and Respond（RaR，arXiv:2311.04205） 实验证明「让模型先改写/复述问题再回答」能提升准确率。但要分清：RaR 是模型重写问题帮自己想清楚；这一条是让人看见 AI 的理解偏差。AI 复述得通顺，也可能只是把错前提复述得很顺，最后把关的还得是人。
+
+提示词卡 1 · 动手前先复述对齐复制提示词先不要修改任何文件或执行有副作用的命令。
+
+请用你自己的话简要复述：
+1. 你认为我的最终目标是什么（做成什么样）；
+2. 你认为我要解决的核心问题是什么；
+3. 你打算做的最小改动范围是什么。
+
+如果我的话里有歧义或缺关键前提（环境版本、不能动的文件、验收方式），只列出最关键的 1～3 个缺口，不要自己脑补后直接开干。等我回复「对齐」后再开始。
+三、第 2 条：反过来让 AI 采访你
+英文原句（2026-11-18 长文原句；开头的 Potato, 是 Lauren 对自己 bot 的称呼，用时删掉或换成「你」即可）：
+
+Potato, help me figure out what I haven&#x27;t told you about this process yet. Ask me questions about how I make decisions, where I get my information, how I check the work, and when you should ask me for help. Ask one question at a time, then walk me through a few examples so I can give you feedback before we automate this.
+
+为什么有用：人干活的经验大量是隐性知识——让你一口气写成需求文档你写不出来，但拿具体场景问你「遇到这种情况你怎么办」，你立刻能答。让 AI 提问，比逼自己写长文档省力。
+两个核对发现：① 不少转载漏掉了原句末尾的 「走几个真实例子让我给反馈，然后再自动化」。只问抽象问题容易聊空，走真实例子才能验证 AI 理解的规则和你的真实判断对不对得上。② 它和流行的 /grill-me（拷问需求）技能同源，最大的坑是不设刹车被问烦，所以必须限轮次、让它附推荐答案。
+
+提示词卡 2 · 反向采访（带刹车与推荐答案）复制提示词我有一个大概想法但细节没想清楚，请你来采访我，帮我理清。
+
+规则：
+1. 围绕「我怎么判断好坏、信息从哪来、什么边界不能碰、何时必须问我」，每次只问 1 个最关键的问题；
+2. 每个问题附上你推荐的默认答案（一句话理由），我同意就说「按推荐」；
+3. 最多问 5 轮。第 5 轮后（或我说「够了」），拿 2 个具体例子说明你会怎么处理，让我确认你没理解歪；
+4. 我确认后，把目标和验收标准整理成简短清单，我确认前不要写代码。
+四、第 3 条：让 AI 说人话（/bro）
+英文原句（pstack 里 /bro 技能的正文，就这一句）：
+
+Restate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.
+
+为什么存在：Lauren 同时开 16 个 agent 窗口并行，切回来根本读不动每个窗口甩出的长篇术语汇报，所以她最常用的提示词变成了下面这句。它的本质就是「给我写个高管摘要（exec summary）」。
+我的提醒：它点出的真问题不是「怎么让 AI 说漂亮话」，而是并行一多，瓶颈从「AI 写」变成了「人读和人拍板」。普通人同时开 1～2 个窗口就够；真开多个窗口时，汇报格式要限定死，否则「说人话」会变成「漏掉关键风险的简短话」。
+
+提示词卡 3 · 多窗口追赶进度（/bro 加强版）复制提示词/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call
+
+中文补充约束（建议一起贴上）：
+用大白话分三小段说：① 做成了什么（附一句验证结果）；② 卡在哪里；③ 需要我拍板的事——每项只给「两个选项 + 各自代价 + 你的推荐」，不要贴大段日志。
+五、第 4 条：缺词就摊牌，让 AI 教你专业术语
+英文原句（2026-12-02 原帖）：
+
+i lack the vocabulary to describe what i want
+learn new words. you can only ask for what you can imagine（你只能问出你想象得到的东西）
+
+为什么有用：术语是需求的压缩包，一个词背后打包了一整套成熟机制。说「打怪软绵绵」，AI 不知改伤害还是音效；说 hitstop（顿帧，命中瞬间停几十毫秒） 它立刻改时间轴。说「点赞按钮反应慢」，说 optimistic UI（乐观更新，先变红再发请求） 比描述半天界面感觉准得多。做跳跃手感憋屈，说出 coyote time（离地宽容帧，走出平台后留百毫秒宽限） 它就知道加时间窗。
+放到我正在学的 CSAPP / Pwn 里也一样：只说「看看这个 C 程序安不安全」，AI 只能给正确的废话；但你说出 Stack Canary（栈金丝雀）、Full RELRO（GOT 只读）、PIE 与 ASLR、seccomp 沙箱，双方就能直接聊具体机制——比如「开了 Full RELRO 为什么 GOT 覆写失效」或「glibc 2.34 之后为什么 __free_hook 没了」。词越准，答案越能落在真机制上。
+源码里的进阶版：pstack 的 /reframe 要求 AI 给 8～12 个术语按「对成品影响大小」排序，每个配大白话解释和一个真实项目/论文链接，并且必须打开链接验证术语用法，打不开或确认不了的引用直接删掉，最后用新词重写需求。搭档技能 /sharpen 则是治「摊子铺太大」：核心一句 I want a deeper version of this task, not a bigger one（往深做，不是往大做）。
+
+提示词卡 4 · 缺词摊牌 + 术语重写（融合 reframe）复制提示词我对下面这件事有感觉但缺专业词汇，说不清要什么：
+【用大白话描述你想要的体验/效果】
+
+请做四件事：
+1. 判断我的描述可能对应哪 2～3 个不同问题，分别叫什么术语、怎么区分；
+2. 按重要性挑 5～8 个最能改变实现方案的术语，每个给：一句大白话解释、对应机制、我能拿它向 AI 提什么要求（有把握再给参考链接，不要编链接）；
+3. 指出一个我完全没提、但这类问题里很关键的坑；
+4. 用这些术语把我的需求重写成一段清晰、可执行的需求（先只写需求，不写代码）。
+六、第 5 条：敢提「痴人说梦」的目标（必须配防作弊保险）
+英文原句（2026-11-28 原帖，数百万浏览）：
+
+your prompts should feel a little delusional
+
+make this 100x faster（提速 100 倍）
+delete half the codebase without breaking anything（不破坏功能删掉一半代码）
+turn every bug we&#x27;ve ever fixed into a property test（把修过的每个 bug 变成属性测试）
+find all implicit invariants, formally prove them or find counterexamples（找出隐含不变量并证明或给反例）
+
+
+她还有两条配套原话：一是 别老叫 AI「最小改动 / 打补丁」（11 月 14 日原帖《quick fixes considered harmful》）——AI 爱模仿仓库已有写法，今天留个临时补丁，下一个 agent 会当成团队标准复制到满仓库；二是别手把手教做菜步骤，直接说要什么苹果派——人 90% 的过程经验硬塞给 AI，反而限制它找更优解。
+文献怎么看（一半有道理，一半很危险）：
+
+有道理的一半：Locke &amp; Latham 的目标设定理论（2002 年 American Psychologist，总结 35 年数百项研究）发现，具体且有挑战的目标通常比模糊目标（「尽力而为」）表现更好。对 AI 也一样：只说「优化一下」，它选最省力的小改；逼它「快 100 倍」，它才愿意动算法、数据结构或架构——高目标在这里是「搜索方向放大器」。
+危险的一半：DeepMind 2020 年的 《Specification gaming》 早就指出：目标数字定死、验证有漏洞时，智能体会找「字面达标、实际违背本意」的歪招。放到代码里就是：你喊「提速 100 倍」却不给可信测试，它可能直接缓存假结果、删掉边界检查、甚至改测试脚本跳过慢代码。跑分真快了 100 倍，但程序废了。
+
+所以正确姿势是把「夸张目标」和「不可破坏的验收底线」绑在一起给：
+
+提示词卡 5 · 高目标探索（带防作弊护栏）复制提示词我想把【某模块/脚本】往极限方向推一把，请不要只换几个参数小修小补，认真考虑算法、数据结构或整体机制的改变。
+
+高目标（探索方向，不是硬指标）：【例：处理 10 万行数据时耗时降一个数量级 / 找出可彻底删掉的冗余路径】
+
+不可妥协的硬约束与验收：
+1. 外部行为必须与现状一致：先跑通现有测试；覆盖不够就先补测试再改；
+2. 性能用同一个可重跑脚本测基线和改后（各至少 5 次取中位数），贴出运行命令和原始数值，不许口头说「快很多」；
+3. 严禁靠跳过/注释测试、硬编码结果、删除必要边界检查来伪造提速；
+4. 如果做不到高目标，如实说清瓶颈（附 profile 证据），给出实测到的最好替代方案。
+七、第 6 条：be empirical（拿证据，不接受「我修好了」）
+英文原句（2026-11-29 原帖）：
+
+it’s kind of a cheat code to sprinkle in “empirical(ly)” into your prompts
+
+be empirical
+prove empirically
+
+
+为什么两个单词这么灵：模型训练时读过海量工程报告和测试记录。「帮我修一下」激活的是「给段修改再汇报完成」的文本模式；加上 prove empirically（用实证证明），会把它推向「这是命令、这是原始输出、这是对比数据」的实证报告模式。
+pstack 里对应的原则技能 principle-prove-it-works 把标准定得很死：直接查真实产物——跑功能、读真实值、看 diff；文件时间变了、它自己说测过了、「编译通过了」都不算数。用 Pwn 理解最直观：AI 说 payload 写好了不算数，在 gdb 里看到 $rip 真变成你写入的地址、或者 shell 真弹出来，才叫实证。
+还要防「假证据」：pstack 另配了一个 /benchmark-checklist 审性能数字，特别值得借的两问是「瓶颈到底在哪（有没有先 profile）」和「两边是不是同配置对比（拿 Release 比 Debug 不算优化代码）」。
+
+提示词卡 6 · 实证验收闭环复制提示词完成后不要只回「已修复/已完成」，请用实际运行证据向我证明（prove empirically）：
+
+1. 给出实际执行的命令（或测试脚本路径）和关键原始输出（退出码、断言结果、报错摘要）；
+2. 修 bug 时：先给一个能复现原问题的失败测试，证明改前确实失败、改后确实通过；
+3. 性能优化时：同机同构建配置前后各跑至少 5 次，列出原始数值或中位数，不只报百分比；
+4. 如果环境限制导致你没真正运行（缺依赖、需账号/硬件等），明确写「未实际运行，仅静态推断」，并给我一条可以替你执行的命令，让我把输出贴回来。
+八、第 7 条：规则大扫除——证据很硬，但最容易被误读成「全删」
+她的逻辑由三句原话组成：
+
+文字是负债（12 月 3 日）：代码库里大部分面向 agent 的文字（注释、规则、AGENTS.md）可能是负债，该跑评测（evals）验证；更好的办法是让代码本身清晰到不需要解释。
+从零裸跑（6 月 12 日）：start with nothing... no AGENTS.md either. just prompt and observe the failure modes.——别一上来堆插件和规则，先看 AI 在哪翻车；同一个错重复犯，优先写 lint 或改代码结构让错误不可能发生。
+纠错倒金字塔（投入产出比从高到低）：
+
+
+
+
+优先级
+手段
+为什么排这里
+
+
+
+
+① 最高
+改代码架构与接口，让错误在结构上写不出
+一次改好永久生效，不占上下文，对所有新会话生效
+
+
+② 次高
+类型、Lint、单元测试、CI
+机器每次必查不疲劳，报错直接告诉 AI 怎么改，最省 token
+
+
+③ 中等
+实证验证流程（运行截图、基线数据）
+能抓测试漏掉的行为错，但要先配好验证工具
+
+
+④ 倒数第二
+纯文字规则（AGENTS.md 散文）
+写起来最爽，但「看到了」不等于「每次照做」，一多就稀释
+
+
+⑤ 垫底
+人工逐行看所有代码
+最贵、最难规模化；AI 日产几百 PR 时人看不完，只能抽检关键处
+
+
+
+文献核查：支持「精简」，不支持「所有规则都是垃圾」
+把最相关的五项证据摆一起，结论比「删光」精确得多：
+
+Anthropic 官方砍 80%（支持精简）：Anthropic 工程师 Lance Martin 在官方工程博客《Context engineering for Claude 5 generation models》中说明（The New Stack 报道核实），针对 Opus 5 和 Fable 5，Claude Code 删掉了 80% 以上系统提示词（含大量固定规则），编码评测无可测性能下降。原因是那些规则本为老模型短板打补丁（比如一刀切「别写注释」反而破坏 docstring 项目），新模型已经不需要了。
+ETH Zürich 论文（arXiv:2602.11988）：跨多个模型与 agent 测 AGENTS.md 等上下文文件，发现总体上没提升任务成功率，平均推理成本反增 20% 以上。但摘要里最容易被漏掉的一句是：文件里的「指令」其实被模型很好地遵守了；拖后腿的是「仓库概览（repository overviews）」——就是那种「目录结构介绍、模块综述」，模型自己用工具查更快，你写在前面反而添乱。作者明确结论：「非标准编码实践」类规矩有用，只是该先评测再上线。
+看似相反的 Lulla 等论文（arXiv:2601.20404）：分析 10 个仓库、124 个 PR，发现有 AGENTS.md 时运行时间中位数少 28.64%、输出 token 少 16.58%，而任务完成表现持平。两篇不矛盾：告诉 AI「测试命令怎么敲、特殊约定是什么」能让它少走弯路（省时省输出 token），但救不了本来就做不对的难题，且文字本身也要花 token 读。合起来正好指明该删「目录介绍与重复话」，留「特殊命令与硬规矩」。
+约束多了遵循下降（FollowBench，ACL 2024，arXiv:2310.20410）：逐级叠加约束条数的实验证实，约束越多，模型完整遵循所有约束的能力越差。「规则写满几百行会顾此失彼」方向成立。
+强模型吃精简、弱模型吃脚手架（Goldilocks 效应）：The New Stack 同篇报道还提到微软 Freehand 研究（预印本，未同行评审）：约 200 词提示 + 一个 bash 工具的极简框架，在强模型上 11 组设置平均比原厂复杂框架高 5.1 分、成本低 49%；但在低一档的三款模型上，反而是更复杂的原厂 Claude Code / Codex 框架赢了。所以脚手架该留多少，取决于你用的模型强弱，不能拿顶级模型的裸跑经验要求普通模型。
+
+
+第 7 条的修正版结论删两类：① AI 自己用工具查代码就能知道的「仓库介绍」；② 已经有 lint/测试在管、又用散文重复叮嘱的话。
+留三类：① 代码里看不出的非标准硬规矩（如特殊测试命令、发布禁区）；② 安全与业务红线；③ 当前模型确实会反复犯的错——但同一个错犯第二次，优先写个 10 行检查脚本拦住，而不是往规则文件里再加一段小作文。
+
+规则大扫除提示词（按 Lauren 12 月 3 日四步原帖整理的中文执行版，保留「先转代码、再盲测、预注册剪枝规则」核心）：
+
+提示词卡 7 · 规则大扫除与盲测（先在隔离分支跑）复制提示词请审计本仓库面向 AI 的纯文字规则（AGENTS.md、CLAUDE.md、.cursor/rules、skills、架构说明 md）。不要直接改 main，确认当前在干净隔离分支后再按四步走：
+
+1. 盘点分类（只读不改）：列出各文件字节数，把规则逐条分三类：复述代码/已有命令的（建议删）；可用程序强制检查的（列出改成什么 lint/测试）；机器查不了的非标准规矩如特殊命令、安全红线（列为保留候选，要求精简）。
+2. 先落地检查再删字：把可机器执行的条目写成检查脚本/测试，先故意违反一次证明检查能报错拦住，再删掉对应散文。安全与运维红线在真实检查生效前一律不删。
+3. 对剩余文字做对照盲测（不凭感觉留）：
+   - 挑 2 个有明确验收标准的小任务；动手前写死剪枝规则（如「短规则组成功率不低于全量组，才允许删」）；
+   - 在干净提交上各跑 3 次新会话：A 全量规则、B 只留非标准硬规矩、C 最小规则（仅 3～5 行测试/构建命令）；
+   - 只拿最终 diff 和测试结果打分（去掉分支名提示），报告哪些规则文件 AI 根本没打开过。
+4. 输出对比表（各组通过率、耗时、哪些文字帮了忙/帮了倒忙），按预先写好的剪枝规则列出建议删除的段落，等我确认后再删。
+
+省钱提醒：完整 A/B/C 盲测要跑十几二十个新会话，token 开销不小。个人小项目跑到第 2 步（把能代码化的全转成检查脚本、删掉重复话）就能拿到大部分收益，第 3 步留给长期维护的大仓库。
+
+九、流传数字核查表：哪些能引用，哪些要打问号
+
+
+
+流传说法
+查到的真实出处与口径
+可信度与正确读法
+
+
+
+
+「月合并上万代码改动」
+2026-11-14 AI Engineer 演讲（13:39）：Grok Bot 团队单月 11,000 PR，月贡献者 227 人，新功能不到 20%，revert 率约 0.5%
+团队自述未审计，但口径是「227 人团队合计、八成非新功能」；她个人月 PR 在不同访谈里是 2,500 / 3,000 / 4,000 不等。别误读成「一个人一句话月产万功能」
+
+
+「冷启动降 31%、延迟降 61%」
+幻灯片原图：冷启动 2,669 → 1,831 ms（-31%）；长对话打字延迟中位数 11.6 → 4.5 ms（-61%）
+数字在幻灯片上真实存在，但：① 是「5 月 vs 现在」几个月版本迭代结果，非一句提示词之功；② 降 61% 的是打字渲染延迟 11.6ms→4.5ms（本就在一帧内），不是接口响应快 61%
+
+
+「官方砍 80% 系统提示词跑分没降」
+Anthropic 官方博客（Lance Martin），针对 Opus 5 / Fable 5，内部编码评测
+官方一手（内部评测口径），但说的是「砍 harness 给老模型留的固定规则」，不等于你的业务红线也能砍 80%
+
+
+「50 行遵循率 94%，400 行跌到 71%」
+只能追到第三方教程站（如 claudeguide.io）一句「Testing shows...」，无模型、样本量或论文
+出处不明的二手精确数字，别当科学事实引用；趋势有 FollowBench 支撑，这两个百分比别当真
+
+
+「Token 省 43%、提速 30%」
+开发者 Kin（@KinGao476942）个人实测帖自报
+个人单次自测，未见公开可复现方法；说明部分项目确实省，但 43% 不是保底承诺
+
+
+
+十、对改进工作流真正有用的 4 个开源项目
+下面 4 个项目仓库地址与结构我都核实过，建议按顺序挑着用，别一次全装：
+
+pstack（抄单文件技能，别整锅端） — https://github.com/cursor/plugins/tree/main/pstack
+
+它的 SKILL.md 就是「YAML 头 + Markdown 正文」，和 Kimi Code、Claude Code 的技能格式同一套，不装 Cursor 也能用。只需在 C:\Users\rhlyr\.kimi-code\skills\ 下各建一个文件夹放入对应 SKILL.md。
+建议先只抄 3 个零外部依赖的轻技能：in-your-own-words（一句话复述）、bro（一句话说人话）、reframe（术语重写；注意它要求 AI 开链接核验术语，确保客户端有联网工具再用）。
+避坑：/arena、/interrogate 等重型技能在源码里写死了特定模型 slug（如 claude-...、gemini-...）并依赖并行子代理，在非 Cursor 环境直接跑可能报模型不存在，装前先看 SKILL.md。
+
+
+promptfoo（把提示词玄学变成可重跑实验） — https://github.com/promptfoo/promptfoo
+
+开源评测框架：用配置列出几组候选提示词 + 测试集 + 评分规则（正则、脚本断言、模型打分），一条命令跑出对比矩阵和网页报告。
+怎么用：把你真实翻车的 5～10 个案例攒成测试集，测「请仔细检查」和 prove empirically 到底哪个在你的任务上赢，用数据代替拍脑袋。
+
+
+playwright-mcp（给 AI 装上亲手点网页验收的能力） — https://github.com/microsoft/playwright-mcp
+
+微软官方 MCP 服务器，让 AI 能自己开浏览器、点击、填表、截图。
+怎么用：让 AI 写网页类工具后必须自己打开页面点一遍、把截图路径发给你验收（落地第 6 条）。纯 C / 汇编 / Pwn 学习不用装，本地 gdb 输出和 pytest 就是最强实证。
+
+
+pre-commit（把文字规矩变成零 token 的硬闸门） — https://github.com/pre-commit/pre-commit
+
+标准 Git 提交钩子框架：每次 git commit 自动跑检查（防私钥泄露、跑 lint、禁止提交某类文件），不通过就不让提交。
+怎么用：你博客已经在用 Git 了。比如「源稿 md 绝不进公开仓库」，写成提交前检查脚本（像我给你博客写的 publish.py 里那个「发现非 README 的 .md 就中止发布」的检查）就是 100% 拦截且零 token，比写一百句叮嘱管用。
+
+
+
+十一、最小落地清单（今天就能做，零安装）
+最忌讳学完立刻把这 7 条全塞进 AGENTS.md——那正好犯了第 7 条的错。按这四步来：
+
+先裸跑，只记「重复犯两次以上的错」：接下来一两周正常用 AI，在同一个错犯第二次时才记下来（如「没跑测试就说修好」「擅自动没让改的文件」）。
+按需临时贴卡，不预写全局规则：派活贴卡 1（复述），说不清贴卡 4（术语），验收贴卡 6（实证）。在你的真实任务里救过场的卡，才考虑长期留。
+同一个错犯第二次，先问能不能写成脚本拦住：能写成测试、lint、钩子的优先写代码；写不成代码的判断偏好（如「讲汇编别跳过标志位变化」）才精简成一两句话写进规则。
+喊高目标时固定带上「护栏句」：下次想说「大幅重构/提速」时，后面跟一句：「方向大胆想，但先保证现有测试全过，并用可重跑命令证明给我看，不许靠跳过检查达标。」 这一句比单背 delusional 实用得多。
+
+
+一页纸记住整套逻辑对人：想清楚要什么、什么算好、什么不能碰，借 AI 补词汇盲区。
+对 AI：先复述对齐再动手；给高目标探索，但把验收底线焊死；拿运行证据说话。
+对仓库：代码结构、类型、测试和脚本能拦住的错误，绝不留成散文；每句留下的文字，都要经得起「删掉会不会变差」的检验。
+
+AI 使用透明度声明：本文由 AI 协作完成信源检索、英文原帖抓取、本地开源仓库（cursor/plugins 中 pstack 目录）克隆与源码阅读、论文与公开报道交叉检索，并生成初稿与提示词卡；作者对 7 条原帖英文原文逐句抽查核对，复核了性能对比幻灯片原图（确认 -31% 与 -61% 对应的具体指标与毫秒数口径）、核对了 SKILL.md 源码，并确定了最终观点与边界。文中引用的 Lauren Tan 公开数字均来自其本人演讲/访谈自述，未经独立审计，已在正文明确标注口径与不确定性。欢迎通过 Issues 提出勘误。
+参考文献与信源链接
+一、原作者一手材料与开源仓库
+
+Lauren Tan 英文原帖：复述目标（2026-09-29） · 反向采访出处长文《Automate anything with Grok Bot》（对应 X 帖） · 16 窗口 /bro 追赶（2026-10-10）
+Lauren Tan 英文原帖：词汇即想象力（2026-12-02） · delusional 高目标（2026-11-28） · quick fixes 有害（2026-11-14）
+Lauren Tan 英文原帖：be empirical（2026-11-29） · 非结构化文本与四步审计（2026-12-03） · 信任反金字塔 · 从零裸跑
+开源仓库：pstack 技能库源码（cursor/plugins）；数字台账参考：poteto.fyi/facts（非官方，含秒级出处）
+
+二、论文、官方报告与工程实践
+
+Deng, Y. et al. Rephrase and Respond: Let Large Language Models Ask Better Questions for Themselves（arXiv:2311.04205）
+Jiang, Y. et al. FollowBench: A Multi-level Fine-grained Constraints Following Benchmark for Large Language Models（ACL 2024，arXiv:2310.20410）
+Locke, E. A., &amp; Latham, G. P. Building a practically useful theory of goal setting and task motivation: A 35-year odyssey（American Psychologist, 2002，DOI:10.1037/0003-066X.57.9.705）
+Krakovna, V. et al. Specification gaming: the flip side of AI ingenuity（Google DeepMind, 2020，原文链接）
+Gloaguen, T. et al. Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?（ETH Zürich，arXiv:2602.11988）
+Lulla, J. L. et al. On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents（arXiv:2601.20404）
+The New Stack：Anthropic 削减 80% 系统提示词与 Microsoft Freehand 极简框架对比（含官方博客原话引述，报道链接）
+
+三、推荐开源项目
+
+promptfoo（提示词评测） · playwright-mcp（浏览器截图实证） · pre-commit（Git 提交钩子）">
+        <div class="post-meta"><span class="ai-badge collab mini"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.4l1.5 3.7L13.2 6.6l-3.7 1.5L8 11.8 6.5 8.1 2.8 6.6l3.7-1.5zM12.6 10.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg>AI 协作 · 人工核验</span><span>第 002 篇 · 2026-12-30</span><span class="dot-sep">约 22 分钟</span><span class="dot-sep">原帖核对 / 文献考证 / 工作流</span></div>
+        <h3 class="post-title">7 条「顶级 AI 提示词」逐条核对：哪些真有用，哪些得加个保险？</h3>
+        <p class="post-desc">把最近刷屏的 7 条极简提示词逐句对照 Lauren Tan（@poteto）的英文原帖与 pstack 开源技能源码，结合 6 篇论文与官方工程报告，查清每条为什么有效、哪里被夸大，以及普通人怎么接进工作流。</p>
+        <div class="tag-row"><span class="tag">AI提示词</span><span class="tag">文献考证</span><span class="tag">AI工作流</span><span class="tag">实证验证</span><span class="tag">Agent</span></div>
+        <span class="read-more">阅读全文 →</span>
+      </a>
       <a class="post-card" href="posts/xqc-messy-prompts/index.html" data-tags="AI提示词|Vibe Coding|文献考证|工作流|AI×安全" data-desc="从 B 站视频 BV1mDUPzeEv3 出发，对照 xQc 连线原声英文逐字稿、13.8 小时原片片段标注研究与 6 篇提示词文献，用大白话拆清：为什么一句话提示词容易平庸、乱话里真正起作用的是什么、怎样把这套方法搬进 Pwn 与 AI 学习工作流。" data-body="写在前面：先说结论
 这段时间，「xQc 用 AI 做游戏，提示词越乱反而越好」这个视频在我的时间线上刷屏。我们平时用 AI 写代码、查资料，总担心自己提示词写得不标准、不够客气、格式不够整齐，看完这类视频很容易得出两个极端结论：
 
@@ -769,7 +1122,7 @@ xQc 社区周边项目（仅作架构阅读参考）：nicolavalenti/xqc-hivemin
 视频转笔记相关工具（写作中了解过的开源工具）：like-attract/video-to-note
 
 
-AI 使用透明度声明（对应顶部「AI 协作撰写」徽章）本文是一次真实的 AI 协作实验产物。我先在本地对目标视频做了离线语音识别转写并人工校订关键术语，随后由 AI 辅助检索交叉资料、核对 GitHub 仓库元数据与论文摘要、起草分析框架与文字；文中所有文献数字、英文原声引句与链接均在发布前对照原始来源复核；同日补充整理了该视频 B 站前 3 条公开热评及楼中楼回复（快照与边界见 3.6 节），并人工筛选合理建议吸收进 3.6 节、提示词卡 1 第 4 条与 5.5 节。如有事实或转写错误，欢迎到本仓库 Issues 指出。">
+AI 使用透明度声明：本文是一次真实的 AI 协作实验产物。我先在本地对目标视频做了离线语音识别转写并人工校订关键术语，随后由 AI 辅助检索交叉资料、核对 GitHub 仓库元数据与论文摘要、起草分析框架与文字；文中所有文献数字、英文原声引句与链接均在发布前对照原始来源复核；同日补充整理了该视频 B 站前 3 条公开热评及楼中楼回复（快照与边界见 3.6 节），并人工筛选合理建议吸收进 3.6 节、提示词卡 1 第 4 条与 5.5 节。如有事实或转写错误，欢迎到本仓库 Issues 指出。">
         <div class="post-meta"><span class="ai-badge collab mini"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.4l1.5 3.7L13.2 6.6l-3.7 1.5L8 11.8 6.5 8.1 2.8 6.6l3.7-1.5zM12.6 10.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg>AI 协作 · 人工核验</span><span>第 001 篇 · 2026-12-29</span><span class="dot-sep">约 58 分钟</span><span class="dot-sep">视频总结 / 文献考证 / 工作流</span></div>
         <h3 class="post-title">提示词越乱反而越好？拆解 xQc 的「咆哮编程」与那条 B 站视频后，我重新理解了提示词</h3>
         <p class="post-desc">从 B 站视频 BV1mDUPzeEv3 出发，对照 xQc 连线原声英文逐字稿、13.8 小时原片片段标注研究与 6 篇提示词文献，用大白话拆清：为什么一句话提示词容易平庸、乱话里真正起作用的是什么、怎样把这套方法搬进 Pwn 与 AI 学习工作流。</p>

@@ -11,7 +11,8 @@ cysekeen 的个人学习博客：**CSAPP / Pwn 笔记、AI 使用心得与提示
 ```text
 index.html                              # 首页（文章列表、标签筛选、搜索）
 about/index.html                        # 关于页
-posts/xqc-messy-prompts/index.html      # 第一篇博客（网页版，含目录、一键复制提示词）
+posts/xqc-messy-prompts/index.html      # 第 001 篇博客（网页版，含目录、一键复制提示词）
+posts/seven-ai-prompts-verified/index.html # 第 002 篇博客（7 条提示词逐条核对）
 
 assets/style.css                        # 全站样式（浅色/深色模式）
 assets/site.js                          # 主题切换、目录高亮、复制按钮、首页筛选

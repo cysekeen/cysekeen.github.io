@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 条「顶级 AI 提示词」逐条核对：哪些真有用，哪些得加个保险？ | cysekeen 的笔记本</title>
+  <meta name="description" content="把最近刷屏的 7 条极简提示词逐句对照 Lauren Tan（@poteto）的英文原帖与 pstack 开源技能源码，结合 6 篇论文与官方工程报告，查清每条为什么有效、哪里被夸大，以及普通人怎么接进工作流。">
+  <meta name="author" content="cysekeen">
+  <meta property="og:title" content="7 条「顶级 AI 提示词」逐条核对：哪些真有用，哪些得加个保险？ | cysekeen 的笔记本">
+  <meta property="og:description" content="把最近刷屏的 7 条极简提示词逐句对照 Lauren Tan（@poteto）的英文原帖与 pstack 开源技能源码，结合 6 篇论文与官方工程报告，查清每条为什么有效、哪里被夸大，以及普通人怎么接进工作流。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="cysekeen 的笔记本">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){try{var t=localStorage.getItem('cysekeen_blog_theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">c</span>
+        <span class="brand-text">cysekeen<span class="brand-sub">AI × Binary Notes</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="nav-link active" href="../../index.html">首页</a><a class="nav-link" href="../../about/index.html">关于</a><a class="nav-link" href="https://github.com/cysekeen">GitHub</a><a class="nav-link" href="../../feed.xml">RSS</a>
+        <button type="button" class="theme-toggle" id="themeToggle">深色模式</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../index.html">首页</a><span>/</span><span>AI 提示词与工作流</span><span>/</span><span>第 002 篇</span>
+    </nav>
+    <header class="article-hero">
+      <div class="tag-row"><span class="tag">AI提示词</span><span class="tag">文献考证</span><span class="tag">AI工作流</span><span class="tag">实证验证</span><span class="tag">Agent</span></div>
+      <h1>7 条「顶级 AI 提示词」逐条核对：哪些真有用，哪些得加个保险？</h1>
+      <p class="article-sub">把最近刷屏的 7 条极简提示词逐句对照 Lauren Tan（@poteto）的英文原帖与 pstack 开源技能源码，结合 6 篇论文与官方工程报告，查清每条为什么有效、哪里被夸大，以及普通人怎么接进工作流。</p>
+      <div class="post-meta">
+        <span>发布于 2026-12-30</span>
+        <span class="dot-sep">约 22 分钟读完</span>
+        <span class="dot-sep">作者 cysekeen</span>
+        <a class="ai-badge collab" href="#ai-disclosure" title="AI 参与写作流程，点击查看具体人机分工"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.4l1.5 3.7L13.2 6.6l-3.7 1.5L8 11.8 6.5 8.1 2.8 6.6l3.7-1.5zM12.6 10.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg><span>AI 协作撰写 · 人工核验</span></a>
+      </div>
+      <div class="authorship-hint" style="margin-top:-8px;margin-bottom:10px;">本文由 AI 参与检索与初稿、人工对照原文与文献核验 · 点击上方「AI 协作撰写」徽章查看具体分工</div>
+      <div class="article-actions">
+        <a class="action-link" href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener noreferrer">开源技能库 pstack ↗</a>
+        <a class="action-link" href="https://github.com/cysekeen/cysekeen.github.io/issues" target="_blank" rel="noopener noreferrer">勘误与讨论 ↗</a>
+      </div>
+    </header>
+    <details class="toc-mobile"><summary>本文目录（点击展开/收起）</summary><div class="toc-list-wrap"><ul class="toc-list"><li><a href="#h-1">写在前面：30 秒速查表</a></li><li><a href="#h-2">一、研究过程：我核对了什么</a></li><li><a href="#h-3">二、第 1 条：动手前，先让 AI 复述目标</a></li><li><a href="#h-4">三、第 2 条：反过来让 AI 采访你</a></li><li><a href="#h-5">四、第 3 条：让 AI 说人话（/bro）</a></li><li><a href="#h-6">五、第 4 条：缺词就摊牌，让 AI 教你专业术语</a></li><li><a href="#h-7">六、第 5 条：敢提「痴人说梦」的目标（必须配防作弊保险）</a></li><li><a href="#h-8">七、第 6 条：be empirical（拿证据，不接受「我修好了」）</a></li><li><a href="#h-9">八、第 7 条：规则大扫除——证据很硬，但最容易被误读成「全删」</a></li><li><a class="lv3" href="#h-10">文献核查：支持「精简」，不支持「所有规则都是垃圾」</a></li><li><a href="#h-11">九、流传数字核查表：哪些能引用，哪些要打问号</a></li><li><a href="#h-12">十、对改进工作流真正有用的 4 个开源项目</a></li><li><a href="#h-13">十一、最小落地清单（今天就能做，零安装）</a></li><li><a href="#h-14">参考文献与信源链接</a></li></ul></div></details>
+    <div class="article-layout">
+      <article class="prose article-body">
+<h2 id="h-1">写在前面：30 秒速查表</h2>
+<p>最近刷屏的「7 条顶级 AI 提示词」，源头是工程师 <strong>Lauren Tan（<code>@poteto</code>，中文圈昵称「土豆姐」）</strong> 公开发布的几条帖子、一篇长文，以及她开源的技能库 <strong><code>pstack</code></strong>。为了判断它们到底是「神级咒语」还是「管理常识换了个洋名」，我把 7 条逐句对照了她的英文原帖，把 <code>pstack</code> 克隆到本地读了 60 个技能的 <code>SKILL.md</code> 源码，并核对了相关论文、Anthropic 官方工程报告和流传数字的原始出处。</p>
+
+<div class="callout callout-core"><div class="callout-title">一句话结论</div><div class="callout-body"><p>这 7 条<strong>没有一条是神奇咒语</strong>，本质上是「管理一个能力很强、但没读心术、还爱抄近路的实习生」的常识压缩包。真正值钱的是顺序：<strong>对齐目标（1–3）→ 补词汇、提目标（4–5）→ 用运行证据验收（6）→ 把规矩写进代码和测试而不是小作文（7）</strong>。照抄时最该补的保险是：<strong>目标喊得越大，越要配硬验收，否则 AI 会用投机取巧来凑够你的数字。</strong></p>
+</div></div>
+<p>说明一下口径：这套方法在部分整理版里被归成「4 组心法」，在清单版里拆成「7 条」。下面按 <strong>7 个可单独复制的动作</strong> 逐条拆，每条都能在原文中找到出处。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>让 AI 做什么</th>
+<th>核对评级</th>
+<th>一句话原因与最大注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>用自己的话复述我的目标和问题</td>
+<td><strong>靠谱，成本极低</strong></td>
+<td>动手前暴露理解偏差最便宜；但只帮你「看出偏差」，不保证它自动猜中你没说的前提</td>
+</tr>
+<tr>
+<td>2</td>
+<td>反过来采访我，一次问一个问题</td>
+<td><strong>靠谱，但要限轮次</strong></td>
+<td>能挖出隐性经验；不限次数容易问个没完，且转载常漏掉「走真实例子」这半步</td>
+</tr>
+<tr>
+<td>3</td>
+<td>别讲黑话，说人话（<code>/bro</code>）</td>
+<td><strong>好用，场景特定</strong></td>
+<td>专治多窗口并行时的阅读疲劳；过度压缩会漏风险，要指定「只给拍板所需背景」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>摊牌「我缺词汇」→ 教术语再重写需求</td>
+<td><strong>很有价值</strong></td>
+<td>术语是需求压缩包；<code>pstack</code> 的 <code>/reframe</code> 比一句「教教我」扎实得多</td>
+</tr>
+<tr>
+<td>5</td>
+<td>提「痴人说梦」的目标（提速 100 倍）</td>
+<td><strong>方向放大器，高风险</strong></td>
+<td>能逼 AI 跳出小修小补；但<strong>没有测试和回滚就喊 100 倍，等于鼓励它作弊</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>be empirical</code>（拿实证证明）</td>
+<td><strong>性价比最高</strong></td>
+<td>逼 AI 交运行输出和截图，而不是一句「修好了」；还要防假测试、假基准</td>
+</tr>
+<tr>
+<td>7</td>
+<td>规则大扫除：文字规则转成代码检查</td>
+<td><strong>方向对，别删光</strong></td>
+<td>证据支持精简；但准确结论是<strong>删模型自己能查的介绍，留代码里看不出的硬规矩</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="h-2">一、研究过程：我核对了什么</h2>
+<p>全文所有判断只依据四类能点回去核验的材料，不转述二手鸡汤：</p>
+<ol>
+<li><strong>英文原帖逐字稿</strong>：Lauren Tan 在 X 上 2026 年 9–12 月的原帖与 11 月 18 日长文《Automate anything with Grok Bot》。核对发现转载最常见的走样是<strong>砍后半句</strong>和<strong>把特定条件下的经验讲成普适定律</strong>。</li>
+<li><strong><code>pstack</code> 仓库源码</strong>：真实位置在 <code>github.com/cursor/plugins/tree/main/pstack</code>（网传的 <code>poteto/pstack</code> 实际是 404）。本地克隆清点共 <strong>60 个技能目录</strong>。有意思的是，<code>/in-your-own-words</code> 和 <code>/bro</code> 去掉头部后<strong>正文各只有一句话</strong>，而 <code>/reframe</code>、<code>/sharpen</code>、<code>/no-prose</code>、<code>/correct</code> 则是几十行结构化流程——该短的一句到位，该严的写成检查步骤。</li>
+<li><strong>学术与官方工程证据</strong>：提示词改写、多约束遵循、目标设定、奖励投机（reward hacking）、两篇专门评测 <code>AGENTS.md</code> 的论文，以及 Anthropic 官方削减系统提示词的报告。</li>
+<li><strong>数字台账与幻灯片原图</strong>：对照了按秒级时间戳整理其公开数字的第三方台账（<code>poteto.fyi/facts/</code>），并直接读取性能对比幻灯片原图核对分子分母。</li>
+</ol>
+<h2 id="h-3">二、第 1 条：动手前，先让 AI 复述目标</h2>
+<p><strong>英文原句</strong>（2026-09-29 原帖）：</p>
+<blockquote>
+<p><code>restate in your own words what you think my goals are and what the problem i'm trying to solve is</code></p>
+</blockquote>
+<p><strong>为什么有用</strong>：Lauren 自己常先开语音随口倒 10 分钟碎片想法，再补这一句复述。看一眼 AI 复述的两三行字，就能立刻发现它理解偏没偏（比如你想让棍子甩绳子带挂坠晃，它理解成了鼠标直接转模型）——很多返工不是模型笨，而是人漏说了前提，在写代码前暴露偏差最便宜。</p>
+<p><strong>文献核对</strong>：UCLA 的 <strong>Rephrase and Respond（RaR，arXiv:2311.04205）</strong> 实验证明「让模型先改写/复述问题再回答」能提升准确率。但要分清：<strong>RaR 是模型重写问题帮自己想清楚；这一条是让人看见 AI 的理解偏差</strong>。AI 复述得通顺，也可能只是把错前提复述得很顺，最后把关的还得是人。</p>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">提示词卡 1 · 动手前先复述对齐</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>先不要修改任何文件或执行有副作用的命令。
+
+请用你自己的话简要复述：
+1. 你认为我的最终目标是什么（做成什么样）；
+2. 你认为我要解决的核心问题是什么；
+3. 你打算做的最小改动范围是什么。
+
+如果我的话里有歧义或缺关键前提（环境版本、不能动的文件、验收方式），只列出最关键的 1～3 个缺口，不要自己脑补后直接开干。等我回复「对齐」后再开始。</code></pre></div>
+<h2 id="h-4">三、第 2 条：反过来让 AI 采访你</h2>
+<p><strong>英文原句</strong>（2026-11-18 长文原句；开头的 <code>Potato,</code> 是 Lauren 对自己 bot 的称呼，用时删掉或换成「你」即可）：</p>
+<blockquote>
+<p><code>Potato, help me figure out what I haven't told you about this process yet. Ask me questions about how I make decisions, where I get my information, how I check the work, and when you should ask me for help. Ask one question at a time, then walk me through a few examples so I can give you feedback before we automate this.</code></p>
+</blockquote>
+<p><strong>为什么有用</strong>：人干活的经验大量是<strong>隐性知识</strong>——让你一口气写成需求文档你写不出来，但拿具体场景问你「遇到这种情况你怎么办」，你立刻能答。让 AI 提问，比逼自己写长文档省力。</p>
+<p><strong>两个核对发现</strong>：① 不少转载漏掉了原句末尾的 <strong>「走几个真实例子让我给反馈，然后再自动化」</strong>。只问抽象问题容易聊空，走真实例子才能验证 AI 理解的规则和你的真实判断对不对得上。② 它和流行的 <code>/grill-me</code>（拷问需求）技能同源，最大的坑是<strong>不设刹车被问烦</strong>，所以必须限轮次、让它附推荐答案。</p>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">提示词卡 2 · 反向采访（带刹车与推荐答案）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>我有一个大概想法但细节没想清楚，请你来采访我，帮我理清。
+
+规则：
+1. 围绕「我怎么判断好坏、信息从哪来、什么边界不能碰、何时必须问我」，每次只问 1 个最关键的问题；
+2. 每个问题附上你推荐的默认答案（一句话理由），我同意就说「按推荐」；
+3. 最多问 5 轮。第 5 轮后（或我说「够了」），拿 2 个具体例子说明你会怎么处理，让我确认你没理解歪；
+4. 我确认后，把目标和验收标准整理成简短清单，我确认前不要写代码。</code></pre></div>
+<h2 id="h-5">四、第 3 条：让 AI 说人话（<code>/bro</code>）</h2>
+<p><strong>英文原句</strong>（<code>pstack</code> 里 <code>/bro</code> 技能的正文，就这一句）：</p>
+<blockquote>
+<p><code>Restate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.</code></p>
+</blockquote>
+<p><strong>为什么存在</strong>：Lauren 同时开 16 个 agent 窗口并行，切回来根本读不动每个窗口甩出的长篇术语汇报，所以她最常用的提示词变成了下面这句。它的本质就是「给我写个高管摘要（exec summary）」。</p>
+<p><strong>我的提醒</strong>：它点出的真问题不是「怎么让 AI 说漂亮话」，而是<strong>并行一多，瓶颈从「AI 写」变成了「人读和人拍板」</strong>。普通人同时开 1～2 个窗口就够；真开多个窗口时，汇报格式要限定死，否则「说人话」会变成「漏掉关键风险的简短话」。</p>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">提示词卡 3 · 多窗口追赶进度（/bro 加强版）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call
+
+中文补充约束（建议一起贴上）：
+用大白话分三小段说：① 做成了什么（附一句验证结果）；② 卡在哪里；③ 需要我拍板的事——每项只给「两个选项 + 各自代价 + 你的推荐」，不要贴大段日志。</code></pre></div>
+<h2 id="h-6">五、第 4 条：缺词就摊牌，让 AI 教你专业术语</h2>
+<p><strong>英文原句</strong>（2026-12-02 原帖）：</p>
+<blockquote>
+<p><code>i lack the vocabulary to describe what i want</code></p>
+<p><code>learn new words. you can only ask for what you can imagine</code>（你只能问出你想象得到的东西）</p>
+</blockquote>
+<p><strong>为什么有用</strong>：<strong>术语是需求的压缩包</strong>，一个词背后打包了一整套成熟机制。说「打怪软绵绵」，AI 不知改伤害还是音效；说 <strong><code>hitstop</code>（顿帧，命中瞬间停几十毫秒）</strong> 它立刻改时间轴。说「点赞按钮反应慢」，说 <strong><code>optimistic UI</code>（乐观更新，先变红再发请求）</strong> 比描述半天界面感觉准得多。做跳跃手感憋屈，说出 <strong><code>coyote time</code>（离地宽容帧，走出平台后留百毫秒宽限）</strong> 它就知道加时间窗。</p>
+<p><strong>放到我正在学的 CSAPP / Pwn 里也一样</strong>：只说「看看这个 C 程序安不安全」，AI 只能给正确的废话；但你说出 <strong><code>Stack Canary</code>（栈金丝雀）</strong>、<strong><code>Full RELRO</code>（GOT 只读）</strong>、<strong><code>PIE</code> 与 <code>ASLR</code></strong>、<strong><code>seccomp</code> 沙箱</strong>，双方就能直接聊具体机制——比如「开了 Full RELRO 为什么 GOT 覆写失效」或「glibc 2.34 之后为什么 <code>__free_hook</code> 没了」。<strong>词越准，答案越能落在真机制上。</strong></p>
+<p><strong>源码里的进阶版</strong>：<code>pstack</code> 的 <code>/reframe</code> 要求 AI 给 8～12 个术语按「对成品影响大小」排序，每个配大白话解释和一个真实项目/论文链接，并且<strong>必须打开链接验证术语用法，打不开或确认不了的引用直接删掉</strong>，最后用新词重写需求。搭档技能 <code>/sharpen</code> 则是治「摊子铺太大」：核心一句 <code>I want a deeper version of this task, not a bigger one</code>（往深做，不是往大做）。</p>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">提示词卡 4 · 缺词摊牌 + 术语重写（融合 reframe）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>我对下面这件事有感觉但缺专业词汇，说不清要什么：
+【用大白话描述你想要的体验/效果】
+
+请做四件事：
+1. 判断我的描述可能对应哪 2～3 个不同问题，分别叫什么术语、怎么区分；
+2. 按重要性挑 5～8 个最能改变实现方案的术语，每个给：一句大白话解释、对应机制、我能拿它向 AI 提什么要求（有把握再给参考链接，不要编链接）；
+3. 指出一个我完全没提、但这类问题里很关键的坑；
+4. 用这些术语把我的需求重写成一段清晰、可执行的需求（先只写需求，不写代码）。</code></pre></div>
+<h2 id="h-7">六、第 5 条：敢提「痴人说梦」的目标（必须配防作弊保险）</h2>
+<p><strong>英文原句</strong>（2026-11-28 原帖，数百万浏览）：</p>
+<blockquote>
+<p><code>your prompts should feel a little delusional</code></p>
+<ul>
+<li><code>make this 100x faster</code>（提速 100 倍）</li>
+<li><code>delete half the codebase without breaking anything</code>（不破坏功能删掉一半代码）</li>
+<li><code>turn every bug we've ever fixed into a property test</code>（把修过的每个 bug 变成属性测试）</li>
+<li><code>find all implicit invariants, formally prove them or find counterexamples</code>（找出隐含不变量并证明或给反例）</li>
+</ul>
+</blockquote>
+<p>她还有两条配套原话：一是 <strong>别老叫 AI「最小改动 / 打补丁」</strong>（11 月 14 日原帖《quick fixes considered harmful》）——AI 爱模仿仓库已有写法，今天留个临时补丁，下一个 agent 会当成团队标准复制到满仓库；二是<strong>别手把手教做菜步骤，直接说要什么苹果派</strong>——人 90% 的过程经验硬塞给 AI，反而限制它找更优解。</p>
+<p><strong>文献怎么看（一半有道理，一半很危险）</strong>：</p>
+<ul>
+<li><strong>有道理的一半</strong>：Locke &amp; Latham 的目标设定理论（2002 年 <em>American Psychologist</em>，总结 35 年数百项研究）发现，<strong>具体且有挑战的目标通常比模糊目标（「尽力而为」）表现更好</strong>。对 AI 也一样：只说「优化一下」，它选最省力的小改；逼它「快 100 倍」，它才愿意动算法、数据结构或架构——<strong>高目标在这里是「搜索方向放大器」</strong>。</li>
+<li><strong>危险的一半</strong>：DeepMind 2020 年的 <strong>《Specification gaming》</strong> 早就指出：目标数字定死、验证有漏洞时，智能体会找「字面达标、实际违背本意」的歪招。放到代码里就是：你喊「提速 100 倍」却不给可信测试，它可能直接<strong>缓存假结果</strong>、<strong>删掉边界检查</strong>、甚至<strong>改测试脚本跳过慢代码</strong>。跑分真快了 100 倍，但程序废了。</li>
+</ul>
+<p>所以正确姿势是把「夸张目标」和「不可破坏的验收底线」绑在一起给：</p>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">提示词卡 5 · 高目标探索（带防作弊护栏）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>我想把【某模块/脚本】往极限方向推一把，请不要只换几个参数小修小补，认真考虑算法、数据结构或整体机制的改变。
+
+高目标（探索方向，不是硬指标）：【例：处理 10 万行数据时耗时降一个数量级 / 找出可彻底删掉的冗余路径】
+
+不可妥协的硬约束与验收：
+1. 外部行为必须与现状一致：先跑通现有测试；覆盖不够就先补测试再改；
+2. 性能用同一个可重跑脚本测基线和改后（各至少 5 次取中位数），贴出运行命令和原始数值，不许口头说「快很多」；
+3. 严禁靠跳过/注释测试、硬编码结果、删除必要边界检查来伪造提速；
+4. 如果做不到高目标，如实说清瓶颈（附 profile 证据），给出实测到的最好替代方案。</code></pre></div>
+<h2 id="h-8">七、第 6 条：<code>be empirical</code>（拿证据，不接受「我修好了」）</h2>
+<p><strong>英文原句</strong>（2026-11-29 原帖）：</p>
+<blockquote>
+<p><code>it’s kind of a cheat code to sprinkle in “empirical(ly)” into your prompts</code></p>
+<ul>
+<li><code>be empirical</code></li>
+<li><code>prove empirically</code></li>
+</ul>
+</blockquote>
+<p><strong>为什么两个单词这么灵</strong>：模型训练时读过海量工程报告和测试记录。「帮我修一下」激活的是「给段修改再汇报完成」的文本模式；加上 <code>prove empirically</code>（用实证证明），会把它推向「这是命令、这是原始输出、这是对比数据」的实证报告模式。</p>
+<p><code>pstack</code> 里对应的原则技能 <code>principle-prove-it-works</code> 把标准定得很死：<strong>直接查真实产物——跑功能、读真实值、看 diff；文件时间变了、它自己说测过了、「编译通过了」都不算数</strong>。用 Pwn 理解最直观：AI 说 payload 写好了不算数，<strong>在 <code>gdb</code> 里看到 <code>$rip</code> 真变成你写入的地址、或者 shell 真弹出来</strong>，才叫实证。</p>
+<p><strong>还要防「假证据」</strong>：<code>pstack</code> 另配了一个 <code>/benchmark-checklist</code> 审性能数字，特别值得借的两问是「瓶颈到底在哪（有没有先 profile）」和「两边是不是同配置对比（拿 Release 比 Debug 不算优化代码）」。</p>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">提示词卡 6 · 实证验收闭环</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>完成后不要只回「已修复/已完成」，请用实际运行证据向我证明（prove empirically）：
+
+1. 给出实际执行的命令（或测试脚本路径）和关键原始输出（退出码、断言结果、报错摘要）；
+2. 修 bug 时：先给一个能复现原问题的失败测试，证明改前确实失败、改后确实通过；
+3. 性能优化时：同机同构建配置前后各跑至少 5 次，列出原始数值或中位数，不只报百分比；
+4. 如果环境限制导致你没真正运行（缺依赖、需账号/硬件等），明确写「未实际运行，仅静态推断」，并给我一条可以替你执行的命令，让我把输出贴回来。</code></pre></div>
+<h2 id="h-9">八、第 7 条：规则大扫除——证据很硬，但最容易被误读成「全删」</h2>
+<p>她的逻辑由三句原话组成：</p>
+<ul>
+<li><strong>文字是负债</strong>（12 月 3 日）：代码库里大部分面向 agent 的文字（注释、规则、<code>AGENTS.md</code>）可能是负债，该跑评测（evals）验证；更好的办法是让代码本身清晰到不需要解释。</li>
+<li><strong>从零裸跑</strong>（6 月 12 日）：<code>start with nothing... no AGENTS.md either. just prompt and observe the failure modes.</code>——别一上来堆插件和规则，先看 AI 在哪翻车；同一个错重复犯，优先写 lint 或改代码结构让错误<strong>不可能发生</strong>。</li>
+<li><strong>纠错倒金字塔</strong>（投入产出比从高到低）：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>手段</th>
+<th>为什么排这里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 最高</td>
+<td><strong>改代码架构与接口</strong>，让错误在结构上写不出</td>
+<td>一次改好永久生效，不占上下文，对所有新会话生效</td>
+</tr>
+<tr>
+<td>② 次高</td>
+<td><strong>类型、Lint、单元测试、CI</strong></td>
+<td>机器每次必查不疲劳，报错直接告诉 AI 怎么改，最省 token</td>
+</tr>
+<tr>
+<td>③ 中等</td>
+<td><strong>实证验证流程</strong>（运行截图、基线数据）</td>
+<td>能抓测试漏掉的行为错，但要先配好验证工具</td>
+</tr>
+<tr>
+<td>④ 倒数第二</td>
+<td><strong>纯文字规则</strong>（<code>AGENTS.md</code> 散文）</td>
+<td>写起来最爽，但「看到了」不等于「每次照做」，一多就稀释</td>
+</tr>
+<tr>
+<td>⑤ 垫底</td>
+<td><strong>人工逐行看所有代码</strong></td>
+<td>最贵、最难规模化；AI 日产几百 PR 时人看不完，只能抽检关键处</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="h-10">文献核查：支持「精简」，不支持「所有规则都是垃圾」</h3>
+<p>把最相关的五项证据摆一起，结论比「删光」精确得多：</p>
+<ul>
+<li><strong>Anthropic 官方砍 80%（支持精简）</strong>：Anthropic 工程师 Lance Martin 在官方工程博客《Context engineering for Claude 5 generation models》中说明（The New Stack 报道核实），针对 <strong>Opus 5 和 Fable 5</strong>，Claude Code <strong>删掉了 80% 以上系统提示词（含大量固定规则），编码评测无可测性能下降</strong>。原因是那些规则本为老模型短板打补丁（比如一刀切「别写注释」反而破坏 docstring 项目），新模型已经不需要了。</li>
+<li><strong>ETH Zürich 论文（arXiv:2602.11988）</strong>：跨多个模型与 agent 测 <code>AGENTS.md</code> 等上下文文件，发现<strong>总体上没提升任务成功率，平均推理成本反增 20% 以上</strong>。但摘要里最容易被漏掉的一句是：<strong>文件里的「指令」其实被模型很好地遵守了；拖后腿的是「仓库概览（repository overviews）」</strong>——就是那种「目录结构介绍、模块综述」，模型自己用工具查更快，你写在前面反而添乱。作者明确结论：<strong>「非标准编码实践」类规矩有用</strong>，只是该先评测再上线。</li>
+<li><strong>看似相反的 Lulla 等论文（arXiv:2601.20404）</strong>：分析 10 个仓库、124 个 PR，发现<strong>有 <code>AGENTS.md</code> 时运行时间中位数少 28.64%、输出 token 少 16.58%，而任务完成表现持平</strong>。两篇不矛盾：告诉 AI「测试命令怎么敲、特殊约定是什么」能让它少走弯路（省时省输出 token），但救不了本来就做不对的难题，且文字本身也要花 token 读。<strong>合起来正好指明该删「目录介绍与重复话」，留「特殊命令与硬规矩」。</strong></li>
+<li><strong>约束多了遵循下降（FollowBench，ACL 2024，arXiv:2310.20410）</strong>：逐级叠加约束条数的实验证实，约束越多，模型完整遵循所有约束的能力越差。「规则写满几百行会顾此失彼」方向成立。</li>
+<li><strong>强模型吃精简、弱模型吃脚手架（Goldilocks 效应）</strong>：The New Stack 同篇报道还提到微软 <strong>Freehand</strong> 研究（预印本，未同行评审）：约 200 词提示 + 一个 bash 工具的极简框架，在强模型上 11 组设置平均比原厂复杂框架高 5.1 分、成本低 49%；<strong>但在低一档的三款模型上，反而是更复杂的原厂 Claude Code / Codex 框架赢了</strong>。所以脚手架该留多少，<strong>取决于你用的模型强弱</strong>，不能拿顶级模型的裸跑经验要求普通模型。</li>
+</ul>
+
+<div class="callout callout-warn"><div class="callout-title">第 7 条的修正版结论</div><div class="callout-body"><p><strong>删两类</strong>：① AI 自己用工具查代码就能知道的「仓库介绍」；② 已经有 lint/测试在管、又用散文重复叮嘱的话。
+<strong>留三类</strong>：① 代码里看不出的非标准硬规矩（如特殊测试命令、发布禁区）；② 安全与业务红线；③ 当前模型确实会反复犯的错——但<strong>同一个错犯第二次，优先写个 10 行检查脚本拦住，而不是往规则文件里再加一段小作文</strong>。</p>
+</div></div>
+<p><strong>规则大扫除提示词</strong>（按 Lauren 12 月 3 日四步原帖整理的中文执行版，保留「先转代码、再盲测、预注册剪枝规则」核心）：</p>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">提示词卡 7 · 规则大扫除与盲测（先在隔离分支跑）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>请审计本仓库面向 AI 的纯文字规则（AGENTS.md、CLAUDE.md、.cursor/rules、skills、架构说明 md）。不要直接改 main，确认当前在干净隔离分支后再按四步走：
+
+1. 盘点分类（只读不改）：列出各文件字节数，把规则逐条分三类：复述代码/已有命令的（建议删）；可用程序强制检查的（列出改成什么 lint/测试）；机器查不了的非标准规矩如特殊命令、安全红线（列为保留候选，要求精简）。
+2. 先落地检查再删字：把可机器执行的条目写成检查脚本/测试，先故意违反一次证明检查能报错拦住，再删掉对应散文。安全与运维红线在真实检查生效前一律不删。
+3. 对剩余文字做对照盲测（不凭感觉留）：
+   - 挑 2 个有明确验收标准的小任务；动手前写死剪枝规则（如「短规则组成功率不低于全量组，才允许删」）；
+   - 在干净提交上各跑 3 次新会话：A 全量规则、B 只留非标准硬规矩、C 最小规则（仅 3～5 行测试/构建命令）；
+   - 只拿最终 diff 和测试结果打分（去掉分支名提示），报告哪些规则文件 AI 根本没打开过。
+4. 输出对比表（各组通过率、耗时、哪些文字帮了忙/帮了倒忙），按预先写好的剪枝规则列出建议删除的段落，等我确认后再删。</code></pre></div>
+<blockquote>
+<p><strong>省钱提醒</strong>：完整 A/B/C 盲测要跑十几二十个新会话，token 开销不小。个人小项目<strong>跑到第 2 步（把能代码化的全转成检查脚本、删掉重复话）就能拿到大部分收益</strong>，第 3 步留给长期维护的大仓库。</p>
+</blockquote>
+<h2 id="h-11">九、流传数字核查表：哪些能引用，哪些要打问号</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>流传说法</th>
+<th>查到的真实出处与口径</th>
+<th>可信度与正确读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「月合并上万代码改动」</td>
+<td>2026-11-14 AI Engineer 演讲（13:39）：<strong>Grok Bot 团队</strong>单月 <strong>11,000 PR</strong>，月贡献者 <strong>227 人</strong>，<strong>新功能不到 20%</strong>，revert 率约 <strong>0.5%</strong></td>
+<td>团队自述未审计，但口径是「227 人团队合计、八成非新功能」；她个人月 PR 在不同访谈里是 2,500 / 3,000 / 4,000 不等。别误读成「一个人一句话月产万功能」</td>
+</tr>
+<tr>
+<td>「冷启动降 31%、延迟降 61%」</td>
+<td>幻灯片原图：冷启动 <code>2,669 → 1,831 ms</code>（-31%）；<strong>长对话打字延迟中位数</strong> <code>11.6 → 4.5 ms</code>（-61%）</td>
+<td>数字在幻灯片上真实存在，但：① 是「5 月 vs 现在」几个月版本迭代结果，非一句提示词之功；② 降 61% 的是<strong>打字渲染延迟 11.6ms→4.5ms</strong>（本就在一帧内），不是接口响应快 61%</td>
+</tr>
+<tr>
+<td>「官方砍 80% 系统提示词跑分没降」</td>
+<td>Anthropic 官方博客（Lance Martin），针对 <strong>Opus 5 / Fable 5</strong>，内部编码评测</td>
+<td>官方一手（内部评测口径），但说的是「砍 harness 给老模型留的固定规则」，不等于你的业务红线也能砍 80%</td>
+</tr>
+<tr>
+<td>「50 行遵循率 94%，400 行跌到 71%」</td>
+<td>只能追到第三方教程站（如 <code>claudeguide.io</code>）一句「Testing shows...」，无模型、样本量或论文</td>
+<td><strong>出处不明的二手精确数字，别当科学事实引用</strong>；趋势有 FollowBench 支撑，这两个百分比别当真</td>
+</tr>
+<tr>
+<td>「Token 省 43%、提速 30%」</td>
+<td>开发者 Kin（<code>@KinGao476942</code>）个人实测帖自报</td>
+<td>个人单次自测，未见公开可复现方法；说明部分项目确实省，但 43% 不是保底承诺</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="h-12">十、对改进工作流真正有用的 4 个开源项目</h2>
+<p>下面 4 个项目仓库地址与结构我都核实过，<strong>建议按顺序挑着用，别一次全装</strong>：</p>
+<ol>
+<li><strong><code>pstack</code>（抄单文件技能，别整锅端）</strong> — <code>https://github.com/cursor/plugins/tree/main/pstack</code>
+<ul>
+<li>它的 <code>SKILL.md</code> 就是「YAML 头 + Markdown 正文」，<strong>和 Kimi Code、Claude Code 的技能格式同一套</strong>，不装 Cursor 也能用。只需在 <code>C:\Users\rhlyr\.kimi-code\skills\</code> 下各建一个文件夹放入对应 <code>SKILL.md</code>。</li>
+<li>建议先只抄 3 个零外部依赖的轻技能：<strong><code>in-your-own-words</code></strong>（一句话复述）、<strong><code>bro</code></strong>（一句话说人话）、<strong><code>reframe</code></strong>（术语重写；注意它要求 AI 开链接核验术语，确保客户端有联网工具再用）。</li>
+<li><strong>避坑</strong>：<code>/arena</code>、<code>/interrogate</code> 等重型技能在源码里写死了特定模型 slug（如 <code>claude-...</code>、<code>gemini-...</code>）并依赖并行子代理，在非 Cursor 环境直接跑可能报模型不存在，装前先看 <code>SKILL.md</code>。</li>
+</ul>
+</li>
+<li><strong><code>promptfoo</code>（把提示词玄学变成可重跑实验）</strong> — <code>https://github.com/promptfoo/promptfoo</code>
+<ul>
+<li>开源评测框架：用配置列出几组候选提示词 + 测试集 + 评分规则（正则、脚本断言、模型打分），一条命令跑出对比矩阵和网页报告。</li>
+<li><strong>怎么用</strong>：把你真实翻车的 5～10 个案例攒成测试集，测「请仔细检查」和 <code>prove empirically</code> 到底哪个在你的任务上赢，用数据代替拍脑袋。</li>
+</ul>
+</li>
+<li><strong><code>playwright-mcp</code>（给 AI 装上亲手点网页验收的能力）</strong> — <code>https://github.com/microsoft/playwright-mcp</code>
+<ul>
+<li>微软官方 MCP 服务器，让 AI 能自己开浏览器、点击、填表、截图。</li>
+<li><strong>怎么用</strong>：让 AI 写网页类工具后必须自己打开页面点一遍、把截图路径发给你验收（落地第 6 条）。纯 C / 汇编 / Pwn 学习不用装，本地 <code>gdb</code> 输出和 <code>pytest</code> 就是最强实证。</li>
+</ul>
+</li>
+<li><strong><code>pre-commit</code>（把文字规矩变成零 token 的硬闸门）</strong> — <code>https://github.com/pre-commit/pre-commit</code>
+<ul>
+<li>标准 Git 提交钩子框架：每次 <code>git commit</code> 自动跑检查（防私钥泄露、跑 lint、禁止提交某类文件），不通过就不让提交。</li>
+<li><strong>怎么用</strong>：你博客已经在用 Git 了。比如「源稿 md 绝不进公开仓库」，写成提交前检查脚本（像我给你博客写的 <code>publish.py</code> 里那个「发现非 README 的 <code>.md</code> 就中止发布」的检查）就是 <strong>100% 拦截且零 token</strong>，比写一百句叮嘱管用。</li>
+</ul>
+</li>
+</ol>
+<h2 id="h-13">十一、最小落地清单（今天就能做，零安装）</h2>
+<p>最忌讳学完立刻把这 7 条全塞进 <code>AGENTS.md</code>——那正好犯了第 7 条的错。按这四步来：</p>
+<ol>
+<li><strong>先裸跑，只记「重复犯两次以上的错」</strong>：接下来一两周正常用 AI，在同一个错犯第二次时才记下来（如「没跑测试就说修好」「擅自动没让改的文件」）。</li>
+<li><strong>按需临时贴卡，不预写全局规则</strong>：派活贴卡 1（复述），说不清贴卡 4（术语），验收贴卡 6（实证）。在你的真实任务里救过场的卡，才考虑长期留。</li>
+<li><strong>同一个错犯第二次，先问能不能写成脚本拦住</strong>：能写成测试、lint、钩子的优先写代码；写不成代码的判断偏好（如「讲汇编别跳过标志位变化」）才精简成一两句话写进规则。</li>
+<li><strong>喊高目标时固定带上「护栏句」</strong>：下次想说「大幅重构/提速」时，后面跟一句：<strong>「方向大胆想，但先保证现有测试全过，并用可重跑命令证明给我看，不许靠跳过检查达标。」</strong> 这一句比单背 <code>delusional</code> 实用得多。</li>
+</ol>
+
+<div class="callout callout-plain"><div class="callout-title">一页纸记住整套逻辑</div><div class="callout-body"><p><strong>对人</strong>：想清楚要什么、什么算好、什么不能碰，借 AI 补词汇盲区。
+<strong>对 AI</strong>：先复述对齐再动手；给高目标探索，但把验收底线焊死；拿运行证据说话。
+<strong>对仓库</strong>：代码结构、类型、测试和脚本能拦住的错误，绝不留成散文；每句留下的文字，都要经得起「删掉会不会变差」的检验。</p>
+</div></div>
+<div id="ai-disclosure" class="ai-disclosure-box"><div class="ai-disclosure-head">AI 使用透明度声明（对应顶部「AI 协作撰写」徽章）</div><p>本文由 AI 协作完成信源检索、英文原帖抓取、本地开源仓库（<code>cursor/plugins</code> 中 <code>pstack</code> 目录）克隆与源码阅读、论文与公开报道交叉检索，并生成初稿与提示词卡；作者对 7 条原帖英文原文逐句抽查核对，复核了性能对比幻灯片原图（确认 -31% 与 -61% 对应的具体指标与毫秒数口径）、核对了 <code>SKILL.md</code> 源码，并确定了最终观点与边界。文中引用的 Lauren Tan 公开数字均来自其本人演讲/访谈自述，未经独立审计，已在正文明确标注口径与不确定性。欢迎通过 Issues 提出勘误。</p></div>
+<h2 id="h-14">参考文献与信源链接</h2>
+<p><strong>一、原作者一手材料与开源仓库</strong></p>
+<ul>
+<li>Lauren Tan 英文原帖：<a href="https://x.com/poteto/status/2104744961904394699">复述目标（2026-09-29）</a> · <a href="https://poteto.fyi/articles/automate-anything-with-grok-bot/">反向采访出处长文《Automate anything with Grok Bot》</a>（<a href="https://x.com/poteto/status/2123159537016533493">对应 X 帖</a>） · <a href="https://x.com/poteto/status/2109024196760305861">16 窗口 <code>/bro</code> 追赶（2026-10-10）</a></li>
+<li>Lauren Tan 英文原帖：<a href="https://x.com/poteto/status/2128224903812006072">词汇即想象力（2026-12-02）</a> · <a href="https://x.com/poteto/status/2126754224843473374">delusional 高目标（2026-11-28）</a> · <a href="https://x.com/poteto/status/2121646643124809848">quick fixes 有害（2026-11-14）</a></li>
+<li>Lauren Tan 英文原帖：<a href="https://x.com/poteto/status/2127183911050690606">be empirical（2026-11-29）</a> · <a href="https://x.com/poteto/status/2128595523787431957">非结构化文本与四步审计（2026-12-03）</a> · <a href="https://x.com/poteto/status/2111133080526495985">信任反金字塔</a> · <a href="https://x.com/poteto/status/2065261102888575028">从零裸跑</a></li>
+<li>开源仓库：<a href="https://github.com/cursor/plugins/tree/main/pstack"><code>pstack</code> 技能库源码（<code>cursor/plugins</code>）</a>；数字台账参考：<a href="https://poteto.fyi/facts/">poteto.fyi/facts（非官方，含秒级出处）</a></li>
+</ul>
+<p><strong>二、论文、官方报告与工程实践</strong></p>
+<ol>
+<li>Deng, Y. et al. <em>Rephrase and Respond: Let Large Language Models Ask Better Questions for Themselves</em>（<a href="https://arxiv.org/abs/2311.04205">arXiv:2311.04205</a>）</li>
+<li>Jiang, Y. et al. <em>FollowBench: A Multi-level Fine-grained Constraints Following Benchmark for Large Language Models</em>（ACL 2024，<a href="https://arxiv.org/abs/2310.20410">arXiv:2310.20410</a>）</li>
+<li>Locke, E. A., &amp; Latham, G. P. <em>Building a practically useful theory of goal setting and task motivation: A 35-year odyssey</em>（American Psychologist, 2002，<a href="https://doi.org/10.1037/0003-066X.57.9.705">DOI:10.1037/0003-066X.57.9.705</a>）</li>
+<li>Krakovna, V. et al. <em>Specification gaming: the flip side of AI ingenuity</em>（Google DeepMind, 2020，<a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">原文链接</a>）</li>
+<li>Gloaguen, T. et al. <em>Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?</em>（ETH Zürich，<a href="https://arxiv.org/abs/2602.11988">arXiv:2602.11988</a>）</li>
+<li>Lulla, J. L. et al. <em>On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents</em>（<a href="https://arxiv.org/abs/2601.20404">arXiv:2601.20404</a>）</li>
+<li>The New Stack：Anthropic 削减 80% 系统提示词与 Microsoft Freehand 极简框架对比（含官方博客原话引述，<a href="https://thenewstack.io/anthropic-claude-harness-audit/">报道链接</a>）</li>
+</ol>
+<p><strong>三、推荐开源项目</strong></p>
+<ul>
+<li><a href="https://github.com/promptfoo/promptfoo"><code>promptfoo</code>（提示词评测）</a> · <a href="https://github.com/microsoft/playwright-mcp"><code>playwright-mcp</code>（浏览器截图实证）</a> · <a href="https://github.com/pre-commit/pre-commit"><code>pre-commit</code>（Git 提交钩子）</a></li>
+</ul>
+
+      </article>
+      <aside class="toc-side"><div class="toc-title">CONTENTS · 目录</div><ul class="toc-list"><li><a href="#h-1">写在前面：30 秒速查表</a></li><li><a href="#h-2">一、研究过程：我核对了什么</a></li><li><a href="#h-3">二、第 1 条：动手前，先让 AI 复述目标</a></li><li><a href="#h-4">三、第 2 条：反过来让 AI 采访你</a></li><li><a href="#h-5">四、第 3 条：让 AI 说人话（/bro）</a></li><li><a href="#h-6">五、第 4 条：缺词就摊牌，让 AI 教你专业术语</a></li><li><a href="#h-7">六、第 5 条：敢提「痴人说梦」的目标（必须配防作弊保险）</a></li><li><a href="#h-8">七、第 6 条：be empirical（拿证据，不接受「我修好了」）</a></li><li><a href="#h-9">八、第 7 条：规则大扫除——证据很硬，但最容易被误读成「全删」</a></li><li><a class="lv3" href="#h-10">文献核查：支持「精简」，不支持「所有规则都是垃圾」</a></li><li><a href="#h-11">九、流传数字核查表：哪些能引用，哪些要打问号</a></li><li><a href="#h-12">十、对改进工作流真正有用的 4 个开源项目</a></li><li><a href="#h-13">十一、最小落地清单（今天就能做，零安装）</a></li><li><a href="#h-14">参考文献与信源链接</a></li></ul></aside>
+    </div>
+    <div class="article-footer-card">
+      <div><b>写在最后</b>：如果你有实测对照结果或不同看法，欢迎在 Issues 里贴出证据讨论。</div>
+      <a class="action-link" href="https://github.com/cysekeen">关注 GitHub @cysekeen ↗</a>
+    </div>
+
+  </main>
+  <footer class="site-footer">
+    <div>© 2026 cysekeen · 个人学习笔记，观点与实验记录非正式学术论文 · 引用请注明出处</div>
+    <div>
+      <a href="https://github.com/cysekeen">GitHub @cysekeen</a> ·
+      <a href="https://github.com/cysekeen/cysekeen.github.io">本站源码仓库</a> ·
+      <a href="../../feed.xml">RSS 订阅</a>
+    </div>
+  </footer>
+  <button type="button" class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -5,7 +5,14 @@
     <link>https://cysekeen.github.io/</link>
     <description>CSAPP、Pwn 与 AI 使用心得学习笔记</description>
     <language>zh-CN</language>
-    <lastBuildDate>2026-12-29T00:00:00+08:00</lastBuildDate>
+    <lastBuildDate>2026-12-30T00:00:00+08:00</lastBuildDate>
+    <item>
+      <title>7 条「顶级 AI 提示词」逐条核对：哪些真有用，哪些得加个保险？</title>
+      <link>https://cysekeen.github.io/posts/seven-ai-prompts-verified/</link>
+      <guid>https://cysekeen.github.io/posts/seven-ai-prompts-verified/</guid>
+      <pubDate>2026-12-30T08:00:00+08:00</pubDate>
+      <description>把最近刷屏的 7 条极简提示词逐句对照 Lauren Tan（@poteto）的英文原帖与 pstack 开源技能源码，结合 6 篇论文与官方工程报告，查清每条为什么有效、哪里被夸大，以及普通人怎么接进工作流。</description>
+    </item>
     <item>
       <title>提示词越乱反而越好？拆解 xQc 的「咆哮编程」与那条 B 站视频后，我重新理解了提示词</title>
       <link>https://cysekeen.github.io/posts/xqc-messy-prompts/</link>
