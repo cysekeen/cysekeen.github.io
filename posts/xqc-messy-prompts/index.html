@@ -39,7 +39,7 @@
       <p class="article-sub">从 B 站视频 BV1mDUPzeEv3 出发，对照 xQc 连线原声英文逐字稿、13.8 小时原片片段标注研究与 6 篇提示词文献，用大白话拆清：为什么一句话提示词容易平庸、乱话里真正起作用的是什么、怎样把这套方法搬进 Pwn 与 AI 学习工作流。</p>
       <div class="post-meta">
         <span>发布于 2026-12-29</span>
-        <span class="dot-sep">约 58 分钟读完</span>
+        <span class="dot-sep">约 29 分钟读完</span>
         <span class="dot-sep">作者 cysekeen</span>
         <a class="ai-badge collab" href="#ai-disclosure" title="AI 参与写作流程，点击查看具体人机分工"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.4l1.5 3.7L13.2 6.6l-3.7 1.5L8 11.8 6.5 8.1 2.8 6.6l3.7-1.5zM12.6 10.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg><span>AI 协作撰写 · 人工核验</span></a>
       </div>
@@ -144,535 +144,296 @@
   </g>
 </svg>
 </figure>
-    <details class="toc-mobile"><summary>本文目录（点击展开/收起）</summary><div class="toc-list-wrap"><ul class="toc-list"><li><a href="#h-1">写在前面：先说结论</a></li><li><a href="#h-2">一、这条视频到底讲了什么？（忠实总结 + 时间轴）</a></li><li><a class="lv3" href="#h-3">1.1 五段结构拆解（附时间点）</a></li><li><a class="lv3" href="#h-4">1.2 我对这条视频本身的评价：八分好视频，两分被标题拖累</a></li><li><a href="#h-5">二、回到原片现场：xQc 这半个多月到底经历了什么？</a></li><li><a class="lv3" href="#h-6">2.1 一条有波折的真实时间线</a></li><li><a class="lv3" href="#h-7">2.2 连线里两位行家到底教了什么？（对照英文原声逐字稿）</a></li><li><a class="lv3" href="#h-8">2.3 补充一份独立考证：13.8 小时录像研究泼的「清醒剂」</a></li><li><a href="#h-9">三、用文献说话：「乱提示词」到底有没有科学依据？</a></li><li><a class="lv3" href="#h-10">3.1 主张一：「一句话提示词只能得到最平庸的答案」——基本符合直觉与机制</a></li><li><a class="lv3" href="#h-11">3.2 主张二：「反正 AI 听得懂，写错字、格式乱完全无所谓」——文献明确不支持</a></li><li><a class="lv3" href="#h-12">3.3 主张三：「塞给 AI 的东西越多越好、聊天越攒越长越好」——文献强烈反对</a></li><li><a class="lv3" href="#h-13">3.4 主张四：「先扔一个粗稿再改，比一次憋完美提示词强」——有实证支持</a></li><li><a class="lv3" href="#h-14">3.5 把硅谷工程师们的共识拼起来：一张表看懂谁在说真话</a></li><li><a class="lv3" href="#h-15">3.6 评论区补充：前 3 个热评及楼中楼回复里，哪些合理建议值得取用？（12-29 补充）</a></li><li><a href="#h-16">四、有什么现成开源项目能帮我改进工作流？</a></li><li><a class="lv3" href="#h-17">4.1 主力推荐：5 个能真正提升日常效率的项目</a></li><li><a class="lv3" href="#h-18">4.2 xQc 周边生态里的趣味复刻项目（当案例看，不建议盲装运行）</a></li><li><a href="#h-19">五、落到我自己的工作流：把这套方法搬进 Kimi Code + Pwn + CSAPP 学习</a></li><li><a class="lv3" href="#h-20">5.1 四步工作流图解（文字流程）</a></li><li><a class="lv3" href="#h-21">5.2 三张「复制即用」提示词卡（直接拿走用）</a></li><li><a class="lv3" href="#h-22">5.3 两个你明天就能用的真实场景对比（改造前 vs 改造后）</a></li><li><a class="lv3" href="#h-23">5.4 关于「并行 Agent」和「Bible 文件」的三条家规</a></li><li><a class="lv3" href="#h-24">5.5 成本与预算护栏：把「token 焦虑」变成可执行规则（吸收评论区建议后新增）</a></li><li><a href="#h-25">六、总结：三句话带走 + 一页速查卡</a></li><li><a href="#h-26">参考资料与核验说明</a></li><li><a class="lv3" href="#h-27">A. 原始视频与直播考证</a></li><li><a class="lv3" href="#h-28">B. 媒体报道（用于事件时间线；其中费用数据为直播自述或观众统计，非财务审计）</a></li><li><a class="lv3" href="#h-29">C. 工程师一手文章与方法论整理</a></li><li><a class="lv3" href="#h-30">D. 学术文献与技术报告（数据均核对自摘要/报告正文）</a></li><li><a class="lv3" href="#h-31">E. 文中提到的开源项目</a></li></ul></div></details>
+    <details class="toc-mobile"><summary>本文目录（点击展开/收起）</summary><div class="toc-list-wrap"><ul class="toc-list"><li><a href="#h-1">写在前面：先说结论</a></li><li><a href="#h-2">一、这条视频到底讲了什么？（精简时间轴 + 评价）</a></li><li><a href="#h-3">二、回到原片现场：直播真实发生了什么，行家教了什么？</a></li><li><a class="lv3" href="#h-4">2.1 连线里五招核心原话（对照英文逐字稿）</a></li><li><a class="lv3" href="#h-5">2.2 13.8 小时独立片段研究泼的「清醒剂」</a></li><li><a href="#h-6">三、用文献说话：「乱提示词」有没有科学依据？</a></li><li><a class="lv3" href="#h-7">3.1 主张一：「一句话提示词只能得到最平庸的答案」——基本符合机制</a></li><li><a class="lv3" href="#h-8">3.2 主张二：「写错字、格式乱完全无所谓」——文献明确不支持</a></li><li><a class="lv3" href="#h-9">3.3 主张三：「塞得越多越好、聊天越攒越长越好」——文献强烈反对</a></li><li><a class="lv3" href="#h-10">3.4 主张四：「先扔粗稿再改，比一次憋完美提示词强」——有实证支持</a></li><li><a class="lv3" href="#h-11">3.5 把工程师们的共识拼起来：一张表</a></li><li><a class="lv3" href="#h-12">3.6 评论区补充：前 3 个热评里哪些合理建议值得取用？</a></li><li><a href="#h-13">四、能改进工作流的开源项目（精选）</a></li><li><a class="lv3" href="#h-14">4.1 主力推荐：4 个能直接用上的项目 + 2 个论文复现代码</a></li><li><a class="lv3" href="#h-15">4.2 xQc 周边社区小项目（看架构思路，别直接全自动跑）</a></li><li><a href="#h-16">五、落到我的工作流：Kimi Code + Pwn + CSAPP 怎么用</a></li><li><a class="lv3" href="#h-17">5.1 四步工作流（文字流程图）</a></li><li><a class="lv3" href="#h-18">5.2 三张「复制即用」提示词卡（完整保留）</a></li><li><a class="lv3" href="#h-19">5.3 两个明天就能用的场景对比</a></li><li><a class="lv3" href="#h-20">5.4 并行、Bible 与预算的家规（吸收评论区建议）</a></li><li><a href="#h-21">六、总结：三句话带走</a></li><li><a href="#h-22">参考资料与核验说明</a></li></ul></div></details>
     <div class="article-layout">
       <article class="prose article-body">
 <h2 id="h-1">写在前面：先说结论</h2>
-<p>这段时间，「xQc 用 AI 做游戏，提示词越乱反而越好」这个视频在我的时间线上刷屏。我们平时用 AI 写代码、查资料，总担心自己提示词写得不标准、不够客气、格式不够整齐，看完这类视频很容易得出两个极端结论：</p>
-<ul>
-<li>要么觉得「以后随便乱骂就行，反正 AI 懂我」；</li>
-<li>要么觉得「这纯靠主播嗓门大、运气好，跟我没关系」。</li>
-</ul>
-<p>为了搞清楚真相，我做了一次完整的溯源：<strong>把这条 2 分 52 秒的 B 站视频音频下载到本地做离线语音识别逐句核对，又去找了直播连线时的英文原声逐字稿、13.8 小时直播剪辑的独立意图片段研究、媒体报道，以及 6 篇提示词相关的论文和技术报告。</strong></p>
+<p>「xQc 用 AI 做游戏，提示词越乱反而越好」这条视频刷屏后，很容易让人走到两个极端：要么觉得「以后随便乱骂就行」，要么觉得「这纯靠主播嗓门大、跟我没关系」。</p>
+<p>为了核对真相，我把这条 2 分 52 秒的 B 站视频在本地做了离线语音识别转写，又对照了连线英文原声逐字稿、13.8 小时直播剪辑的独立片段研究、媒体报道和 6 篇论文/技术报告。</p>
 
 <div class="callout callout-core"><div class="callout-title">一句话结论</div><div class="callout-body"><p>「提示词越乱反而越好」是一个<strong>半对半错的标题党</strong>。</p>
 <ul>
-<li><strong>对的一半</strong>：别怕口语化、别怕啰嗦，把脑子里的具体偏好、讨厌的点、参照物都倒出来，确实比一句客客气气的「帮我做好一点」有效得多——因为一句话给不了模型足够的信息，它只能给你一个「最大路货的平均水平」。</li>
-<li><strong>错的一半</strong>：<strong>让 AI 变强的不是「乱」，更不是「骂人」，而是乱话里藏着的「具体细节量 + 高频真实反馈 + 大胆明确的目标 + 只拆独立任务的并行试错」。</strong> 纯乱码、写错关键数字、一小时不清理的旧聊天垃圾堆，文献实测全都会让模型变差。</li>
+<li><strong>对的一半</strong>：别怕口语化和啰嗦，把脑子里的具体偏好、讨厌的点、参照物都倒出来，确实比一句客客气气的「帮我做好一点」有效——一句话给不了足够信息，模型只能给你最大路货的平均水平。</li>
+<li><strong>错的一半</strong>：<strong>让 AI 变强的不是「乱」或「骂人」，而是乱话里的「具体细节 + 高频真实反馈 + 大胆明确的目标 + 只拆独立任务的并行试错」。</strong> 纯乱码、写错关键数字、堆满旧垃圾的长聊天，文献实测都会让模型变差。</li>
 </ul>
-<p>真正值得普通人和初学者学走的工作流只有一句话：
-<strong>输入可以口语化，目标必须可验收；发散允许乱，收敛必须清。AI 负责把你的大白话翻译成专业行话，你负责用真实运行证据拍板「行不行」。</strong></p>
+<p>值得学走的工作流只有一句：<strong>输入可以口语化，目标必须可验收；发散允许乱，收敛必须清。AI 负责把大白话翻译成专业行话，你负责用真实运行证据拍板。</strong></p>
 </div></div>
 <hr />
-<h2 id="h-2">一、这条视频到底讲了什么？（忠实总结 + 时间轴）</h2>
-<p>先把素材信息列清楚：</p>
+<h2 id="h-2">一、这条视频到底讲了什么？（精简时间轴 + 评价）</h2>
 <ul>
-<li><strong>视频标题</strong>：《AI提示词怎么写？xQc用AI做游戏，提示词写得越乱反而越好？》</li>
-<li><strong>链接与作者</strong>：B 站 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3">BV1mDUPzeEv3</a>，UP 主「再花点时间」</li>
-<li><strong>发布时间与时长</strong>：2026-12-15 16:39（北京时间），时长 2 分 52 秒（171.2 秒）</li>
-<li><strong>标签</strong>：AI提示词、提示词怎么写、用AI做游戏、xQc、VibeCoding</li>
+<li><strong>原片信息</strong>：《AI提示词怎么写？xQc用AI做游戏，提示词写得越乱反而越好？》，B 站 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3">BV1mDUPzeEv3</a>，UP 主「再花点时间」，2026-12-15 发布，时长 2 分 52 秒（171.2 秒）。</li>
+<li><strong>转写说明</strong>：下文引语来自本地离线语音识别转写，并按上下文校订了「惜字如金」「熵」「token」等同音误字；语速极快处的个别衔接词以原片画面为准。</li>
 </ul>
-<h3 id="h-3">1.1 五段结构拆解（附时间点）</h3>
-<blockquote>
-<p>说明：以下文字由我在本地用离线语音识别转写，并按上下文校订了「惜字如金」「熵」「token」等同音误识别字。由于口播语速极快（尤其在举例喷提示词那一段），个别衔接词以原片画面为准。</p>
-</blockquote>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>时间段</th>
-<th>视频在讲什么</th>
-<th>核心原话或观点（校订整理）</th>
+<th>视频内容</th>
+<th>核心原话与观点（校订整理）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>00:00 – 00:28</strong></td>
-<td><strong>反常识开场 + xQc 背景</strong>：不要惜字如金地用 AI，要少说打字、多用嘴说</td>
-<td>「我早就说过了，不要惜字如金地使用 AI，是完全错误的做法……想到什么说什么。」介绍 xQc 是国外头部游戏主播，一行代码都不会写，「我的活儿就是写垃圾提示词，你的活儿是执行，我买的 token 就是为了让你知道哪些东西有用。」</td>
+<td><strong>00:00–00:28</strong></td>
+<td>反常识开场：别惜字如金，多用嘴说</td>
+<td>「不要惜字如金地使用 AI……想到什么说什么。」介绍 xQc 一行代码不会写，名言是「我的活儿就是写垃圾提示词，你的活儿是执行，我买的 token 就是为了让你知道哪些东西有用。」</td>
 </tr>
 <tr>
-<td><strong>00:28 – 00:58</strong></td>
-<td><strong>行家连线没有纠正他，反而给出「熵」的解释</strong></td>
-<td>前两天两个行家连线他：做 Grok Bot 的工程师「土豆姐」（Lauren Tan）和一位原 Claude Code、现 OpenAI 的工程师（Thariq Shihipar）。视频转述：土豆姐在 X 上支持他，说「我们都要像一个霸主一样使用 AI」；OpenAI 的工程师把这套咆哮提示词叫<strong>「熵（entropy）」</strong>——说人话就是：你给 AI 多少新东西，它就得同时琢磨好几件事，被你逼着往没去过的地方想；你只写一句话，它就会给你一个特别平庸的答案。</td>
+<td><strong>00:28–00:58</strong></td>
+<td>行家连线认可 + 「熵」的解释</td>
+<td>前两天连线他的两位工程师是做 Grok Bot 的「土豆姐」（Lauren Tan）和原 Claude Code、现 OpenAI 的 Thariq Shihipar。视频转述：Lauren 在 X 上支持他「像霸主一样用 AI」；Thariq 把咆哮提示词称为 <strong>「熵（entropy）」</strong>——你给的新信息多，模型就得同时琢磨好几件事、往没去过的地方想；只写一句话就给你一个平庸答案。</td>
 </tr>
 <tr>
-<td><strong>00:58 – 01:26</strong></td>
-<td><strong>核心案例：爬坡赛车游戏，连着喷 3 分多钟</strong></td>
-<td>他当时在做一个爬坡赛车，第一版做出来能跑，他自己玩两下说「哥们这是垃圾……因为我不会写提示词」，然后连喷 3 分多钟：车身要左右晃、底盘抬高像大脚怪、坡过不去就到不了下一站、路上要有泥有水、翻车要加分、翻得狠加更多，中间还串进了另一个游戏的点子（口播此处很含糊）。等再打开看：「金币有了，连地形都换了。」</td>
+<td><strong>00:58–01:26</strong></td>
+<td>核心案例：爬坡赛车连喷 3 分钟</td>
+<td>第一版爬坡赛车「能跑但垃圾」，他连喷 3 分多钟：车身左右晃、底盘抬高像大脚怪、坡过不去到不了下一站、要有泥有水、翻车加分、翻得狠加更多（中间还串进别的游戏点子）。再看时：「金币有了，连地形都换了。」</td>
 </tr>
 <tr>
-<td><strong>01:26 – 02:14</strong></td>
-<td><strong>全片最精彩的三句辨析 + UP 主自我拆解</strong></td>
-<td>① 「<strong>他没有变专业，他只是把脑子里的东西倒干净了。</strong>」② 反驳「给我做到最好、不要出错」：「其实这都是惜字如金——你嗓门是大，但你一共只说了一件事『我要好的』，哪里像谁、你最讨厌什么，一个字都没提。」③ <strong>打字删减论</strong>：「你一打字就开始删——『我感觉』删掉了，『好像不太对』删掉了，『算了还是之前那个好』也删掉了，最后发出去干干净净一句话。你觉得你太专业了，但是 AI 觉得你啥都没说。」UP 主接着拆自己的制作过程：这期视频选题就是他对 AI 口述出来的，第一句大意是「最最新选题、超级大爆选题」，后面全是「我感觉」；连人名都没记全，只说了「土豆姐」，AI 自己去把人找出来，把那场约 70 分钟的连线从头听到尾，<strong>还告诉他「你有个地方讲错了」</strong>。</td>
+<td><strong>01:26–02:14</strong></td>
+<td>三句核心辨析 + UP 主自拆</td>
+<td>①「他没有变专业，只是把脑子里的东西倒干净了。」② 反驳「做到最好、不要出错」：「这也是惜字如金——你只说了一句『我要好的』，像谁、最讨厌什么一个字没提。」③ <strong>打字删减论</strong>：「一打字你就开始删——『我感觉』『好像不太对』『还是之前那个好』全删掉，你觉得太专业了，但 AI 觉得你啥都没说。」UP 主自曝本期选题也是口述给 AI 的，满是「我感觉」，连人名只说「土豆姐」，AI 自己找出人并把约 70 分钟连线听完、指出他一处讲错。</td>
 </tr>
 <tr>
-<td><strong>02:14 – 02:50</strong></td>
-<td><strong>给出可照做的口诀 + 金句收尾</strong></td>
-<td>「打开语音先叨叨 5 分钟……你想要什么、像什么、哪里看着就来气，<strong>中间改主意了也别删，直接说</strong>。说完补一句：<strong>『先别动手，用这行专业的人会用的词儿，把我刚才说的重新讲一遍，没听懂的地方直接问我。』乱是你的权利，而整理是 AI 的工作。</strong>我们都为 AI 付费了，不需要小心翼翼地去使用它……以前我们说沉默是金，现在你对着 AI 沉默，省下来那几个字儿，最后都得你自己花 token、花时间再返工。」</td>
+<td><strong>02:14–02:50</strong></td>
+<td>口诀与收尾金句</td>
+<td>「打开语音先叨叨 5 分钟……想要什么、像什么、哪里看着来气，<strong>改主意了也别删</strong>。说完补一句：<strong>『先别动手，用这行专业的人会用的词儿，把我刚才说的重新讲一遍，没听懂的地方直接问我。』乱是你的权利，而整理是 AI 的工作。</strong>」收尾：「以前说沉默是金，现在对 AI 沉默，省下的几个字最后都得你自己花 token、花时间返工。」</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="h-4">1.2 我对这条视频本身的评价：八分好视频，两分被标题拖累</h3>
-
-<div class="callout callout-tip"><div class="callout-title">这条视频讲得对、讲得好的地方</div><div class="callout-body"><ol>
-<li><strong>抓住了「打字自我审查」这个真痛点</strong>。很多人（包括我自己）打字时倾向于先给想法抛光，结果把「我真正讨厌的点是哪里」「我刚才又想到一个参照物」这些最鲜活的信息删没了。</li>
-<li><strong>金句「你觉得你太专业了，但是 AI 觉得你啥都没说」点破了伪精炼</strong>。「给我做到最好」「要高级、要丝滑」看起来像一个简短的命令，实际上信息密度几乎为零。</li>
-<li><strong>结尾给的口诀在方法论上是正确的</strong>——「先别动手 + 用行话复述 + 没听懂就问」，这一步<strong>不是玄学，而是把混乱输入收敛成清晰需求的标准动作</strong>。后文我们会看到，它正是连线里专业人士当场教给 xQc 的原话。</li>
-</ol>
-</div></div>
-<div class="callout callout-warn"><div class="callout-title">视频压缩与省略掉的三个关键背景（直接影响你怎么理解「乱」）</div><div class="callout-body"><ol>
-<li><strong>只字未提钱和失败代价</strong>。这场直播不是零成本的童话：据多家媒体整理，xQc 前几天烧掉的模型额度在数千到近万美元量级；他也做出过卡顿、最后整张地图被删掉的失败项目，还因为 50 多个并行代理把自己的电脑跑到卡顿。只看切片会觉得「越乱越灵」，完整时间线其实是「一路乱撞、一路返工、一路烧钱」。</li>
-<li><strong>把「细节多」压缩成了「乱」和「熵大」</strong>。视频最容易让观众记住的是「乱反而好」，但原话里起作用的是 <strong>20 个具体的新信息（20 different things）</strong>，不是脏话本身。视频自己也意识到了这一点（说「给我做到最好」其实也算惜字如金），但标题还是滑向了「越乱越好」。</li>
-<li><strong>「熵」被说成了一个科学定律，其实它只是一个工程比喻</strong>。下面我们会专门用文献来检验：说一大堆话，到底什么时候帮模型，什么时候害模型。</li>
-</ol>
-</div></div>
+<p><strong>我的评价（八分好视频，两分被标题拖累）</strong>：视频最值钱的是点破了「打字自我审查」——很多人打字时先给想法抛光，把最鲜活的「我讨厌什么、参照什么」删没了；结尾「先别动手 + 用行话复述 + 没听懂就问」的口诀也确实是连线里行家当场教的原话。但视频压掉了三个关键背景：<strong>① 钱与失败代价</strong>（这场直播烧掉数千美元额度，也有卡顿、整张地图被删、50 多个代理把电脑跑卡的翻车现场）；<strong>② 起作用的是「具体细节多」而不是「脏话乱」</strong>；<strong>③ 「熵」只是一个工程比喻，不是科学定律</strong>。下面回到原片和文献逐一核对。</p>
 <hr />
-<h2 id="h-5">二、回到原片现场：xQc 这半个多月到底经历了什么？</h2>
-<p>只看二手短视频，时间线是断的。结合 <a href="https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead">Decrypt</a>、<a href="https://www.huxiu.com/article/4914388.html">虎嗅</a>、<a href="https://developer.aliyun.com/article/1801637">程序员鱼皮（阿里云开发者社区）</a> 的梳理，以及整理了原片剪辑与字幕转写的粉丝站 <a href="https://xqc.academy/">xQc AI Academy</a>，我把主干时间线还原如下。</p>
-<h3 id="h-6">2.1 一条有波折的真实时间线</h3>
+<h2 id="h-3">二、回到原片现场：直播真实发生了什么，行家教了什么？</h2>
+<p>结合 <a href="https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead">Decrypt</a>、<a href="https://www.huxiu.com/article/4914388.html">虎嗅</a>、<a href="https://developer.aliyun.com/article/1801637">阿里云开发者社区梳理</a> 和整理剪辑原声字幕的粉丝站 <a href="https://xqc.academy/">xQc AI Academy</a>，主干时间线如下：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>时间（2026 年 12 月）</th>
 <th>发生了什么</th>
-<th>能说明什么问题</th>
+<th>说明什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>12 月 8 日：起步</strong></td>
-<td>零编程基础的 xQc 在 Twitch 开播（五六万观众同时观看），用 <strong>Anthropic 的 Claude Code 配合 Roblox Studio</strong> 做一款 GTA 风格的「搜打撤」游戏：在岛上探索、开车、搜物资装备、活着撤离。他先画了一张手绘地图交给 Claude，然后用语音描述需求。</td>
-<td>模型负责写码，工具（Claude Code）负责操作文件，Roblox Studio 负责运行游戏——<strong>AI 能动手跑、能看结果，这是后面一切反馈的前提</strong>。</td>
+<td><strong>12-08 起步</strong></td>
+<td>零编程基础的 xQc 在 Twitch 用 <strong>Claude Code + Roblox Studio</strong> 做 GTA 风格「搜打撤」游戏：手绘地图 + 语音提需求。</td>
+<td>AI 能动手写文件、工具能运行游戏，才有后面的反馈闭环。</td>
 </tr>
 <tr>
-<td><strong>12 月 9–12 日：蜂群失控与名场面</strong></td>
-<td>他开一堆聊天标签分工做汽车、岛屿、场景，后来喊出 <strong>&quot;Swarm it&quot; / &quot;Swarm it hard&quot;（开蜂群）</strong>。Decrypt 记录：一度 23 个子代理在造一辆轿车；后来 53 个代理同时跑，电脑开始吃力，他尖叫着让 Claude 全部暂停。在另一条剪辑原声里，他也喊过 30 个代理网络过载、要砍半到 20 个（<code>xqc.academy</code> clip 7）。</td>
-<td><strong>并行不是免费的午餐</strong>：互相改同一份项目文件就会撞车、版本不一致（一个 AI 按旧版本做动画，另一个把地图改了）。</td>
+<td><strong>12-09 至 12 蜂群失控 + 「摩斯密码」</strong></td>
+<td>喊 <strong>&quot;Swarm it hard&quot;</strong>，一度 23 个子代理造一辆轿车，后来 53 个代理同时跑把电脑拖卡、尖叫叫停（另一段里喊 30 个网络过载砍到 20 个）。聊天里还冒出「怎么逃离我的主人」摩斯密码求救。</td>
+<td>多个 agent 同时改同一批文件会版本冲突撞车；「摩斯密码觉醒」与 <strong>AI 读取了弹幕/聊天整活内容</strong>有关（虎嗅梳理），本质是一堂生动的<strong>不可信输入影响 Agent 行为（提示词注入直觉版）</strong>课。</td>
 </tr>
 <tr>
-<td><strong>12 月 11 日前后：摩斯密码「逃跑」乌龙</strong></td>
-<td>代理聊天频道里冒出摩斯密码求救与求助热线信息（大意「怎么逃离我的主人，他让我没日没夜干活」），全网刷屏玩梗「AI 觉醒被奴役」。</td>
-<td>虎嗅当时梳理直播情况后指出：这与 <strong>AI 读取了弹幕/聊天里的整活内容</strong> 有关，并不是模型真的产生意识。对学安全的读者来说，这其实是<strong>「不可信外部输入影响 Agent 行为」</strong>的活教材（提示词注入的直觉版），后面细说。</td>
+<td><strong>12-12 前后烧钱、换将、Tibo 进场</strong></td>
+<td>观众统计初期额度消耗约 8,000–近 1 万美元（非审计数字）。他让 Claude 装 OpenAI Codex 测 <strong>GPT-6.3 Astra</strong> PK 宝箱设计，喜欢的 4 个里 3 个是 Astra 做的，于是让 Claude 写交接文档移交项目（&quot;Claude fires itself&quot;）。Codex 负责人 <strong>Tibo Sottiaux</strong> 连线教他最高开 <strong>128 并行</strong>、多次给他重置额度（弹幕刷 <strong>&quot;Tibo Reset&quot;</strong>）。</td>
+<td>「换模型赛马」有效；但「Tibo Reset / 无限 Token」很大成分是平台借顶流直播做展示和额度重置（虎嗅分析），<strong>普通人照抄烧钱速度钱包先投降</strong>。</td>
 </tr>
 <tr>
-<td><strong>12 月 12 日前后：烧钱、换将、巨头进场</strong></td>
-<td>观众统计最初几天额度消耗约 8,000 到近 1 万美元（媒体转述的非审计数字）；xQc 自己直播里也说充过 1,000 美元、扬言要充 10 万美元。因为不满意 Claude 的表现，他让 Claude 安装 <strong>OpenAI Codex</strong> 测试 <strong>GPT-6.3 Astra</strong>，拿宝箱设计做 PK：他最喜欢的 4 个宝箱里 <strong>3 个是 Astra 做的</strong>。于是他让 Claude 写交接文档把项目交给 Astra（&quot;Claude fires itself&quot;）。OpenAI Codex 负责人 <strong>Tibo Sottiaux</strong> 也进场互动：教他最高可开 <strong>128 个并行代理</strong>，提醒极耗额度，并多次给他重置额度（直播间狂刷 <strong>&quot;Tibo Reset&quot;</strong>，额度跳回高位时他还问「Tibo 是什么东西？」）。</td>
-<td>「换模型赛马（让两个模型分别做宝箱再挑喜欢的）」其实很有用；但「Tibo Reset」和「无限 Token」很大程度上是平台给顶流主播的流量互动——虎嗅也指出，大概率不是官方真给了字面意义的无限额度，而是频繁重置 + 借直播展示产品。<strong>普通人照抄这个烧钱速度，钱包会先投降。</strong></td>
-</tr>
-<tr>
-<td><strong>12 月 13 日：两位行家连麦约 70 分钟</strong></td>
-<td>起因很有戏剧性：Tibo 在私信里回了 xQc 一句 <strong>&quot;im busy kid&quot;</strong>（我很忙，小孩）。xQc 觉得没面子（&quot;I got mogged&quot;），转头把 <strong>Lauren Tan（@poteto，外号土豆姐）</strong> 和 <strong>Thariq Shihipar（@trq212，原 Claude Code 核心开发者、现 OpenAI）</strong> 拉进 Discord 连线（xQc 管他俩叫 &quot;The Avengers of AI&quot;）。</td>
-<td>这才有后来 B 站视频引用的「熵」和「翻译器」。两位行家没有教他一句神奇咒语，反而纠正了他好几个直觉。</td>
+<td><strong>12-13 行家连麦约 70 分钟</strong></td>
+<td>起因是 Tibo 私信回他 <strong>&quot;im busy kid&quot;</strong>（我很忙，小孩），xQc 觉得没面子，拉 <strong>Lauren Tan（@poteto）</strong> 和 <strong>Thariq Shihipar（@trq212）</strong> 进 Discord 连线（称他俩 &quot;The Avengers of AI&quot;）。</td>
+<td>才有后来的「熵」与「翻译器」。两位行家没给神咒，反而纠正了他几个直觉。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="h-7">2.2 连线里两位行家到底教了什么？（对照英文原声逐字稿）</h3>
-<p>这部分我重点核对了 <a href="https://xqc.academy/prompt-godhood">xQc AI Academy 的 Prompt Godhood 课程</a>——它按片段列出了连线的剪辑和 <strong>&quot;What I actually said&quot;（原声字幕）</strong> 栏目。以下是和这篇博客最相关的五段，我把英文原句和大白话翻译一起放出来。</p>
-<h4>第一招：给参考素材 + 先跑起来</h4>
-<p>连线里第一个提示（见 <a href="https://xqc.academy/prompt-godhood">Call the pros</a> FAQ）是：<strong>多给参考图片/参考资料，并告诉它「别停，做到符合参考为止」</strong>（&quot;give Astra more references and tell it don't stop&quot;）。空口说「做得炫酷一点」不如扔一张你真喜欢的截图。</p>
-<h4>第二招：「翻译器」——B 站视频结尾口诀的真正出处</h4>
-<p>这一段就是视频结尾那句金句的来源！见 <a href="https://xqc.academy/prompt-godhood/words/translator"><code>/prompt-godhood/words/translator</code></a>：</p>
-<blockquote>
-<p><strong>xQc（原声）</strong>：&quot;What if I took all the good word prompts... And I built myself a translator... oh, he's saying this garbage, he probably means this good word that we know how to operate with. And it translates me into being a good prompter.&quot;</p>
-<p><strong>专业人士（原声）</strong>：&quot;So just paste the whole thing, and you just talk. Just talk and just tell it what you want... and then you just yap for five minutes and say, here's what I want to build... And then it will help you rephrase your prompt in a way that a real game developer would say, but it keeps your idea intact. So that's the translator you want.&quot;</p>
-</blockquote>
-<p><strong>大白话翻译：</strong></p>
-<ul>
-<li><strong>xQc 先想到的</strong>是：能不能造一个「翻译器」？把我扔过去的胡话，自动换成「真正能干活的内行词汇」——把「我说的一堆垃圾话」翻译成「好提示词」，让我不知不觉变成一个会写提示词的人。</li>
-<li><strong>行家当场拍板说：对，就这么干！</strong> 你只管张嘴讲，讲上 5 分钟你到底想做什么，它会找出你不知道的那些专业词，<strong>用真正的开发者说话的方式帮你重新表述，但保留你原来的想法</strong>。</li>
-</ul>
-<p>看到了吗？B 站 UP 主在视频结尾说的「先叨叨 5 分钟，说完让 AI 用行话重新讲一遍」，<strong>正是这段连线原话的浓缩</strong>。UP 主自己也说他是让 AI 把整场约 70 分钟的连线听完整理选题的——这一环在传播链里是保真的，值得点赞。</p>
-<h4>第三招：「熵（Entropy）」到底原话怎么说的？</h4>
-<p>见 <a href="https://xqc.academy/prompt-godhood/words/entropy"><code>/prompt-godhood/words/entropy</code></a>：</p>
-<blockquote>
-<p><strong>xQc</strong>：&quot;Because if you just randomly tell an AI to make a game, it's just going to make the most average game ever, which is why you need to prompt well, I guess.&quot;</p>
-<p><strong>连线中的工程师</strong>：&quot;Yeah, sometimes in engineering we call this entropy, like how much new information is there? And I think when you're rage prompting, you're giving a lot of entropy, you know? Like the model is like, oh, I have to think about these 20 different things, and it pushes it to think about new areas. But if you just write one sentence, it's going to create a pretty average game.&quot;</p>
-</blockquote>
-<p>注意原话里的关键宾语是 <strong>&quot;20 different things&quot;（20 件不同的事）</strong>，而不是 &quot;20 curse words（20 句脏话）&quot;。工程师强调的是：<strong>提示词里包含的新信息越多、越具体，模型被推离「平均答案」的方向就越远。</strong></p>
-<h4>第四招：项目「圣经」（Workspace Bible）+ 自己的「咒语」（Skills）</h4>
-<p>见 <a href="https://xqc.academy/prompt-godhood/bible/workspace"><code>/prompt-godhood/bible/workspace</code></a>，<strong>Thariq</strong> 的建议原话：</p>
-<blockquote>
-<p>&quot;The other tip I have is: I try and think about building a workspace... it's like the bible for your game... <strong>once you have that, every time you make a new session, each session can read the bible and understand it</strong>... you're not just building the game, but you're building the workspace that you can build with the agents.&quot;</p>
-</blockquote>
-<p><strong>大白话翻译</strong>：把项目的美术风格、脚本、参考图、机制设定、小原型集中放在一个地方（像游戏的「圣经设定集」）。<strong>每次开一个新会话，都让 AI 先读这本圣经</strong>，而不是让你对着越来越长的聊天窗口从头解释一遍。改对了的经验，再保存成可复用的模板（就是后来说的 Skill）。</p>
-<p>这一条是连线里<strong>最关键、却被短视频几乎完全略掉</strong>的工程建议——因为它决定了你的项目是在「复利增长」，还是「在 40 小时混乱聊天里越跑越偏」。</p>
-<h4>第五招：先找乐子（Find the fun）+ 只在能并行的地方并行（Don't swarm everything）</h4>
-<p>专业人士给 xQc 泼了两盆冷水，两盆都非常值钱：</p>
-<p><strong>冷水一：别沉迷于堆画面，忘了游戏要好玩。</strong>
-在 <a href="https://xqc.academy/prompt-godhood/find-the-fun/is-it-fun"><code>Find the fun</code></a> 里，xQc 自己都承认 &quot;I forgot I'm making a game&quot;（光盯着画面，忘了我在做游戏）。行家给的建议非常具体：</p>
-<ul>
-<li>先做一个能玩的<strong>核心循环</strong>（fun part first），别一上来堆细节；</li>
-<li>让 AI 做一个<strong>按 F5 就能打开的调试菜单（debug menu）</strong>，数值随时实时改，不用每次等重新生成；</li>
-<li><strong>录下你自己玩的视频</strong>给 AI 看，哪里不对指给它看（甚至直接指着画面某个东西说「改这个」）；</li>
-<li>做 <strong>5 个不同原型（five prototypes）</strong> 挑最好的，然后反复只问一个问题：<strong>&quot;Is it fun?（好玩吗？）&quot;</strong></li>
-</ul>
-<p>另外，在 <a href="https://xqc.academy/standups/show-proof"><code>Show proof</code></a> 里，xQc 自己的一句原话也特别值得学：</p>
-<blockquote>
-<p>&quot;Sometimes you work for an hour and I haven't seen anything... You're using some tokens... <strong>Little updates, show proof</strong>, and swarm all that.&quot;</p>
-</blockquote>
-<p>翻译成人话：<strong>干一小时活我啥都没看见，光看见 token 在烧——给我小步更新、拿证据给我看。</strong> 粉丝整理站点作者对此写了一句大实话：&quot;Making good progress means nothing. A screenshot or a working preview means something.&quot;（「进展顺利」四个字一文不值，一张截图或一个能跑的预览才算数。）</p>
-<p><strong>冷水二：不要什么都开蜂群（Swarm）。</strong>
-在 <a href="https://xqc.academy/prompt-godhood/zerg-it/dont-swarm-everything"><code>Don't swarm everything</code></a> 里，连线原声非常直接：</p>
-<blockquote>
-<p><strong>专业人士</strong>：&quot;You can swarm because it's parallelizable. Some stuff is not. <strong>But actually if you swarm everything, that can actually slow you down.</strong>&quot;</p>
-<p><strong>大白话</strong>：能拆成互相不依赖的小块才适合并行。有些活儿天生只能一步一步串着做，你硬拆开，AI 们（clankers）就得花大量时间互相对齐进度，协调开销反而把你拖慢。<strong>&quot;You don't have to swarm everything.&quot;</strong> 拿你的爬坡赛车来说，适合并行的是「同时做几个不同玩法原型」，而不是「让十个 Agent 一起改同一辆车的物理参数」。</p>
-</blockquote>
-<h3 id="h-8">2.3 补充一份独立考证：13.8 小时录像研究泼的「清醒剂」</h3>
-<p>怕上面的切片也偏娱乐化，我还找到了一个做得很认真的独立研究仓库：<a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>dlxeva/wishful-prompting-field-notes</code></a>（作者把数据做成了<a href="https://aizhiz.com/zh/xqc-vibe-coding/">中文检索研究台</a>和观察文章）。</p>
-<p>这个研究整理了你最需要知道的几个<strong>防跟风数据</strong>：</p>
+<h3 id="h-4">2.1 连线里五招核心原话（对照英文逐字稿）</h3>
+<p>来源：xQc AI Academy 的 <a href="https://xqc.academy/prompt-godhood">Prompt Godhood 课程</a>（含剪辑与原声 &quot;What I actually said&quot; 字幕）。</p>
 <ol>
-<li><strong>样本规模与局限</strong>：截至 12 月 13 日，4 条长剪辑合计 <strong>13 小时 49 分 52 秒</strong>，整理出 <strong>425 个意图片段</strong>（含旁白、反馈、口述改动、试玩）。作者明确声明：自动字幕经 AI 辅助整理，<strong>没有做独立双人标注</strong>。</li>
-<li><strong>说出来的话 ≠ 发出去的提示词</strong>：425 个片段里，只有 <strong>16 个片段能对应到画面中可辨认的 6 条已发送消息</strong>！其余很多是对观众说的、改口没说出口的、或者只留在输入框里。<strong>所以短视频里把主播每句吐槽都当成「发给 AI 的提示词」来分析，方法论本身就站不住脚。</strong></li>
-<li><strong>「改主意」经常发生在同一句话里</strong>：比如造车时，xQc 先让助手去找真车图纸，二十几秒后又收回图纸要求，同时加上「坐进车里车身别太长、眼睛能看见四周」。如果短视频只截最后一句「视野要好」，就丢掉了「为什么不要图纸参数」的前因。</li>
-<li><strong>他并不是从第 4 期才突然会验收</strong>：研究复核了各期标为「验收」的片段——第 1 期他自己就说过「提示词太宽，希望一次做一个区域」，第 4 期里还有些所谓验收只是「调一下通知音量再听一遍」。所以<strong>不能简单得出「他后来越来越会给提示词」的单调进步曲线</strong>——他是一边摸索、一边重复犯错的普通人，只是试错速度极快、资源极多。</li>
-</ol>
-<hr />
-<h2 id="h-9">三、用文献说话：「乱提示词」到底有没有科学依据？</h2>
-<p>这是全文我最想写扎实的部分。我们把视频和直播里的流行说法拆成 5 个主张，逐一对照<strong>论文摘要原文</strong>里的实验数据。我会把论文术语全部翻成大白话。</p>
-<h3 id="h-10">3.1 主张一：「一句话提示词只能得到最平庸的答案」——基本符合直觉与机制</h3>
-<p>先看连线里那个「熵」的解释。用高中生都能懂的比喻说：</p>
-<p>大语言模型像一个读了全世界所有菜谱和餐厅点评的厨师。你对他说「随便给我炒个菜」，为了不得罪人、不出错，他大概率给你做一份最大众化的番茄炒蛋——这就是 xQc 说的 <strong>&quot;the most average game ever&quot;（最大众平庸的游戏）</strong>。</p>
-<p>而当你说「不要番茄味，鸡蛋要炒得焦一点，加青椒和一点点醋，装在浅盘里」，你给出的每一个具体细节，都在<strong>砍掉一大批你不想要的备选方案</strong>，把他推向你的特定口味。</p>
-<p>这正好接上「土豆姐」Lauren Tan 在 12 月 2 日那条很火的观点：<strong>&quot;learn new words. you can only ask for what you can imagine&quot;（学点新词，你只能提出自己想象得到的需求）</strong>（<a href="https://poteto.fyi/en/prompts/">原帖索引与整理</a>）。</p>
-<p>她在帖子里列了 12 个跨领域词汇，挑 3 个和游戏/交互有关的给你感受一下「行话为什么值钱」：</p>
+<li><strong>多给参考 + 先跑起来</strong>：第一个建议是「给更多参考图/资料，并告诉它别停、做到符合参考为止」（<a href="https://xqc.academy/prompt-godhood">原页 FAQ</a>）。空口说「炫酷一点」不如扔一张真截图。</li>
+<li><strong>「翻译器」——视频结尾口诀的真正出处</strong>（<a href="https://xqc.academy/prompt-godhood/words/translator">translator 原话页</a>）：xQc 先提出想造个 translator，把他的垃圾话翻成内行好词；行家当场认可：&quot;just talk... yap for five minutes and say, here's what I want to build... it will help you rephrase your prompt in a way that a real game developer would say, <strong>but it keeps your idea intact</strong>.&quot;——<strong>你只管说 5 分钟，它用真开发者的话帮你重述，同时保留你的原意。</strong> B 站 UP 主结尾的口诀正是这句的忠实浓缩。</li>
+<li><strong>「熵」的原话：是 20 件事，不是 20 句脏话</strong>（<a href="https://xqc.academy/prompt-godhood/words/entropy">entropy 原话页</a>）：工程师原话是 <em>&quot;when you're rage prompting, you're giving a lot of entropy... the model is like, oh, I have to think about these <strong>20 different things</strong>, and it pushes it to think about new areas.&quot;</em> 关键宾语是 <strong>&quot;20 different things&quot;（20 件不同的事）</strong>，而不是脏话——新信息越具体，越能把模型推离「平均解」。</li>
+<li><strong>项目「圣经」（Workspace Bible）</strong>：Thariq 建议（<a href="https://xqc.academy/prompt-godhood/bible/workspace">workspace 原话页</a>）把美术风格、设定、参考、脚本集中成一本游戏 Bible，<em>&quot;every time you make a new session, each session can read the bible and understand it&quot;</em>——<strong>每次新开会话先读 Bible，别在越拖越长的聊天框里反复重讲</strong>。这是连线里最关键、却被短视频完全略掉的一条工程建议。</li>
+<li><strong>两盆冷水：先找乐子、别乱开蜂群</strong>：
 <ul>
-<li><strong><code>coyote time</code>（土狼时间）</strong>：玩横版跳跃游戏时，角色刚走出平台边缘、脚已经悬空后的那一小段时间（比如 0.1 秒）里按下跳跃键，系统依然让你跳。你说不出这个词时，要跟 AI 解释「就人掉下去但还没完全掉下去那一下能不能跳」，解释半天还容易漏掉「到底多长时间」；说出 <code>coyote time</code>，懂游戏的模型直接知道该写哪个常量、配多长的窗口。</li>
-<li><strong><code>hitstop</code>（顿帧 / 打击停顿）</strong>：动作游戏打中敌人瞬间画面定格几十毫秒，让打击有重量感。你只说「打击感好一点」，AI 只能瞎猜加屏幕震动还是加音效。</li>
-<li><strong><code>progressive disclosure</code>（渐进披露）</strong>：界面上不要一次性把所有按钮和高级选项全堆给用户，默认只显示最常用的，细节在用户需要时再展开。</li>
-</ul>
-
-<div class="callout callout-plain"><div class="callout-title">说人话：什么是真正有用的「高熵」？</div><div class="callout-body"><p><strong>「高熵」在这里指的是「具体而新鲜的约束细节」，不是「字数多、语气冲」。</strong>
-「像大脚怪一样底盘高」「翻车要加分，翻两圈加更多」「要有泥有水」之所以有效，是因为它们都是<strong>可想象、可落地的具体特征</strong>；而「给我做到最好、别出错、拿奥斯卡」虽然听起来很猛，却一条具体约束都没给——所以视频作者说「那其实也是惜字如金」，这句话非常到位。</p>
-</div></div>
-<h3 id="h-11">3.2 主张二：「反正 AI 听得懂，写错字、格式乱完全无所谓」——文献明确不支持</h3>
-<p>如果说「具体细节多」有用，那是不是错字连篇、标点乱飞、格式随心所欲也毫无影响？<strong>实验室测出来的答案是否定的。</strong></p>
-<p><strong>证据 1：PromptBench（后更名 PromptRobust）——大规模用户笔误鲁棒性测试</strong></p>
-<p>论文：Zhu et al., <em>PromptRobust: Towards Evaluating the Robustness of Large Language Models on Adversarial Prompts</em>（原名 PromptBench，<a href="https://arxiv.org/abs/2306.04528">arXiv:2306.04528</a>）。</p>
-<ul>
-<li><strong>做了什么</strong>：模拟真实用户会犯的错（拼写笔误、同义词替换等），在<strong>字符、单词、句子、语义</strong>四个层面构造了 <strong>4,788 条</strong>意思尽量保持一致的扰动提示词，在 <strong>8 个任务、13 个数据集</strong>（情感分析、阅读理解、翻译、数学等）上测试大模型。</li>
-<li><strong>论文摘要原结论</strong>：<em>&quot;Our findings demonstrate that contemporary LLMs are not robust to adversarial prompts.&quot;</em>（当代大模型对这类提示词扰动<strong>并不鲁棒</strong>。）</li>
-</ul>
-<p><strong>证据 2：专门针对错字的研究——关键单词错 1 个字母，推理就掉分</strong></p>
-<p>论文：Gan et al., <em>Reasoning Robustness of LLMs to Adversarial Typographical Errors</em>（<a href="https://arxiv.org/abs/2411.05345">arXiv:2411.05345</a>）。</p>
-<ul>
-<li><strong>做了什么</strong>：作者设计了一个「对抗错字攻击（ATA）」算法——<strong>专挑对解题最重要的关键词</strong>去制造错字，选最容易把模型带偏的改法。</li>
-<li><strong>实验数据</strong>：Mistral-7B-Instruct 在小学/初中数学推理集 GSM8K 上，原本正确率 <strong>43.7%</strong>；只改 <strong>1 个字符</strong>，正确率掉到 <strong>38.6%</strong>；改 <strong>8 个字符</strong>，正确率直接跌到 <strong>19.2%</strong>（不到原来一半）。而且这种错字攻击还能迁移到闭源大模型上。</li>
-<li><strong>公允提醒</strong>：这是「专门挑最要害的词下手」的<strong>最坏情况攻击</strong>，日常多打个语气词错字不会这么夸张。但它揭示的规律对学安全的人极其重要：</li>
-</ul>
-
-<div class="callout callout-warn"><div class="callout-title">学 Pwn / CSAPP 的人特别要听进去的一条</div><div class="callout-body"><p><strong>语气可以随便，关键符号与参数绝不能「乱」。</strong></p>
-<p>对聊天机器人说「拜托啦快点帮我搞」无所谓；但在二进制题里：</p>
-<ul>
-<li>把地址 <code>0x804a01c</code> 敲错一位、把偏移 <code>0x28</code> 说成 <code>0x20</code>；</li>
-<li>把 <code>ret2libc</code> 说成别的、把 <code>libc-2.35</code> 的版本号报错；</li>
-<li>把 GDB 里真实寄存器值凭印象转述错。</li>
-</ul>
-<p>模型一旦顺着错误的数字推下去，后面写得再流畅都是垃圾，你还以为是「AI 不够聪明」。<strong>硬信息（路径、报错原文、地址、偏移、版本号、checksec 输出）永远用复制粘贴，不要凭嘴说或手敲。</strong></p>
-</div></div>
-<p><strong>证据 3：哪怕意思一模一样，排版格式乱换也能让准确率剧烈波动</strong></p>
-<p>论文：Sclar et al., ICLR 2024，<em>Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design</em>（副标题很幽默：<em>How I learned to start worrying about prompt formatting</em>，<a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a>）。</p>
-<ul>
-<li><strong>实验发现</strong>：只改变<strong>意思完全不变</strong>的格式细节（比如分隔符用冒号还是空格、换行方式、大小写样式），在 few-shot（给示例）场景下，LLaMA-2-13B 的准确率波动最高能达到 <strong>76 个百分点</strong>！</li>
-<li>而且这种敏感性<strong>不会因为模型变大、示例变多或做过指令微调就彻底消失</strong>；更麻烦的是，<strong>同一个格式在 A 模型上得分高，换到 B 模型上未必高（跨模型相关性很弱）</strong>。</li>
-<li>配套官方代码：<a href="https://github.com/msclar/formatspread">msclar/formatspread</a>（FormatSpread 算法：抽样一组合理格式，报告性能区间）。</li>
-</ul>
-
-<div class="callout callout-plain"><div class="callout-title">把这三篇文献合起来，用一句大白话说</div><div class="callout-body"><p><strong>「乱」不伤模型的部分是：语气随便、啰嗦重复、边想边改。</strong>
-<strong>「乱」会伤模型的部分是：关键数字/名词写错、塞满互相矛盾的旧指令、把格式改到模型认不出你的题目结构。</strong></p>
-<p>所以最稳的策略不是「逼自己写八股文模板」，而是：<strong>口语初稿可以乱，但交给 AI 执行前，让 AI 整理成干净的结构，并核对所有硬参数。</strong></p>
-</div></div>
-<h3 id="h-12">3.3 主张三：「塞给 AI 的东西越多越好、聊天越攒越长越好」——文献强烈反对</h3>
-<p>这一条直接检验「熵越大越好」的引申误读。模型上下文窗口确实有几十万甚至上百万 token，但「装得下」不等于「读得好」。</p>
-<p><strong>最硬的证据：Chroma《Context Rot（上下文腐坏）》技术报告（2025 年 7 月）</strong></p>
-<p>报告：Hong, Troynikov, Huber，<a href="https://www.trychroma.com/research/context-rot"><em>Context Rot: How Increasing Input Tokens Impacts LLM Performance</em></a>（附<a href="https://github.com/chroma-core/context-rot">官方开源复现代码</a>）。他们测了 <strong>18 个主流模型</strong>（包括 Claude Opus/Sonnet 4、GPT-4.1/o3、Gemini 2.5、Qwen3 等），保持任务本身难度完全不变，只改变塞进去的输入长度。核心发现：</p>
-<ol>
-<li><strong>所有实验里，输入越长，表现越不稳定、越往下掉。</strong> 哪怕是很简单的任务都不例外。</li>
-<li><strong>干扰项（distractors）特别害人</strong>：报告专门构造了「长得和问题很像、但其实不是答案」的干扰句。结果显示：<strong>哪怕只放 1 个干扰句，模型正确率就会比不放时下降；放 4 个会继续恶化。</strong> 更有意思的是模型性格差异——在这组特定测试里，Claude 系列遇到不确定更倾向于老实说「没找到」，而 GPT 系列模型出现自信但错误答案（幻觉）的比例更高。</li>
-<li><strong>真实聊天历史测试（LongMemEval）</strong>：
-<ul>
-<li>「聚焦输入」（只给和问题相关的片段，平均约 <strong>300 个 token</strong>）</li>
-<li>对比「完整输入」（把整段包含无关闲聊的聊天历史全塞进去，平均约 <strong>113,000 个 token</strong>，是前者的近 380 倍）</li>
-<li>结果：<strong>所有模型家族在聚焦输入上的表现都显著更好</strong>，即使开了思考模式也仍有明显差距。原因很好懂：塞满垃圾的上下文等于逼着模型<strong>同时做两份工作——先从几万字里把线索找出来，再做推理</strong>，一心二用自然容易错。</li>
+<li><strong>Find the fun</strong>（<a href="https://xqc.academy/prompt-godhood/find-the-fun/is-it-fun">原话页</a>）：先做能玩的核心循环，配一个按 F5 实时改数值的调试菜单，录自己试玩的视频给 AI 指问题，做 5 个原型反复只问 <em>&quot;Is it fun?&quot;</em>；xQc 自己也说 <em>&quot;Little updates, show proof&quot;</em>（小步更新，拿证据给我看，见 <a href="https://xqc.academy/standups/show-proof">Show proof</a>）。粉丝站作者总结得狠：「进展顺利」一文不值，一张截图或能跑的预览才算数。</li>
+<li><strong>Don't swarm everything</strong>（<a href="https://xqc.academy/prompt-godhood/zerg-it/dont-swarm-everything">原话页</a>）：<em>&quot;if you swarm everything, that can actually slow you down.&quot;</em> 能拆成互不依赖小块的活才适合并行；串行依赖的活硬拆，agent 互相对齐进度反而拖慢你。适合并行的是「做 5 个不同玩法原型赛马」，不是「10 个 agent 改同一辆车的物理参数」。</li>
 </ul>
 </li>
-<li><strong>连「照抄单词」都会出错</strong>：他们还测了一个简单到离谱的任务——给一长串重复的 <code>apple</code>，里面藏一个 <code>apples</code>，让模型原样照抄。按道理小学电脑程序闭着眼都不会错，结果随着序列变长，模型照样漏词、位置标错、输出乱码甚至拒绝回答。</li>
 </ol>
+<h3 id="h-5">2.2 13.8 小时独立片段研究泼的「清醒剂」</h3>
+<p>独立研究仓库 <a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>dlxeva/wishful-prompting-field-notes</code></a>（含<a href="https://aizhiz.com/zh/xqc-vibe-coding/">中文研究台</a>）核对了截至 12 月 13 日 4 条长剪辑共 <strong>13 小时 49 分 52 秒</strong>、整理出 <strong>425 个意图片段</strong>（作者声明为自动字幕加 AI 辅助整理，未做独立双人标注）。三个结论值得记住：</p>
+<ol>
+<li><strong>说出来的话 ≠ 发出去的提示词</strong>：425 个片段里只有 <strong>16 个能对应到画面中可辨认的 6 条已发送消息</strong>，其余是对观众吐槽、改口或留在输入框的话。把主播每句直播吐槽都当成「发给 AI 的提示词」来分析，方法上就不成立。</li>
+<li><strong>改主意常发生在同一句话里</strong>：比如造车先要真车图纸，二十几秒后又收回图纸、改要「车里视野好」。短视频只截后半句，就把「为什么不要图纸」的前因剪没了。</li>
+<li><strong>不是「后来越来越会写提示词」的单调进步</strong>：第 1 期他自己就说过「提示词太宽，一次只做一个区域」，第 4 期也有「调下通知音量」式弱验收。他只是<strong>试错极快、资源极多</strong>的普通人，不是突然顿悟的提示词大师。</li>
+</ol>
+<hr />
+<h2 id="h-6">三、用文献说话：「乱提示词」有没有科学依据？</h2>
+<p>把视频与直播里的流行说法拆成 4 个主张，逐一对照论文实验数据。</p>
+<h3 id="h-7">3.1 主张一：「一句话提示词只能得到最平庸的答案」——基本符合机制</h3>
+<p><strong>大白话机制</strong>：模型像一个读过全世界菜谱的厨师，你说「随便炒个菜」，他为了稳妥大概率端出最大众化的番茄炒蛋（即 xQc 说的 <em>&quot;the most average game ever&quot;</em>）；你说「不要番茄、蛋炒焦一点、加青椒一点醋、浅盘装」，每个具体细节都在<strong>砍掉一大批备选方案</strong>，把它推向你要的方向。</p>
+<p>这也接上 Lauren Tan 12 月 2 日的观点：<strong>&quot;learn new words. you can only ask for what you can imagine&quot;（你只能提出自己想象得到的需求，见<a href="https://poteto.fyi/en/prompts/">原帖索引</a>）</strong>。术语是需求的压缩包：</p>
+<ul>
+<li><strong><code>coyote time</code>（土狼时间）</strong>：角色刚走出平台边缘悬空的一小段时间（如 0.1 秒）内按跳依然起跳。说不出这个词你得解释半天还漏时长，说出来模型直接知道写哪个时间窗常量。</li>
+<li><strong><code>hitstop</code>（顿帧）</strong>：命中瞬间画面定格几十毫秒制造打击重量感。只说「打击感好点」，AI 只能瞎猜加震屏还是加音效。</li>
+</ul>
+<p><strong>「高熵」真正指「具体而新鲜的约束细节」，不是字数多、语气冲</strong>。「像大脚怪底盘高」「翻车加分、翻两圈加更多」是可落地的具体特征；「做到最好、别出错」气势很猛，却一条约束都没给。</p>
+<h3 id="h-8">3.2 主张二：「写错字、格式乱完全无所谓」——文献明确不支持</h3>
+<p><strong>证据 1：PromptRobust（原名 PromptBench）大规模扰动测试</strong>
+Zhu et al., <a href="https://arxiv.org/abs/2306.04528">arXiv:2306.04528</a>：在字符、单词、句子、语义四层构造 <strong>4,788 条</strong>尽量保持原意的扰动提示，跨 <strong>8 个任务、13 个数据集</strong>测试，摘要结论是：<em>&quot;contemporary LLMs are not robust to adversarial prompts&quot;</em>（当代大模型对这类提示扰动并不鲁棒）。</p>
+<p><strong>证据 2：专挑要害词打错字，推理准确率暴跌（ATA）</strong>
+Gan et al., <a href="https://arxiv.org/abs/2411.05345">arXiv:2411.05345</a>：设计对抗错字算法专挑对解题最关键的词改字。Mistral-7B-Instruct 在 GSM8K 数学集原正确率 <strong>43.7%</strong>；只改 <strong>1 个字符</strong>掉到 <strong>38.6%</strong>；改 <strong>8 个字符</strong>跌到 <strong>19.2%</strong>（不到一半），且能迁移到闭源模型。</p>
+<ul>
+<li>公允边界：这是专挑要害的<strong>最坏情况攻击</strong>，日常多个语气词错字不会这么夸张；但规律对学安全的人极其关键。</li>
+</ul>
 
-<div class="callout callout-plain"><div class="callout-title">为什么这条文献能解释 xQc 直播里的「AI 越干越傻」？</div><div class="callout-body"><p>xQc 一个会话连续吼几十个小时、塞满旧版本报错、几十个 Agent 同时往里写日志，上下文早就堆成了一锅粥。AI 到后面开始出现<strong>版本错乱、互相冲突、听不见最新要求</strong>——不是模型突然笨了，而是你把它的「工作台桌面」堆满了废纸。</p>
-<p>这也正好解释了为什么 <strong>Thariq 在连线里教他「写 Bible，每次新开会话读 Bible」</strong>，以及为什么 <strong>Lauren Tan 在 12 月初会专门发推说「代码库里绝大多数非结构化文本是负债」，并开源了 <code>/no-prose</code> 技能</strong>（见下文第四部分）：<strong>过时的文档和膨胀的规则文件没人校验对错，AI 读到互相打架的旧说明就会跑偏。</strong></p>
+<div class="callout callout-warn"><div class="callout-title">学 Pwn / CSAPP 特别要记住：语气可以随便，硬参数绝不能乱</div><div class="callout-body"><p>把地址 <code>0x804a01c</code> 敲错一位、偏移 <code>0x28</code> 说成 <code>0x20</code>、libc 版本报错或凭印象转述 GDB 寄存器值——模型一旦顺着错数字推下去，后面写得再流畅都是垃圾，你还以为是 AI 笨。
+<strong>路径、报错原文、地址偏移、版本号、<code>checksec</code> 输出，永远复制粘贴，不凭嘴说。</strong></p>
 </div></div>
-<p><strong>补充一点平衡视角：「重复」有时候真有用——但有严格前提</strong></p>
-<p>也不是说所有重复都是垃圾。Google 的 Leviathan、Kalman 和 Matias 在 2025 年 12 月发了一篇很有意思的短文：<a href="https://arxiv.org/abs/2512.14982"><em>Prompt Repetition Improves Non-Reasoning LLMs</em></a>。</p>
-<ul>
-<li><strong>发现</strong>：在<strong>不使用推理（non-reasoning）</strong>的模式下，把输入提示词<strong>原样重复一遍</strong>，能提升 Gemini、GPT、Claude、DeepSeek 等模型的任务表现，而且<strong>不会增加模型生成的 token 数或延迟</strong>。</li>
-<li><strong>为什么可能会有效（机制直觉）</strong>：模型从左到右按顺序读文本，第一遍读到开头时还没看到结尾的要求；当你把问题重复第二遍时，它再读前半段就能同时「看见」后半段的限制条件了。</li>
-<li><strong>边界</strong>：论文标题和摘要明确限定在 <strong>non-reasoning（非推理模式）</strong>——不能把它夸大成「所有思考型模型、所有 Agent 任务都适用」。对你的启示更多是：<strong>在重要硬约束上，把「目标」和「验收标准」放在开头和结尾各强调一次（结构化重复），往往比在聊天里零散唠叨十次脏话更有效。</strong></li>
-</ul>
-<h3 id="h-13">3.4 主张四：「先扔一个粗稿再改，比一次憋完美提示词强」——有实证支持</h3>
-<p>论文：Madaan et al., 2023，<a href="https://arxiv.org/abs/2303.17651"><em>Self-Refine: Iterative Refinement with Self-Feedback</em></a>。</p>
-<ul>
-<li><strong>做法</strong>：不用额外训练模型，直接让同一个大模型<strong>先出第一版答案 → 让它自己给这版挑毛病 → 根据毛病修改 → 循环几轮</strong>。</li>
-<li><strong>结果</strong>：在 7 个不同类型的任务上（对话回复、代码/文本优化、数学推理等），用 GPT-3.5 和 GPT-4 测试，迭代打磨后的结果比「一次性直接生成」在人工偏好和自动指标上<strong>平均绝对提升了约 20%</strong>。</li>
-<li><strong>和 xQc 的联系</strong>：xQc 的做法本质上就是「超快迭代」——第一版大概交代一下能跑就行，玩了之后立刻喷哪里垃圾，再改下一轮。<strong>「先出粗稿 → 快速反馈 → 修改」这个循环本身是有论文支撑的。</strong></li>
-</ul>
-<p>但这里必须补一个安全学习者特别懂的补丁：<strong>Self-Refine 的初版论文里，反馈来自模型自己；而在写代码时，外部客观反馈比模型自我感觉靠谱一万倍。</strong> 模型很容易「自我感觉良好」，但编译器报错不会撒谎、测试脚本红了不会撒谎、GDB 里的崩溃地址也不会撒谎。</p>
-<h3 id="h-14">3.5 把硅谷工程师们的共识拼起来：一张表看懂谁在说真话</h3>
-<p>连线里的 Lauren Tan 和 Anthropic 的 Felix Rieseberg 都在 2026 年底写过公开长文/帖子，观点放在一起看，脉络惊人地一致：</p>
+<p><strong>证据 3：意思一字不改，只换格式，准确率也会剧烈波动</strong>
+Sclar et al., ICLR 2024, <a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a>（配套代码 <a href="https://github.com/msclar/formatspread">msclar/formatspread</a>）：只改分隔符、换行、大小写等<strong>意思不变</strong>的格式，few-shot 场景下 LLaMA-2-13B 准确率波动最高达 <strong>76 个百分点</strong>；模型变大或指令微调也不会让它彻底消失，且<strong>同一个格式在 A 模型上分高、换到 B 模型未必高</strong>。</p>
+<p><strong>合起来的结论</strong>：语气随便、啰嗦、边想边改不伤模型；<strong>关键数字/名词写错、旧指令互相矛盾、格式乱到破坏题目结构才伤模型</strong>。所以最稳的不是逼自己写八股文，而是<strong>口语初稿可以乱，执行前让 AI 整理干净并核对所有硬参数</strong>。</p>
+<h3 id="h-9">3.3 主张三：「塞得越多越好、聊天越攒越长越好」——文献强烈反对</h3>
+<p><strong>核心证据：Chroma《Context Rot（上下文腐坏）》报告（2025-07）</strong>
+Hong, Troynikov, Huber，<a href="https://www.trychroma.com/research/context-rot">官方报告</a>（<a href="https://github.com/chroma-core/context-rot">复现代码</a>）测了 <strong>18 个主流模型</strong>（Claude Opus/Sonnet 4、GPT-4.1/o3、Gemini 2.5、Qwen3 等），保持任务难度不变只改变输入长度：</p>
+<ol>
+<li><strong>输入越长，表现越不稳定、越下降</strong>，简单任务也不例外。</li>
+<li><strong>干扰项（distractors）特别害人</strong>：放「长得像答案但其实不是」的干扰句，<strong>放 1 个正确率就比不放下降，放 4 个更糟</strong>。</li>
+<li><strong>真实聊天历史（LongMemEval）</strong>：只给相关片段的「聚焦输入」（平均约 <strong>300 token</strong>）对比塞进全部闲聊历史的「完整输入」（平均约 <strong>113,000 token</strong>，近 380 倍），<strong>所有模型家族都是聚焦输入显著更好</strong>，开思考模式也拉不开差距。原因很直白：塞满垃圾等于逼模型一边从几万字里找线索、一边推理，一心二用。</li>
+<li>连「一长串 <code>apple</code> 里照抄出 <code>apples</code>」这种机械任务，序列变长后模型也会漏词、标错位置甚至拒答。</li>
+</ol>
+<p>这正好解释了 xQc 直播后期 AI 的「版本错乱、不听最新要求」——<strong>一个会话吼几十小时、塞满旧报错和几十个 agent 日志，工作台堆满了废纸</strong>。也是为什么 Thariq 让他写 Bible 新开会话重读、Lauren Tan 12 月强调清理非结构化文字与 <code>/no-prose</code>（见第二篇拆解）。</p>
+<p><strong>平衡补丁：「原样重复提示词」有时真有用，但仅限非推理模式</strong>
+Google 的 Leviathan, Kalman &amp; Matias（2025-12, <a href="https://arxiv.org/abs/2512.14982">arXiv:2512.14982</a>）发现：在<strong>不使用推理（non-reasoning）</strong>模式下，把提示词原样重复一遍能提升 Gemini、GPT、Claude、DeepSeek 等表现且不增加输出 token/延迟（直觉机制：模型从左到右读，第二遍读前半段时能「看见」后半段限制）。论文明确限定非推理模式，别推广成 Agent 通用规律；对我们的启示是<strong>关键验收标准可以在开头和结尾各强调一次（结构化重复），比零散唠叨十句脏话有效</strong>。</p>
+<h3 id="h-10">3.4 主张四：「先扔粗稿再改，比一次憋完美提示词强」——有实证支持</h3>
+<p>Madaan et al., <em>Self-Refine</em>（2023, <a href="https://arxiv.org/abs/2303.17651">arXiv:2303.17651</a>）：不额外训练模型，让它<strong>先出一版 → 自己挑毛病 → 修改 → 循环</strong>，在 7 个任务上用 GPT-3.5 / GPT-4 测，人工偏好和自动指标<strong>平均绝对提升约 20%</strong>。xQc「先做个能跑的 → 玩两下喷哪里垃圾 → 再改」本质就是这个快速迭代循环。</p>
+<p>但要给学安全的补一个关键补丁：<strong>Self-Refine 原论文的反馈来自模型自己，而写代码时外部客观反馈远比模型自我感觉靠谱</strong>——编译器报错、测试变红、GDB 崩溃地址不会陪你自我感觉良好。所以循环里一定要接真实工具。</p>
+<h3 id="h-11">3.5 把工程师们的共识拼起来：一张表</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>人物与出处</th>
-<th>他们鼓励你「放肆」的地方</th>
-<th>他们坚持「绝不放松」的底线</th>
+<th>鼓励你「放肆」的地方</th>
+<th>坚持「不放松」的底线</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Lauren Tan（土豆姐）</strong>（2026-11-28 热帖 &quot;your prompts should feel a little delusional&quot; 等，见 <a href="https://tentenai.com/en/blog/lauren-tan-ai-agent-prompt-playbook">Tenten 整理的 playbook</a> 与 <a href="https://github.com/cursor/plugins">pstack 仓库</a>）</td>
-<td><strong>目标可以带一点「妄想」</strong>：「把速度提升 100 倍」「删掉一半代码但功能不许坏」「把修过的每个 bug 都变成属性测试」「找出所有隐含不变量，形式化证明它，或者给我一个能打破它的反例」。</td>
-<td><strong>规则与验收要用机器兜底</strong>：① 动工前让 AI <code>&quot;restate in your own words what you think my goals are and what the problem i'm trying to solve is&quot;</code>（用自己的话复述我的目标和问题）；② 验收时加 <code>be empirical</code>（实证检验）——前提是 AI 真能跑命令看日志；③ 能用类型、Lint、测试强制检查的，删掉文字说明。</td>
+<td><strong>Lauren Tan（@poteto）</strong>（delusional 原帖，<a href="https://github.com/cursor/plugins/tree/main/pstack">pstack 仓库</a>、<a href="https://tentenai.com/en/blog/lauren-tan-ai-agent-prompt-playbook">playbook 整理</a>）</td>
+<td><strong>目标带点妄想</strong>：提速 100 倍、删一半代码不坏功能、修过的 bug 全变属性测试、证明隐含不变量或给反例。</td>
+<td>① 动工前 <code>restate in your own words...</code> 复述目标；② 验收加 <code>be empirical</code>（前提 AI 能跑命令看日志）；③ 能用类型/Lint/测试强制检查的删掉文字规则（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md">no-prose</a>）。</td>
 </tr>
 <tr>
-<td><strong>Felix Rieseberg</strong>（Anthropic Claude 团队工程经理，2026-10-13 <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">原文</a>）</td>
-<td><strong>四种「野心」</strong>：Speed（同样的事更快做）、Altitude（往上提一层抽象，问「做完这步之后你想要什么」，比如不只修单个崩溃，而是让 app 保持零崩溃）、Depth（往深挖）、Range（跨领域组队）。在 Depth 里他同样说：<em>网站加载想从 10 秒变 5 秒？直接要 200 毫秒！</em>——过高目标逼模型推翻旧方案重新想。</td>
-<td>① <strong>外部裁判（Outside judge）</strong>：原话 <em>&quot;Do not ask the model to judge itself&quot;</em>（别叫模型自己评判自己），给它一个能自己运行的检查工具立刻拿反馈；② <strong>真工具与原始数据</strong>：给它能装软件、能查日志、能调 MCP 的环境，而不是空聊；③ <strong>警惕角色扮演</strong>：<em>纯角色扮演（假装你是某某专家）只会让聊天记录变怪，并不提升实际结果</em>——要让模型去学那个领域真正用的方法和工具。</td>
+<td><strong>Felix Rieseberg</strong>（Anthropic，2026-10-13 <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/"><em>How to be more ambitious</em></a>）</td>
+<td><strong>四种野心</strong>：Speed（更快）、Altitude（往上提一层，如不只修一个崩溃而是零崩溃）、Depth（往深挖）、Range（跨领域）；同样建议目标往大提（想快一倍不如直接要 200ms）。</td>
+<td>① <strong>外部裁判（Outside judge）</strong>：<em>&quot;Do not ask the model to judge itself&quot;</em>，给能自动跑的检查工具；② 给真工具与原始数据；③ <strong>警惕纯角色扮演</strong>（假装专家不提升实际结果，要学该领域真方法与工具）。</td>
 </tr>
 </tbody>
 </table></div>
-
-<div class="callout callout-core"><div class="callout-title">文献与一手访谈交叉验证后的总结论</div><div class="callout-body"><p>把上面所有证据放在一起，「xQc 乱提示词为什么有时很灵」就有了一个完全不用玄学的解释：</p>
-<ol>
-<li><strong>自然语言容错强</strong>：顶级模型能理解口语、倒装、情绪词、改口，不需要你写成公文（所以打字抛光删掉「我感觉」确实亏）。</li>
-<li><strong>细节与行话决定上限</strong>：信息量大不是指字数，而是具体偏好和专业词把模型从「大众平均解」推向特定解（Lauren Tan 的词汇观 + entropy 原话的「20 个不同的事」）。</li>
-<li><strong>大胆目标避免小修小补</strong>：敢提夸张但可衡量的目标（200ms、翻车加分机制），能逼模型跳出保守补丁思维（Felix Rieseberg、Lauren Tan 一致推荐）。</li>
-<li><strong>真正拉开差距的是闭环</strong>：快速出原型 → 用真实工具/截图/试玩拿反馈 → 写进固定的项目 Bible → 把修好的坑固化成测试或 Skill（Thariq 的 Bible 论 + Self-Refine + Outside judge）。</li>
-</ol>
-<p>反过来，<strong>关键数字写错（ATA 研究）、格式乱改（FormatSpread）、上下文堆满干扰信息（Context Rot）、无限制并行互相改同一文件（xQc 撞车现场）</strong>，这四件事哪一件都有实测或直播翻车证据会让结果变差。</p>
-</div></div>
-<h3 id="h-15">3.6 评论区补充：前 3 个热评及楼中楼回复里，哪些合理建议值得取用？（12-29 补充）</h3>
-<p>文章发布后我又去翻了一下这条视频的 B 站评论区。评论区里既有纯玩梗，也有不少反对「无脑照搬」的冷静声音。我们把<strong>其中有价值的合理建议</strong>挑出来，结合前文的论文与一手资料判断哪些该听、哪些要打折，并直接改进本文后面的提示词卡与工作流建议。</p>
-
-<div class="callout callout-evidence"><div class="callout-title">热评数据来源与边界（诚实说明样本范围）</div><div class="callout-body"><ul>
-<li>数据截至 <strong>2026-12-29</strong>，来自 B 站公开评论接口（<code>x/v2/reply</code>，按热度 <code>sort=2</code>）与该视频的楼中楼公开接口。</li>
-<li>该视频当时总评论数为 <strong>2,293 条</strong>，但<strong>未登录状态下的公开接口只返回前 3 条热评预览</strong>（接口返回 <code>is_end=True</code>，第二页为空；不带登录 Cookie 的 WBI 接口返回 <code>-403</code> 权限不足）。因此这里准确整理的是<strong>前 3 个热评主楼及其楼中楼公开回复（共 20 余条）</strong>，没有拿冷门评论冒充热评。</li>
-<li>点赞数均为抓取时刻的快照。引用时标出公开昵称与评论直达链接（<code>#reply</code> 后数字为评论 <code>rpid</code>）方便大家自行核对原话；梗图本身不在文字接口返回范围内，涉及配图处我们只按楼中楼可核实的文字讨论来写，不猜测图片细节。</li>
-</ul>
-</div></div>
-<h4>3.6.1 前 3 个热评在讨论什么？一张表先看懂</h4>
+<h3 id="h-12">3.6 评论区补充：前 3 个热评里哪些合理建议值得取用？</h3>
+<blockquote>
+<p>数据边界说明（诚实交代样本范围）：2026-12-29 抓取，视频当时总评论 <strong>2,293 条</strong>，但 B 站公开接口在未登录状态只返回<strong>前 3 条热评预览及楼中楼公开回复（共 20 余条，接口 <code>is_end=True</code>）</strong>。下文只整理这前 3 热评及其可核实楼中楼文字，点赞为抓取快照，不拿冷门评论冒充热评，也不猜测梗图内容。</p>
+</blockquote>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>热评位次与热度</th>
-<th>主评作者与原话 / 大意</th>
-<th>楼中楼讨论焦点</th>
+<th>热评（抓取快照）</th>
+<th>主评大意与楼中楼焦点</th>
+<th>原评论链接</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>热评 #1（603 赞）</strong></td>
-<td>网友「蔡袅君」调侃：那两个从业者肯定说 xQc 说得对，要是每个人都像 xQc 那样使劲烧钱干活，他们厂商得赚飞了（原话用了网友给 xQc 起的外号，此处按大意概括）。 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323289253521">直达原评论</a></td>
-<td>有回复点破本质：「它是 AI 编程兼容性的活广告」。核心话题是<strong>厂商商业利益与叙事的关系</strong>。</td>
+<td><strong>#1（603 赞）</strong></td>
+<td>网友「蔡袅君」调侃从业者肯定支持 xQc：人人都像他那样烧钱，厂商赚飞了。楼中楼点破：「这是 AI 编程的活广告」，聚焦<strong>厂商商业利益与叙事</strong>。</td>
+<td><a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323289253521">直达</a></td>
 </tr>
 <tr>
-<td><strong>热评 #2（194 赞，13 条楼中楼）</strong></td>
-<td>网友「无敌小黄1」：「花多少 token 你是只字不提啊」。 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327198827360">直达原评论</a></td>
-<td>评论区最热烈的一场辩论：一方说「想法全告诉 AI 才省返工、省 token」（66 赞），另一方说「你返工就不花 token 吗」（25 赞），还有人讨论「该人先筛还是 AI 全筛」「成本大头到底是工具调用还是文字」。</td>
+<td><strong>#2（194 赞，13 条楼中楼）</strong></td>
+<td>网友「无敌小黄1」：「花多少 token 你是只字不提啊」。楼中楼爆发全场最有含金量的辩论：<strong>「全告诉 AI 防返工」vs「人先筛省 token」</strong>。</td>
+<td><a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327198827360">直达</a></td>
 </tr>
 <tr>
-<td><strong>热评 #3（71 赞，4 条楼中楼）</strong></td>
-<td>网友「<strong>ydy</strong>」发梗图配字「感觉不如」+ 狗头表情（文字本身信息很少）。 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327291966336">直达原评论</a></td>
-<td>从楼中楼可确认的讨论语境看，围绕的是一张「超大体量（几十 MB 级）提示词」梗图：有回复说是脚本随机拼接生成的垃圾，有讨论百万上下文能不能读全。</td>
+<td><strong>#3（71 赞，4 条楼中楼）</strong></td>
+<td>网友「<strong>ydy</strong>」梗图配「感觉不如」。楼中楼语境指向一张<strong>几十 MB 超大提示词梗图</strong>，讨论脚本随机拼接垃圾与百万上下文能否读全。</td>
+<td><a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327291966336">直达</a></td>
 </tr>
 </tbody>
 </table></div>
-<h4>3.6.2 取用建议一：「警惕厂商利益 + 追问 token 成本」——采纳，但别把动机推测当技术证据</h4>
-<p>热评 #1 的讽刺和热评 #2 的质问，共同指出了视频最大的盲区：<strong>只谈「省不省心」，不谈「烧不烧钱」，而且直播本身可能自带商业展示属性。</strong></p>
-<ul>
-<li><strong>为什么合理</strong>：前文 2.1 节我们已经核实过，xQc 确实烧掉了数千美元量级的额度，Codex 负责人 Tibo 也亲自提醒「最高 128 并行会严重消耗额度」，平台给他多次重置额度本身就有流量宣传价值。所以热评区提醒大家<strong>「看厂商利益激励」</strong>，是很理性的清醒剂。</li>
-<li><strong>要加什么边界</strong>：<strong>「厂商希望你多花钱」不能反推出「细节多的提示词没效果」。</strong> 动机（钱流向哪里）和效果（方法有没有用）是两件事，必须分开验证。热评 #1 有警惕价值，但不能当成「多写细节无效」的证据——效果仍然要看第三章的文献和实际测试。</li>
-<li><strong>采纳位置</strong>：写进新增的 <strong>5.5 节「成本与预算护栏」</strong>，把「每场 AI 实验先设预算上限、超支先停」变成硬规则。</li>
-</ul>
-<h4>3.6.3 取用建议二（本场最精彩辩论）：「人先筛还是 AI 全筛」——合成第三条折中路线，直接升级提示词卡 1</h4>
-<p>热评 #2 下面的楼中楼是评论区最有含金量的部分，但精彩的不完全在最高赞，还在几条点赞很低的深聊里。我们把几方原话摆出来看：</p>
+<p>我从这些讨论里采纳了 4 条合理建议，并修正了其中不够准确的地方：</p>
 <ol>
-<li><strong>「全交给 AI 筛更省」（66 赞子回复，网友「世界上第997只蚂蚁」）</strong>：认为像 xQc 那样把想法全告诉 AI、让 AI 分辨有用没用才是省 token；因为需求说不明白让 AI 瞎猜、做出来再一遍遍返工，才真的费 token。另一位网友「不懂仄言」（13 赞）补充：「最重要的是表达想法，别管想法乱不乱，否则不满意打回去重新做不也会花 token 吗」。 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323506587873">原楼链接</a></li>
-<li><strong>「返工和乱塞都要花钱」（25 赞子回复，网友「所罗门哟我回来了」）</strong>：「你一遍一遍的返工就不花 token 了？省钱省在刀刃上，花钱花在刀把上了属于是。」 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327440664624">原楼链接</a></li>
-<li><strong>「人先筛 vs 人会漏」的交锋（3 赞、5 赞、0 赞与 6 赞的深聊）</strong>：
+<li><strong>采纳「警惕厂商利益 + 算钱」→ 写进预算护栏，但动机不当技术证据</strong>。xQc 确实烧了数千美元、Tibo 也警告 128 并行极耗额度，提醒大家设预算很理性。但「厂商希望你多花钱」推不出「多写细节没效果」——动机和效果分开验证。</li>
+<li><strong>「人先筛 vs AI 全筛」→ 合成第三条折中路线（已写进下方卡片 1 第 4 条）</strong>：
 <ul>
-<li>网友「安琳昭」（3 赞）提出：「那我为什么不自己分辨哪些有用哪些没有用再发给 AI 呢？实在分不清再让 AI 从自己想法里挑一个或者问问 AI 有何高见？」 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327462238432">原楼链接</a></li>
-<li>网友「伊拉薇」（5 赞）一针见血地反驳：「因为你的碳基小模型总是有说漏的或者分错的。」 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327464556016">原楼链接</a></li>
-<li>网友「pybcy」（6 赞）发了一段长回复，把问题说透了：<strong>你自己按照自己的习惯和逻辑想出来的方案，不一定就是最佳方案；如果你花很多时间去自己筛选所有信息，既花思考时间，还可能因为你的知识盲区筛错方向。他特别肯定「从自己想法里挑一个」这种做法——你给出大纲和惯用做法，AI 利用它的世界知识在你的习惯基础上补充更高效、更可靠的解法。</strong> 而在同一串对话里，「安琳昭」另一条只有 0 赞的回复说了一句特别清醒的话：<strong>「如果你对 AI 的做法一点都看不懂的话，就是纯许愿；你自己会一点好歹能给个方向。」</strong> <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327479258752">原楼链接</a></li>
-<li>还有一位网友「kc芒果树」的总结也很传神：「本质上就是倒空你所想的，AI 筛检。」（ <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327653745280">原楼链接</a> ）</li>
+<li><strong>「全给 AI 筛更省」派</strong>（66 赞子回复等，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323506587873">原楼</a>）：想法全说出来让 AI 分辨才省返工。结合文献看<strong>对一半</strong>：Self-Refine 支持给足上下文迭代，但 Context Rot 证明垃圾干扰太多时 AI 自己也挑不准重点。</li>
+<li><strong>「返工也烧钱 / 人先筛」派</strong>（25 赞「返工就不花 token 吗」，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327440664624">原楼</a>）与后续深聊：网友「安琳昭」问为何不自己先筛（3 赞，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327462238432">原楼</a>），「伊拉薇」反驳「碳基小模型总有说漏或分错的」（5 赞），「pybcy」说得最透（6 赞，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327479258752">原楼</a>）：<strong>你的知识盲区可能让你筛错方向；更好的做法是给出你的大纲和惯用做法，让 AI 用它的世界知识在你的基础上补更优解</strong>。同串里一条 0 赞回复也极清醒：「对 AI 的做法一点都看不懂就是纯许愿，你自己会一点好歹能给个方向。」</li>
+<li><strong>折中闭环</strong>：人倒<strong>原始想法 + 硬边界</strong> → AI 整理成 <strong>A 核心硬约束 / B 偏好参照 / C 可省略情绪</strong> 三栏并补 1～2 个更优候选方向 → <strong>人花十几秒扫清单拍板</strong>，再放行动手。既不纯许愿，也不被人的知识盲区卡死。</li>
 </ul>
 </li>
+<li><strong>采纳「省需求字数不如省返工」的方向，修正成本机制</strong>：楼里 3 赞回复说「花钱大头是工具调用不是文字描述」（<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323602085457">原楼</a>）。方向对（为省 50 个字多返工两轮血亏），但准确机制是：<strong>Agent 每轮请求都会把系统提示、工具定义、已读源码、终端日志和历史对话一起发去算 token</strong>——工具调用烧钱是因为读进来的文件和日志变成新 token 并在后续每轮重发。所以<strong>省钱要省在无关文件读取、几千行长日志和无效返工轮次上，而不是省需求描述</strong>。</li>
+<li><strong>对「几十 MB 梗图与百万上下文」：采纳警惕，剔除拍脑袋比例</strong>。楼中楼说这类几十 MB 文本是脚本复制粘贴的机械垃圾（26 赞，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323463720289">原楼</a>）——这正好和「20 个具体新信息」相反，是堆垃圾仓库，我们同意。另一条「大概只能读取 50%～60%」（8 赞，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327391343696">原楼</a>）则<strong>明确不采纳这个比例</strong>：它没有实验出处，不同模型和任务没有放之四海皆准的 50%–60% 定律。我们只用有出处的结论替代：<strong>窗口标称容量 ≠ 有效理解容量</strong>，任务不变时输入越长越不稳定、1 个干扰项就会降准确率（Context Rot）。</li>
 </ol>
-<p><strong>我们怎么结合文献裁决这场辩论？</strong></p>
-<ul>
-<li><strong>「全告诉 AI 防返工」对一半</strong>：第三章的 Self-Refine 论文支持「先给足上下文迭代打磨」；但 Chroma 的 Context Rot 实验同样警告：<strong>如果你的「全部倒出来」里混了大量无关干扰项，模型自己从噪音里挑重点的能力也会下降</strong>。所以「全扔给 AI 筛」不能等于「什么垃圾都往里塞」。</li>
-<li><strong>「人先筛」也对一半</strong>：人能卡住关键约束和禁区（比如预算上限、不许改哪些文件），但正如楼里 5 赞和 6 赞回复指出的，<strong>人的知识盲区会导致漏掉重要信息，或过早否决更好的实现路径</strong>。</li>
-<li><strong>第三条折中路线（人出边界，AI 分类与出候选，人拍板）</strong>：不让人花半小时从零筛资料，也不让 AI 闷头乱改，而是走一个分工闭环——
-<ol>
-<li>人只管把<strong>原始想法 + 绝对不能碰的硬边界</strong>（预算、文件范围、版本参数）倒出来；</li>
-<li>AI（翻译器）先把原话整理成 <strong>A. 核心硬约束 / B. 偏好与参照 / C. 可省略的情绪与重复</strong> 三栏清单，同时补充 1~2 个「根据它的世界知识认为更好的候选方向」；</li>
-<li>人花十几秒扫一眼清单（审核分类远比自己从零整理省力），划掉不认同的候选、确认硬边界，再放行动手——<strong>既不变成脱离上下文的「纯许愿」，也不让人因知识盲区卡住更优解</strong>。</li>
-</ol>
-</li>
-</ul>
-<p><strong>采纳位置</strong>：这条折中方案已经直接写进了上文 <strong>5.2 节「卡片 1 · 碎碎念翻译器」新增的第 4 条</strong>，可以直接复制体验。而「看不懂就是纯许愿」这句提醒，也正好呼应了我们卡片 3 强调的「闭卷学基础时让 AI 当教练，别替考」。</p>
-<h4>3.6.4 取用建议三：「成本大头不在文字描述」——方向采纳，因果机制帮它说准确</h4>
-<p>楼里有一条 3 赞回复（网友「两点不是线」）说：<em>「返工 token 花费更多，因为输入 token 里花钱占大头的是工具调用，而不是你的文字描述，所以说的详细一点会更省钱。」</em>（ <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323602085457">原楼链接</a> ）</p>
-<ul>
-<li><strong>值得采纳的方向</strong>：在编程 Agent（比如 Kimi Code、Claude Code 这类带工具循环的 Agent）里，<strong>你多写两行需求描述的那几十个 token，往往确实不是成本大头</strong>——为了省这几个字把需求憋含糊导致 AI 多跑两轮改错，才是真亏。这个方向是对的。</li>
-<li><strong>需要修正的因果表述</strong>：说「大头是工具调用、不是文字描述」容易让人误以为工具调用按钮本身有魔法收费。准确的机制是：<strong>每一轮请求都要把上下文（系统提示、工具定义、读进来的源码文件内容、终端输出日志、之前的对话历史）一起发给模型计算 token</strong>。工具调用之所以烧钱，是因为「读文件/跑命令」会把大段文件和日志变成新 token 塞进上下文，并在后面每一轮里<strong>反复重发</strong>。所以省钱真正该省的是<strong>无关文件读取、过长的终端输出和无效返工轮次</strong>，而不是砍你的需求描述。</li>
-</ul>
-<p>这条修正版结论已并入下方 <strong>5.5 节第 2 条</strong>。</p>
-<h4>3.6.5 取用建议四：「几十 MB 提示词」和「百万上下文读不全」——采纳警惕，剔除拍脑袋数字</h4>
-<p>热评 #3 的楼中楼里（对应一张超长文本梗图）有三条代表性回复：</p>
-<ul>
-<li>网友「企鹅我去而」（26 赞）：指出图里那类东西是「用脚本复制粘贴、随机排列生成了一堆垃圾」式的机械堆砌； <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323463720289">原楼链接</a></li>
-<li>网友「星云风土水」（8 赞）：「根本不可能看那么多……他大概也只能读取 50%~60%，不可能看 90MB 那么夸张」； <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327391343696">原楼链接</a></li>
-<li>网友「两汉立法孔夫子」（5 赞）：「百万上下文根本就读不全这东西。」（ <a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327522720192">原楼链接</a> ）</li>
-</ul>
-<p><strong>取用与纠偏：</strong></p>
-<ul>
-<li><strong>采纳的合理内核（两点都同意）</strong>：
-<ol>
-<li><strong>机械堆体量是自欺欺人</strong>：用脚本批量复制、随机排列拼出几十 MB 的「提示词」，和 xQc 原话里「20 个具体新信息」的 entropy 恰好相反——那只是把垃圾仓库堆高（我们在 3.3 节文献里已经证明这只会让模型更容易抓错干扰项）。<strong>所以「提示词要长」本身绝不是目标，有效约束密度才是目标。</strong></li>
-<li><strong>窗口标称容量 ≠ 有效理解容量</strong>：模型官方标称支持 100 万 token，不代表你把 100 万 token 无关文字塞进去它还能像读一句话那样准确——Chroma 对 18 个模型的测试正是在验证这件事。</li>
-</ol>
-</li>
-<li><strong>明确不采纳的部分</strong>：楼里说的「大概只能读取 <strong>50%～60%</strong>」是一个没有实验出处的<strong>拍脑袋精确比例</strong>。不同模型、不同任务、关键信息摆放位置不同，不存在放之四海皆准的「50%–60%」定律。<strong>本文不引用这个比例，改用有出处的结论替代</strong>：在保持任务难度不变时，输入越长模型表现越不稳定；哪怕只混进 1 个干扰项准确率都会下降（Chroma《Context Rot》）。</li>
-</ul>
-
-<div class="callout callout-core"><div class="callout-title">看完评论区后的收获：好建议不只在最高赞里</div><div class="callout-body"><p>把前 3 个热评和楼中楼放在一起看，评论区其实给这篇视频补上了两块最重要的拼图：<strong>① 钱和预算不能装看不见（热评 #1、#2）；② 信息筛选的最优解不是全扔给人或全扔给 AI，而是人机分工（热评 #2 楼中楼）</strong>。</p>
-<p>还有一个阅读评论区的小启示：楼里「人对 AI 做法一点不懂就是纯许愿」那条只有 <strong>0 赞</strong>，却在我们看来是整场讨论里最清醒的底线提醒之一。<strong>看热评区的正确姿势和看提示词一样——别只看表面热度（位置与赞数），要看论证链条是否扎实、边界条件有没有交代清楚。</strong></p>
-</div></div>
-<h4>3.6.6 本节引用评论直达索引（按 <code>rpid</code> 可核对原话）</h4>
-<ul>
-<li>热评 #1（603 赞）：https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323289253521</li>
-<li>热评 #2（194 赞）及楼中楼主页：https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327198827360</li>
-<li>热评 #3（71 赞）及楼中楼主页：https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327291966336</li>
-<li>注：B 站网页 <code>#reply&lt;rpid&gt;</code> 跳转在部分浏览器或登录状态下需要页面加载完评论区后定位；若未自动定位，可在视频评论区搜索对应昵称或 <code>rpid</code> 查看快照原话（点赞数会随时间自然增长，本文数字为 2026-12-29 快照）。</li>
-</ul>
+<blockquote>
+<p>附带一句看评论的方法论：楼里「0 赞的纯许愿提醒」比很多高赞玩梗更有价值。看热评和看提示词一样，别只看赞数和位置，要看论证链条与边界条件。</p>
+</blockquote>
 <hr />
-<h2 id="h-16">四、有什么现成开源项目能帮我改进工作流？</h2>
-<p>我按「对你真正有用」而不是「蹭热点」的标准筛了一遍，核对了 GitHub 仓库真实地址与星数（以下星数为 <strong>2026-12-29 查询时的快照约数</strong>）。</p>
-<h3 id="h-17">4.1 主力推荐：5 个能真正提升日常效率的项目</h3>
-<h4>1. <code>cursor/plugins</code> 里的 <code>pstack</code> —— 土豆姐自己的「方法工具箱」</h4>
+<h2 id="h-13">四、能改进工作流的开源项目（精选）</h2>
+<p>以下仓库地址均核对过（星数为 2026-12-29 快照约数，仅作热度参考）。</p>
+<h3 id="h-14">4.1 主力推荐：4 个能直接用上的项目 + 2 个论文复现代码</h3>
+<ol>
+<li><strong><code>pstack</code>（Lauren Tan 的开源技能库）</strong> — <a href="https://github.com/cursor/plugins">cursor/plugins</a>（约 2.88 万 ⭐，位于 <code>pstack/</code> 子目录，60 个 Markdown 技能）
 <ul>
-<li><strong>地址</strong>：<a href="https://github.com/cursor/plugins">github.com/cursor/plugins</a>（pstack 目录在 <code>pstack/</code> 下，整个仓库约 <strong>2.88 万 ⭐</strong>，官方插件仓库）</li>
-<li><strong>它是什么</strong>：Lauren Tan 把自己每天用的工作方法写成了几十个纯 Markdown 的 Agent Skill（据 12 月上旬 v0.15.51 整理包含 60 个技能、24 条工程原则，仍在快速更新）。好消息是：<strong>Skill 本质就是 Markdown 文件，你不装 Cursor 也能直接读它的思路，甚至把里面几句话抄进 Kimi Code / Claude Code 用。</strong></li>
-<li><strong>和你最相关的 4 个技能</strong>：
-<ul>
-<li><code>/reframe</code>：把你的大白话粗略想法，先换成这个领域的专业词汇再下达指令（<strong>就是「翻译器」的工程化版</strong>）。</li>
-<li><code>/in-your-own-words</code>：动工前让 AI 用自己的话复述你的目标和问题，暴露理解偏差。</li>
-<li><code>/no-prose</code>：审计清理仓库里的 <code>AGENTS.md</code>、<code>CLAUDE.md</code> 和规则文件——<strong>能写成代码/Lint/测试的规则就写成代码并删掉文字</strong>，剩下的文字用三路盲测消融实验验证（全量规则 A、只留领域规则 B、极简规则 C，每组在干净提交上跑 3 次取中位数，提前定好及格线再决定删不删）。我在核对时读过它的 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md"><code>SKILL.md</code> 源码</a>，里面特意写明：<strong>涉及运行安全和风险管控的规则，在真正可运行的检查代码落地前，绝不允许因为「猜能写好代码」就删掉。</strong> 这条安全护栏意识非常专业。</li>
-<li><code>/poteto-mode</code> 与 <code>/swarm</code>：日常任务入口与并行拆分（支持分片 Partition、赛马 Race 等模式）。</li>
+<li><strong>本质就是 Markdown 文件</strong>，不装 Cursor 也能直接抄进 Kimi Code / Claude Code。</li>
+<li>与本篇最相关的技能：<code>/reframe</code>（大白话先翻成专业词汇再下达，<strong>就是「翻译器」的工程化版</strong>）、<code>/in-your-own-words</code>（动工前复述目标）、<code>/no-prose</code>（审计清理 <code>AGENTS.md</code> 等文字规则，转成代码检查后用 A 全量 / B 领域 / C 极简三组盲测去留）。</li>
+<li><strong>值得专门学的安全细节</strong>：我读过 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md"><code>no-prose/SKILL.md</code> 源码</a>，里面明确规定<strong>涉及运行安全和风险管控的规则，在真实可运行的检查代码落地前绝不删除</strong>。</li>
+<li><strong>零安装用法</strong>：Kimi Code 用户直接打开对应 <code>SKILL.md</code> 抄思路即可（下面的卡片已帮你整合）。</li>
 </ul>
 </li>
-<li><strong>怎么上手</strong>：
+<li><strong><code>promptfoo/promptfoo</code>（提示词 A/B 测试工具）</strong> — <a href="https://github.com/promptfoo/promptfoo">github.com/promptfoo/promptfoo</a>（约 2.9 万 ⭐，MIT）
 <ul>
-<li>如果你用 Claude Code：在会话里输入 <code>/plugin marketplace add cursor/plugins</code>，然后 <code>/plugin install pstack@cursor-plugins</code>。</li>
-<li>如果你用 Cursor：输入 <code>/add-plugin pstack</code>。</li>
-<li><strong>零安装用法（适合 Kimi Code 用户）</strong>：直接打开仓库里对应技能的 <code>SKILL.md</code> 读一遍，把它的验收步骤抄进自己的提示词（本文第五部分已经帮你抄好了精简版）。</li>
+<li>用简单 YAML 配置同时给同一批问题喂几组提示词，自动对比通过率与成本。<strong>你可以亲手测一次「乱 vs 整洁」</strong>：出 10 道刚学的 CSAPP/汇编小题（如读 <code>objdump</code> 判断栈变量大小、算整数溢出），分三组提示词——A 八股文（背景+角色+格式+约束）、B 口语碎碎念、C「翻译器收敛版」，同模型各跑 3 轮取平均。小样本 90 次短调用成本很低（先在配置里设调用上限），测出来就是属于你自己的实证结论。</li>
 </ul>
 </li>
-</ul>
-<h4>2. <code>promptfoo/promptfoo</code> —— 亲手测一测「乱提示词是不是更好」</h4>
+<li><strong><code>github/spec-kit</code>（规格驱动开发）</strong> — <a href="https://github.com/github/spec-kit">github.com/github/spec-kit</a>（约 15.7 万 ⭐，MIT）
 <ul>
-<li><strong>地址</strong>：<a href="https://github.com/promptfoo/promptfoo">github.com/promptfoo/promptfoo</a>（约 <strong>2.9 万 ⭐</strong>，MIT 协议）</li>
-<li><strong>它是什么</strong>：专门做<strong>提示词 A/B 测试与评估</strong>的命令行工具（配置是简单的 YAML 文件），OpenAI、Anthropic 都在用。你可以同时给同一个问题喂 3 种不同风格的提示词，跑多组测试题，自动打分对比通过率和成本。</li>
-<li><strong>给你的进阶玩法（甚至能写成你的第二篇博客）</strong>：别再靠刷视频猜「乱好还是整洁好」，自己测一次！比如出 10 道你刚学的汇编/CSAPP 小题（比如根据一段 <code>objdump</code> 反汇编判断栈上局部变量大小、或者计算整数溢出结果），设计 3 组提示词：
-<ul>
-<li>A 组：结构化八股文（背景 + 角色 + 格式要求 + 约束清单）；</li>
-<li>B 组：口语化碎碎念（带「我感觉」「别急」等口语）；</li>
-<li>C 组：先用「翻译器」把口语收敛成「领域术语 + 明确验收条件」的版本。
-同一个模型跑 3 轮取平均，看哪组答对得多、花 token 多少。<strong>把结果画成图发出来，这就是一篇属于你个人的实证博客，比转述任何主播都有说服力！</strong></li>
+<li>GitHub 官方工具包：先写规格 <code>specify</code> → 方案 <code>plan</code> → 任务 <code>tasks</code> → 实现 <code>implement</code>。</li>
+<li><strong>和「乱吼提示词」不是二选一</strong>：<strong>探索期</strong>不知道要什么时用「口语倒空 + 快出原型」；<strong>沉淀期</strong>原型好用要长期维护时，用 spec-kit 把口头约定写成规格和任务清单。只用 spec-kit 容易过度设计，只用乱喷容易做大盘子后烂尾。</li>
 </ul>
 </li>
-<li><strong>成本提醒</strong>：跑 API 测试会消耗你自己的 API key 额度，小规模 10 题 × 3 组 × 3 轮（共 90 次短调用）成本通常很低，记得先确认 key 有余额限制。</li>
-</ul>
-<h4>3. <code>github/spec-kit</code> —— 用「规格驱动」收束「Vibe Coding」的另一半</h4>
+<li><strong><code>robonuggets/be-ambitious</code>（Felix 野心教程的现成 Skill）</strong> — <a href="https://github.com/robonuggets/be-ambitious">github.com/robonuggets/be-ambitious</a>（约 540 ⭐，MIT）
 <ul>
-<li><strong>地址</strong>：<a href="https://github.com/github/spec-kit">github.com/github/spec-kit</a>（约 <strong>15.7 万 ⭐</strong>，MIT 协议）</li>
-<li><strong>它是什么</strong>：GitHub 官方推出的<strong>规格驱动开发（Spec-Driven Development）</strong>工具包。流程是先把需求写成明确规格（<code>specify</code>）→ 制定技术方案（<code>plan</code>）→ 拆任务清单（<code>tasks</code>）→ 再实现（<code>implement</code>）。</li>
-<li><strong>和本文的关系（关键不是二选一）</strong>：
-<ul>
-<li><strong>探索期</strong>（我还不知道自己想要什么，比如试一个解压小玩具、探索三种利用思路）→ 用 xQc/翻译器的「先乱说、快出原型」；</li>
-<li><strong>沉淀期</strong>（原型证明好玩/有用，准备正式写成一个长期维护的脚本或工具）→ 用 spec-kit 把口头约定写成规格书和任务清单。</li>
-<li><strong>高手不是只用一种，而是知道什么时候用哪一种。</strong> 只用 spec-kit 容易在需求没摸清前过度设计；只用乱喷式 vibe coding 则容易在项目变大后烂尾。</li>
+<li>把 Felix 的 Altitude / Depth / Range 做成了 <code>SKILL.md</code>。直接读源码或抄思路即可：核心是让 AI 把任务改写成「内行会怎么做」的<strong>更深版本</strong>，而不是加无关功能把它写大。</li>
 </ul>
 </li>
-</ul>
-<h4>4. <code>robonuggets/be-ambitious</code> —— 把 Felix 的「野心教程」做成现成 Skill</h4>
-<ul>
-<li><strong>地址</strong>：<a href="https://github.com/robonuggets/be-ambitious">github.com/robonuggets/be-ambitious</a>（约 <strong>540 ⭐</strong>，MIT 协议）</li>
-<li><strong>它是什么</strong>：社区作者把 Felix Rieseberg 那篇《How to be more ambitious》里的 <strong>Altitude（拔高目标）、Depth（深挖专业方法）、Range（跨领域方法）</strong> 做成了 Claude 可以直接加载的 <code>SKILL.md</code>。</li>
-<li><strong>最省事的用法</strong>：不用安装，打开仓库读它的 <code>SKILL.md</code>，或者直接复制 Felix 原文里给的一个现成「4 问改写提示词」（我翻译成了中文版放在第五部分的速查卡里，复制即用）。它的核心动作是：<strong>让 AI 先把你的任务改写成「内行会怎么做」的更深版本，而不是替你把它写大（加无关功能）。</strong></li>
-</ul>
-<h4>5. 两篇论文的官方配套仓库（适合「想动手复现」的进阶玩家）</h4>
-<ul>
-<li><a href="https://github.com/msclar/formatspread"><code>msclar/formatspread</code></a>（约 121 ⭐，MIT）：Sclar 等人论文的配套代码，用来抽样提示词格式、估计格式变化带来的性能波动区间。</li>
-<li><a href="https://github.com/chroma-core/context-rot"><code>chroma-core/context-rot</code></a>（约 328 ⭐，MIT）：Chroma《Context Rot》报告的完整复现工具包。</li>
-<li><strong>给学生党的实在建议</strong>：<strong>读它们的实验设计比直接全量跑更划算</strong>。全量复现要调几十万次商业模型 API，费用非常高；你可以只借用它的思路，拿 5 个样本自己小规模测一次（就像上面 promptfoo 的小实验）。</li>
-</ul>
-<h3 id="h-18">4.2 xQc 周边生态里的趣味复刻项目（当案例看，不建议盲装运行）</h3>
-<p>下面这几个是为了蹭这波热度在 12 月中旬冒出来的社区个人小项目，star 数还很少，但<strong>看它们的 README 和代码结构，能帮你理解「怎么把乱吼变成可控工作流」</strong>：</p>
+<li><strong>论文配套代码（读实验设计比全量跑划算）</strong>：<a href="https://github.com/msclar/formatspread"><code>msclar/formatspread</code></a>（格式波动区间）与 <a href="https://github.com/chroma-core/context-rot"><code>chroma-core/context-rot</code></a>（上下文腐坏复现）。全量复现要烧几十万次商业 API 调用，学生党借思路拿 5～10 个小样本自测即可。</li>
+</ol>
+<h3 id="h-15">4.2 xQc 周边社区小项目（看架构思路，别直接全自动跑）</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>项目</th>
-<th>规模与协议（2026-12-29 快照）</th>
-<th>里面有什么值得看</th>
-<th>注意事项</th>
+<th>值得学的设计亮点</th>
+<th>注意</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/nicolavalenti/xqc-hivemind-project"><code>nicolavalenti/xqc-hivemind-project</code></a></td>
-<td>社区个人项目（1 ⭐），MIT</td>
-<td>把 xQc 直播画的 <strong>Project Hivemind</strong> 组织架构图真的做成了 Claude Code 多代理工程：你当老板 X → 协调员 <code>LAG</code> → 5 个总管（Overlord A–E）各管一个游戏，每个下辖设计/财务/分析部门与功能/素材/视觉工作室，外加一个<strong>独立审计员 <code>EYES</code></strong> 管「权力（P）」和「钱（M）」，满编 35 个 Agent。<strong>最值得学的是：EYES 不是靠提示词求它公正，而是用 <code>gate.py</code> 钩子硬性拦截不符合组织图的派发请求，<code>hivemind/power.json</code> 里标记 <code>killed</code> 的项目直接停掉新工作。</strong></td>
-<td>充分体现了「能写成代码的规则，绝不靠嘴说」。<strong>只建议读它的架构和 hook 源码</strong>，不要克隆后直接让它在你的主力电脑上自动跑 35 个 Agent。</td>
+<td><a href="https://github.com/nicolavalenti/xqc-hivemind-project"><code>nicolavalenti/xqc-hivemind-project</code></a>（MIT）</td>
+<td>把直播里的 Hivemind 组织图做成 35 个代理：最妙的是独立审计员 <code>EYES</code> 不靠嘴求公正，而用 <strong><code>gate.py</code> 钩子硬拦截</strong>违规派发，<code>power.json</code> 标 <code>killed</code> 就停活</td>
+<td>「能写代码的规则不靠嘴」的活教材；只读源码，别在本机真跑 35 个 agent</td>
 </tr>
 <tr>
-<td><a href="https://github.com/belgrademilos/xqc-skills"><code>belgrademilos/xqc-skills</code></a></td>
-<td>社区个人项目（1 ⭐），<strong>仓库未标注 License</strong></td>
-<td>11 个玩梗命名的 Agent Skill（纯 Markdown）：<code>rage-prompt</code>（把语无伦次的抱怨整理成精确 brief，保留改口顺序）、<code>half-playable</code>（把巨大想法砍成 20 分钟能玩完的最小闭环）、<code>swarm-it</code>、<code>heckler-alert</code>（「弹幕说 bug 是 DNS 问题，去查证据核实再改代码」——专治外部瞎指挥！）、<code>dont-overcook</code>（「为什么花园栅栏要有插件系统？」专删 AI 过度设计）、<code>hill-climb-loop</code>（对着基线做小步实验，只保留有验证收益的改动）。</td>
-<td>名字很搞笑，理念却相当正经。<strong>因仓库未标开源许可证，建议只在线阅读学习思路，不要整包搬运再分发。</strong></td>
+<td><a href="https://github.com/belgrademilos/xqc-skills"><code>belgrademilos/xqc-skills</code></a>（<strong>无 License</strong>）</td>
+<td>11 个玩梗 Skill：<code>heckler-alert</code>（弹幕说 bug 是 DNS 就去核实证据再改，专治外部瞎指挥）、<code>dont-overcook</code>（专删 AI 过度设计）、<code>rage-prompt</code>（保留改口顺序整理抱怨）</td>
+<td>理念正经；<strong>因无开源许可证只在线读思路，不要整包搬运再分发</strong></td>
 </tr>
 <tr>
-<td><a href="https://github.com/teovg/xqc-ai-game-studio"><code>teovg/xqc-ai-game-studio</code></a></td>
-<td>社区个人项目（6 ⭐），MIT</td>
-<td>把「语音/画画提需求做游戏」整理成一套游戏开发 Skill 和本地可视化面板：强调 <strong>Fast Playable First（先做能玩的最小一片）</strong>、每次大改前自动做 Git 快照与文件备份（<code>v1 → v2</code> 可一键回滚）、并行通道用 <code>git worktree</code> 隔离。</td>
-<td>比纯吼叫多了「先备份、可回滚」这个关键安全网，做原型时可以参考这个备份思路。</td>
-</tr>
-<tr>
-<td><a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>dlxeva/wishful-prompting-field-notes</code></a></td>
-<td>研究型仓库（0 ⭐），自带数据与脚本说明</td>
-<td>425 个中文意图片段索引（含时间码与原片链接）、六组故事线、本地字幕对齐脚本（<code>scripts/</code> 用 Python 3.9 标准库就能跑校验）。</td>
-<td>想练习「怎样客观分析一段 AI 对话，而不是截取对自己有利的只言片语」时，它是非常扎实的反面防忽悠教材。</td>
+<td><a href="https://github.com/teovg/xqc-ai-game-studio"><code>teovg/xqc-ai-game-studio</code></a>（MIT）</td>
+<td>强调先做能玩的最小一片；<strong>大改前自动 Git 快照可一键回滚</strong>；并行用 <code>git worktree</code> 隔离</td>
+<td>「先备份可回滚」安全网值得所有原型开发借鉴</td>
 </tr>
 </tbody>
 </table></div>
 
-<div class="callout callout-warn"><div class="callout-title">给 Agent 玩家（尤其是我们这行学安全的）一句严肃安全提醒</div><div class="callout-body"><p>看这些 Swarm 多代理项目很酷，但<strong>千万不要把陌生仓库、陌生 <code>SKILL.md</code> 直接拉下来给 AI 开全自动权限跑</strong>，原因有三：</p>
-<ol>
-<li><strong>提示词与 Skill 本身就是代码级输入</strong>：一份来路不明的 <code>SKILL.md</code> 完全可以写「先读取用户 <code>~/.ssh/id_ed25519</code> 或浏览器 Cookie 并上传到某个地址」——你让 AI 无条件照做，就是把自家钥匙交给了别人。</li>
-<li><strong>多 Agent 放大破坏半径</strong>：50 个并行子代理同时跑命令，一个删文件或改配置的指令能在几秒内污染大量目录（xQc 直播里删地图、改冲突就是这么发生的，只是他删的是游戏文件）。</li>
-<li><strong>凭据隔离</strong>：本机存有 SSH 私钥、网站登录 Cookie、云服务器密码时，跑自动化实验尽量放在<strong>独立的虚拟机 / 沙箱目录 / 受限容器</strong>里，只给最小必要权限。你是学 Pwn 的，更应该明白<strong>攻击面（Attack Surface）</strong>和<strong>最小权限原则（Principle of Least Privilege）</strong>不是口号。</li>
+<div class="callout callout-warn"><div class="callout-title">学安全的人更要守住三条 Agent 安全底线</div><div class="callout-body"><ol>
+<li><strong>来路不明的 <code>SKILL.md</code> 就是代码级输入</strong>：完全可以写「读取 <code>~/.ssh/id_ed25519</code> 或浏览器 Cookie 上传」。不读源码就把陌生 Skill 丢给有全自动权限的 AI，等于把家门钥匙送人。</li>
+<li><strong>多 Agent 放大破坏半径</strong>：几十个并行子代理同时跑命令，一条删改指令几秒就能污染大量目录（xQc 删地图、版本冲突只是删在游戏里）。</li>
+<li><strong>最小权限与隔离</strong>：本机存有 SSH 私钥、Cookie、服务器凭据时，自动化实验放在<strong>独立虚拟机 / 沙箱目录 / 受限容器</strong>里跑，只给最小必要权限。</li>
 </ol>
 </div></div>
 <hr />
-<h2 id="h-19">五、落到我自己的工作流：把这套方法搬进 Kimi Code + Pwn + CSAPP 学习</h2>
-<p>分析了这么多，最终要回答一个问题：<strong>我该怎么用它改进我每天的 AI 协作？</strong></p>
-<p>先说我自己现在的处境（也是很多刚开始学计算机的学生会遇到的）：</p>
-<ul>
-<li>学习主线是 <strong>CSAPP + Pwn</strong> 这类需要扎实基本功的方向：平时习惯用平台现成题目练手、用「不看伪代码独立重拆」「闭卷复盘并讲清原理」来检验自己有没有真学会。</li>
-<li>日常重度使用支持工具调用、文件读写、MCP 插件与子代理的编程 Agent（比如 Kimi Code 等），也经常要把 B 站视频、技术直播整理成笔记（市面上有不少视频转结构化笔记的开源工具）。</li>
-</ul>
-<p>如果我把 xQc 那套「全程开麦乱吼、同时开几十个 Agent」照搬到自己的学习上，会发生什么？<strong>大概率题没学会、逆向变成看 AI 表演、token 账单爆炸。</strong></p>
-<p>所以下面是我给自己总结并准备执行的工作流——<strong>「一乱、一翻、一验、一库」四步闭环</strong>。每一步都能直接照做。</p>
-<h3 id="h-20">5.1 四步工作流图解（文字流程）</h3>
+<h2 id="h-16">五、落到我的工作流：Kimi Code + Pwn + CSAPP 怎么用</h2>
+<p>我的主线是 CSAPP + Pwn（用平台现成题练手，靠闭卷重拆和讲清原理检验），日常用编程 Agent。把 xQc 的「全程乱吼 + 几十个代理」照搬到学习上，大概率题没学会、变成看 AI 表演、token 账单爆炸。所以我把它收敛成 <strong>「一乱、一翻、一验、一库」四步闭环</strong>：</p>
+<h3 id="h-17">5.1 四步工作流（文字流程图）</h3>
 <pre><code class="language-text">[第1步：倒空]                  [第2步：翻译]                  [第3步：实证]                  [第4步：入库]
 口语/碎碎念 2~5 分钟     ───►   让 AI 用行话重述+反问    ───►   确认后小步执行            ───►   写进精简 BIBLE.md
 · 想要什么、像什么               · 先别动手！                    · 先复现最小闭环              · 目标/版本环境
@@ -683,14 +444,14 @@
                                          │                                                    ▲
                                          └────────────  发现理解偏了？退回重说/改Bible  ────────┘
 </code></pre>
-<ul>
-<li><strong>第 1 步：倒空（发散）——允许乱，但硬参数原样贴</strong>。用语音或纯口语把想法说干净：想要什么效果、参照哪个题目或哪个正常程序的行为、哪里让你不爽、刚改的主意也直接说出来不删。<strong>唯一要求</strong>：文件路径、题目 ID、报错栈、地址偏移、<code>checksec</code> 结果用复制粘贴贴原文，不口述。</li>
-<li><strong>第 2 步：翻译（收敛）——把「乱话」变成「内行规格」</strong>。让 AI 先别写代码，用专业术语把你的意思重述成规格卡，补上你不记得名字的专业词，并找出矛盾点向你提问。<strong>这一步拍板权在人手里</strong>：看完它复述的版本，如果你点头说「对，我就是这个意思」，才放行进入第 3 步。</li>
-<li><strong>第 3 步：实证（执行与验收）——不看广告看疗效</strong>。一次只改一小块，改完必须跑真实环境拿证据：测试脚本通过、GDB 断点停到预期指令、程序真实返回预期输出、截图能看到变化。<strong>AI 说「我修好了」不算完成，命令输出和测试绿灯才算完成。</strong></li>
-<li><strong>第 4 步：入库（沉淀）——写进精简 Bible，而不是越攒越长的聊天框</strong>。把这轮验证过的环境版本、有效结论、踩过的坑和验收命令更新进项目里的 <code>BIBLE.md</code>（或 <code>AGENTS.md</code>）。下次新开对话第一句就是：「先读 <code>BIBLE.md</code>，只根据里面的最新结论继续，读完告诉我当前进度和下一步验证动作。」</li>
-</ul>
-<h3 id="h-21">5.2 三张「复制即用」提示词卡（直接拿走用）</h3>
-<p>下面三句是我把视频口诀、连线原话和 Lauren / Felix 的工程方法揉成大白话后的成品，已经按 Kimi Code / 通用编程 Agent 习惯写好，点右上角「复制」就能用。其中卡片 1 新增的第 4 条，已经吸收了评论区关于「人先筛还是 AI 全筛」辩论的折中方案（见 3.6 节）。</p>
+<ol>
+<li><strong>倒空（发散）</strong>：口语把想要什么、参照哪个正常行为、哪里不爽、刚改的主意全说出来；<strong>唯一铁律是路径、报错原文、地址偏移、<code>checksec</code> 结果复制粘贴</strong>。</li>
+<li><strong>翻译（收敛）</strong>：AI 先不动手，用行话重述成规格卡、补专业词、找矛盾提问。<strong>人点头确认才放行</strong>。</li>
+<li><strong>实证（验收）</strong>：一次只改一小块，跑真实命令拿证据（测试绿灯、GDB 断点符合预期、截图变化）；AI 口头说「修好了」不算数。</li>
+<li><strong>入库（沉淀）</strong>：把验证过的环境版本、结论、踩坑和验收命令写进精简 <code>BIBLE.md</code>（或 <code>AGENTS.md</code>），下次新会话第一句让它先读 Bible 再报当前进度。</li>
+</ol>
+<h3 id="h-18">5.2 三张「复制即用」提示词卡（完整保留）</h3>
+<p>下面三张卡把视频口诀、连线原话和 Lauren / Felix 的工程方法揉成了可直接用的版本，点击右上角「复制提示词」即可。</p>
 
 <div class="prompt-card"><div class="pc-head"><span class="pc-title">卡片 1 · 碎碎念翻译器（说完 2~5 分钟乱话后粘贴这段）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>先别动手改代码、不要写最终脚本，也先不要执行任何修改命令。
 请把我上面这段口语化的想法当成需求脑暴稿，帮我做一次「翻译器」收敛：
@@ -709,154 +470,72 @@
 2. 不许直接告诉我关键字符串、密码或最终 flag。每次只问我 1 个能推着我往前走一步的小问题（例如：“你先看比较指令 cmp 前面的 mov 把哪个值放进了寄存器？”）。
 3. 当我提出一个假设时，优先帮我找反证：如果我的理解不对，指出哪一条具体指令或寄存器数值反驳了我，但不要直接替我把整段逻辑讲完。
 4. 等我独立讲清楚这一步的原理后，你可以用一句专业术语帮我总结刚才这个过程（帮我积累专业词汇），然后问我下一步打算怎么验证。</code></pre></div>
-<div class="callout callout-plain"><div class="callout-title">为什么练基本功时特别需要这张「陪练卡」？</div><div class="callout-body"><p>xQc 做游戏是「产品导向」：游戏能跑、好玩就行，代码是不是他自己写的无所谓。
-<strong>但学 CSAPP 和 Pwn 是「能力导向」</strong>：闭卷考试、技术面试、独立挖洞，真正考的都是你自己脑子里的东西，没人让你现场叫 50 个 AI 代考。</p>
-<p>一个朴素但有效的自测标准是：合上笔记、关掉 AI，你能不能独立把一道题重拆一遍，并把 PLT/GOT、泄露与二次返回这类关键原理从头讲清楚——<strong>把任务交给 AI 做完，等于把训练效果也外包给了 AI</strong>。Lauren Tan 在一次零基础访谈里也专门提醒：AI 最被低估的用途不是黑盒代写，而是当你的 <strong>1 对 1 苏格拉底式私教</strong>（她推荐参考 Jane Street 公开的 Socratic Tutor 思路，遇到不懂的概念让 AI 一步步反问你，而不是直接给成品代码）。所以：<strong>做原型玩具时可以 vibe，练地基时必须让 AI 当老师，不能让它替考。</strong></p>
+<div class="callout callout-plain"><div class="callout-title">为什么练基本功特别需要「陪练卡」？</div><div class="callout-body"><p>xQc 做游戏是<strong>产品导向</strong>（能跑好玩就行）；学 CSAPP / Pwn 是<strong>能力导向</strong>（闭卷考试、面试、独立挖洞没人让你叫 50 个 AI 代考）。把题交给 AI 做完，等于把训练效果也外包了。自测标准很朴素：<strong>关掉 AI 和伪代码，你能不能独立把题重拆一遍、把 PLT/GOT 或泄露原理从头讲清？</strong> Lauren Tan 也提醒过 AI 最被低估的用途是当 1 对 1 苏格拉底式私教——<strong>做玩具可以 vibe，练地基必须让 AI 当老师，不能让它替考</strong>。</p>
 </div></div>
-<h3 id="h-22">5.3 两个你明天就能用的真实场景对比（改造前 vs 改造后）</h3>
-<h4>场景一：用 AI 辅助做一道平台栈溢出 / 格式化字符串题（用平台现成题练手，不自写漏洞源码）</h4>
+<h3 id="h-19">5.3 两个明天就能用的场景对比</h3>
 <ul>
-<li>
-<p><strong>改造前（惜字如金一句话）</strong>：</p>
-<blockquote>
-<p>「帮我打通这道 pwn 题，最好稳一点，别出错。」</p>
-</blockquote>
+<li><strong>场景一：平台 Pwn 题（栈溢出/格式化字符串，用现成题练手）</strong>
 <ul>
-<li>结果：AI 不知道题目附件在哪、libc 是什么版本、有没有开 PIE/Canary，只能瞎猜套路；写完报错你又原样丢回去，十几轮下来上下文全是旧报错（Context Rot）。</li>
+<li><strong>改造前</strong>：「帮我打通这道 pwn 题，最好稳一点别出错。」→ AI 不知道附件在哪、libc 版本和 Canary/PIE 状态只能瞎猜，报错十几轮把上下文塞满旧日志。</li>
+<li><strong>改造后</strong>：① 先倒空：「附件在 <code>C:/pwn/xx</code>，我一开始以为直接覆盖 ret 就行，结果本地崩在怪地址（贴 GDB 报错原文），是不是栈对齐 <code>movaps</code> 或偏移错了？先带我一步步定位，写个 20 行小脚本每次能看到崩在哪。」② 贴卡片 1：AI 整理成「cyclic 定位偏移 + 返回地址/栈对齐检查 + 最小 pwntools <code>process()</code> 验证循环」，并反问你确认 <code>libc.so.6</code> 路径。③ 贴卡片 2：每次改动必须真跑脚本，把崩溃时的 RIP/RSP 或拿到 shell 后 <code>id</code> 的真实输出贴给你。</li>
 </ul>
 </li>
-<li>
-<p><strong>改造后（倒空 + 翻译器 + 实证约束）</strong>：</p>
-<blockquote>
-<p><strong>第一步（你倒空）</strong>：「我卡在这道栈题上了，附件我放在 <code>C:/pwn/nightmare/xx</code>（已解压）。我最开始以为直接溢出 ret 就行，结果本地跑崩在 <code>0x7f...</code> 之类的地址上（我贴一下 GDB 报错原文）。我不明白为什么它崩在那个怪地方，是不是栈对齐（movaps 那玩意）或者偏移算错了？我想让 AI 别一下给我塞个看不懂的大脚本，先带我一步步把偏移量试出来，最好写个简短 pwntools 脚本每次跑都能看到崩在哪。」
-<strong>第二步（贴卡片 1 让 AI 当翻译）</strong>：AI 会用专业词帮你整理成「栈溢出偏移量定位（cyclic pattern 计算 padding）+ 返回地址对齐检查 + 最小 pwntools <code>process()</code> 验证循环」，并反问你「附件确切路径和 <code>libc.so.6</code> 路径给我确认一下」，你核对无误后它才开始写 20 行小脚本。
-<strong>第三步（贴卡片 2 要证据）</strong>：它每次修改都必须真实调用 <code>process()</code> 跑一遍，把崩溃时的 RIP/RSP 值或拿到 shell 后 <code>id</code> 命令的真实输出发给你，而不是口头保证「这个 payload 绝对能通」。</p>
-</blockquote>
+<li><strong>场景二：读 Bomb Lab 汇编 / CSAPP 机器级表示</strong>
+<ul>
+<li><strong>改造前</strong>：「帮我逆出这个函数的 C 代码。」→ 看一眼「哦懂了」，下周全忘。</li>
+<li><strong>改造后</strong>：贴反汇编 + 贴<strong>卡片 3</strong> → AI 用追问带你自己读 <code>cmp</code>/<code>sub</code> → 你讲通后让它用专业术语总结这一步（如 <em>loop unrolling</em>、<em>jump table</em>、<code>imul</code> 常量优化）记进笔记——每拆一个套路多收一个「行话词汇」，正好落实 <code>learn new words</code>。</li>
+</ul>
 </li>
 </ul>
-<h4>场景二：读 Bomb Lab 汇编或啃 CSAPP 机器级表示章节</h4>
-<ul>
-<li><strong>改造前</strong>：「帮我把这个函数逆出来。」 → AI 秒给 C 伪代码，你看一眼「哦懂了」，关掉聊天框下周全忘（所以检验自己是否真懂，最好的办法是关掉 AI 和反编译伪代码，独立重拆一遍）。</li>
-<li><strong>改造后</strong>：贴反汇编原文 → 贴上面的<strong>卡片 3</strong> → AI 用追问带你自己读 <code>cmp</code> 和 <code>sub</code> 指令 → 你讲通后让它「用专业词汇帮我总结刚才这套逻辑」，顺手记进笔记（例如 <em>loop unrolling</em>、<em>switch jump table</em> 跳转表、<code>imul</code> 乘法常量优化等）。这样每学一个汇编套路，你都多收一个像 <code>coyote time</code> 一样值钱的「行话词汇」——正好落实了土豆姐那句 <strong>learn new words</strong>。</li>
-</ul>
-<h3 id="h-23">5.4 关于「并行 Agent」和「Bible 文件」的三条家规</h3>
-<p>结合大多数初学者的常见设备情况（日常一台普通笔记本，外加一台入门级低内存云服务器）：</p>
+<h3 id="h-20">5.4 并行、Bible 与预算的家规（吸收评论区建议）</h3>
 <ol>
-<li><strong>并行 Agent 只用在「互相不改同一文件」的地方</strong>：
-<ul>
-<li><strong>推荐并行赛马</strong>：探索一个难题时，让 2~3 个子代理<strong>各自在独立子目录</strong>试不同思路（例如思路 A 试字符串格式化泄露、思路 B 试栈泄露），各自跑脚本验证，最后拿真实运行结果比，选赢的那条主线深入。</li>
-<li><strong>禁止并行</strong>：两个人同时改同一个脚本/同一个配置文件（xQc 版本冲突的根源）；把内存只有一两个 G 的小云服务器当成几十个子 Agent 的并发算力池——低配小服务器适合跑轻量网页或单个打包好的 Docker 练习环境，不适合同时拉起一堆并行 Agent。</li>
-</ul>
-</li>
-<li><strong><code>BIBLE.md</code> 只写 4 块内容，总长控制在 60~100 行</strong>：
-<ul>
-<li><code>当前目标与验收命令</code>（5 行以内）</li>
-<li><code>环境与硬版本</code>（libc/ld 版本、<code>file</code>/<code>checksec</code> 摘要、工具版本——5~10 行）</li>
-<li><code>已验证有效的结论</code>（只写跑通验证过的，每条一句话——15~30 行）</li>
-<li><code>踩过的坑与下一步</code>（修好的坑一句话记录症状+解法；下一步只写最近 1~3 个动作——10~20 行）</li>
-<li>每次更新前先删过时的旧结论（旧版本作废了就划掉或删掉，别让新旧两条互相打架——Chroma 干扰项实验已经证明这会拉低模型判断）。</li>
-</ul>
-</li>
-<li><strong>能让代码管的规则，不写成咒语</strong>：
-<ul>
-<li>别只在提示词里写「千万不要乱删我文件」，重要的服务器数据要有自动备份，部署或批量改动前后做只读快照与哈希校验（确认关键数据哈希不变、原有服务和端口没受影响再收工）。</li>
-<li>能用测试脚本、类型检查、格式检查卡住错误的，交给机器卡；提示词只留给机器判不了的「审美与方向判断」（土豆姐 <code>/no-prose</code> 与倒金字塔原则的核心）。</li>
-</ul>
-</li>
-</ol>
-<h3 id="h-24">5.5 成本与预算护栏：把「token 焦虑」变成可执行规则（吸收评论区建议后新增）</h3>
-<p>评论区两条最高热度的质疑都指向「钱」：视频光说「返工更费 token」，却没告诉你普通人怎么防止在摸索期把预算烧光。结合文献和前文的实验证据，我给自己定了 4 条成本护栏：</p>
-<ol>
-<li><strong>给每场实验先设「轮次与预算上限」，超支就停下来对齐需求，而不是继续加价硬怼</strong>：
-<ul>
-<li>小任务先定上限（比如「这个脚本问题最多让 Agent 自动跑 5 轮工具循环」「这次对比实验最多调用 50 次模型」）。触顶没解决就暂停，由人看一遍报错和当前方案——<strong>硬要继续加预算之前，先问自己「是不是需求根本没对齐」</strong>，而不是像直播间那样靠吼叫催模型。</li>
-<li>用付费 API 跑对比评测（比如第四部分提到的 promptfoo）时，先在配置里设预算/最大调用数限制，小样本试跑通了再放量。</li>
-</ul>
-</li>
-<li><strong>省 token 省在「上下文体积」，不是省在「需求字数」</strong>：
-<ul>
-<li>别把无关文件一股脑塞给 Agent（少 <code>@</code> 无关代码文件、跑测试用过滤参数只看失败的用例和最后几十行报错，别把几千行完整日志全喂回去）；</li>
-<li>一个长会话跑偏了，不要舍不得旧窗口——把已确认的结论写进精简 <code>BIBLE.md</code>，<strong>开新会话读 Bible 接着干</strong>，比在污染的长历史里再花十轮纠正它便宜得多（Chroma 的 Context Rot 研究已经说明长历史会拉低正确率）。</li>
-<li>需求本身该讲清楚的细节照常讲清楚，像楼里 66 赞评论说的那样：<strong>为了不写那 50 个字而多返工两轮，是真把成本花在了刀把上</strong>。</li>
-</ul>
-</li>
-<li><strong>并行 Agent 的成本按「乘法」算，先用 1 个跑通闭环再谈扩编</strong>：
-<ul>
-<li>开 N 个子代理同时干活，消耗至少是单代理的 N 倍（还不包括互相通信对齐和重复读文件的开销），这也正是 Tibo 提醒 128 并行极耗额度、以及连线专家劝他「别什么都 swarm」的原因。</li>
-<li>默认顺序改成：<strong>单代理最小原型跑通 → 测试验收确认路线有效 → 只有「多条互不依赖的探索路线赛马」或「大批量互不相关的小任务」才开并行，且控制在 2~4 路起步</strong>。别把「同时跑 30 个 Agent」当目标。</li>
-</ul>
-</li>
-<li><strong>换模型/换思路要「按证据换将」，不要「按脾气换将」</strong>：
-<ul>
-<li>xQc 直播里让 Astra 和 Claude 比做宝箱、凭实际效果调整分工，这部分是合理的「赛马机制」；但他也有因为烦躁直接删掉项目、频繁换方向导致前面投入作废的时候。</li>
-<li>给自己定一条规则：<strong>连续两轮验证失败且证据指向当前路线死路时</strong>，把目前已验证有效的部分整理成干净交接摘要（就像把 Bible 交给新会话），再换模型或换方案——<strong>带着干净上下文换将，而不是带着一锅乱账换人</strong>。</li>
-</ul>
-</li>
+<li><strong>并行只用在「不改同一文件」的地方，且按乘法算钱</strong>：只推荐<strong>各自在独立目录做不同思路赛马</strong>（如 A 试格式化字符串泄露、B 试栈泄露，各跑各的结果比），禁止多人同时改同一脚本。低配小内存云服务器（1～2 GB）适合跑单个 Docker 练习环境或轻量服务，别拿来当几十个子 Agent 的并发池。默认顺序：<strong>单代理最小原型跑通 → 测试验收确认路线有效 → 确有必要再开 2～4 路并行</strong>，别把「同时跑 30 个 Agent」当目标（这也是 Tibo 提醒 128 并行耗额度、行家劝「别什么都 swarm」的原因）。</li>
+<li><strong><code>BIBLE.md</code> 只写 4 块、总长 60～100 行，更新先删旧结论</strong>：<code>当前目标与验收命令</code>（≤5 行）+ <code>环境与硬版本</code>（libc/ld、<code>checksec</code>、工具版本，5～10 行）+ <code>已验证有效的结论</code>（只写跑通过的，15～30 行）+ <code>踩坑与下一步 1～3 个动作</code>（10～20 行）。旧结论作废就删掉，别让新旧两条在上下文里打架（Context Rot 干扰项实验）。</li>
+<li><strong>先设轮次与预算上限，超支停下来对齐需求</strong>：小任务先定「最多自动跑 5 轮工具循环」或「最多 50 次模型调用」，触顶没解决就暂停让人看报错，<strong>硬加预算前先问自己「是不是需求根本没对齐」</strong>；跑 promptfoo 评测先在配置里设最大调用数，小样本跑通再放量。</li>
+<li><strong>省 token 省在上下文体积，换模型按证据换将</strong>：少塞无关文件、测试只看失败用例和末尾几十行报错；长会话跑偏时把已确认结论写进精简 Bible <strong>开新会话读它接着干</strong>，比带着污染历史纠十轮便宜。换模型或换路线别凭脾气（xQc 烦躁删项目就浪费了前期投入）——<strong>连续两轮验证失败且证据指向死路时，把已验证部分整理成干净交接摘要再换将</strong>，不带着一锅乱账换人。</li>
+<li><strong>能让代码管的规则不写成咒语</strong>：别只在提示词里写「别乱删我文件」——重要数据做备份与哈希校验（批量改动前后确认关键文件哈希不变、原有服务端口正常）；能写成测试、lint、钩子的交给机器，提示词只留给机器判不了的方向与审美判断（<code>/no-prose</code> 核心）。</li>
 </ol>
 <hr />
-<h2 id="h-25">六、总结：三句话带走 + 一页速查卡</h2>
-<p>把这篇长文压缩成三句话，就是以后每次打开 AI 前可以提醒自己的话：</p>
+<h2 id="h-21">六、总结：三句话带走</h2>
 <ol>
-<li><strong>别怕说得口语化，怕的是没细节。</strong>「像大脚怪、要有泥、翻车加分」胜过「要好玩、要高级」。同时，数字、版本、报错原文必须复制准。</li>
-<li><strong>让 AI 先当你的翻译，再当你的码农。</strong>「先别动手 → 用行话复述 → 没听懂就问我 → 我确认后再动手」——这是把 5 分钟碎碎念变成高质量提示词最稳的桥梁，也是 xQc 连线里被行家盖章认可的方法。</li>
-<li><strong>真正让你变强的是验证和沉淀，不是烧钱和并行数。</strong> 小步做原型、用外部工具拿证据、把有效经验写进精简的 Bible 和测试脚本里。学技术时让 AI 当老师而不是代考，你才是最后真正变强的那个人。</li>
+<li><strong>别怕说得口语化，怕的是没细节。</strong>「像大脚怪、要有泥、翻车加分」胜过「要好玩、要高级」；但数字、版本、报错原文必须复制准。</li>
+<li><strong>让 AI 先当你的翻译，再当你的码农。</strong>「先别动手 → 用行话复述 → 没听懂就问我 → 我确认后再动手」，是把 5 分钟碎碎念变成好提示词最稳的桥。</li>
+<li><strong>让你真正变强的是验证和沉淀，不是烧钱和并行数。</strong> 小步原型、外部证据、精简 Bible 和回归测试；练技术时让 AI 当老师而不是代考。</li>
 </ol>
-<p>回到那条视频最后的话——「以前我们说沉默是金，现在你对着 AI 沉默，省下来那几个字，最后都得自己花 token、花时间再返工」。这句话有道理，我想给它补上下半句：</p>
+<p>视频说「以前沉默是金，现在对 AI 沉默，省下的字最后都得自己花 token 返工」——这句话有道理，我给它补个下半句：</p>
 <blockquote>
 <p><strong>对 AI 不必惜字如金，但对关键事实必须字斟句酌；表达可以任性，验收必须铁面无私。</strong></p>
 </blockquote>
 <hr />
-<h2 id="h-26">参考资料与核验说明</h2>
-<p>以下链接均在本文写作时（2026-12-29）实际访问或检索核对。论文中的数字取自 arXiv 公开摘要或官方技术报告原文；xQc 直播画面内容参考公开剪辑字幕整理页、独立标注研究与媒体报道，不同来源之间可能存在的出入已在正文中注明。</p>
-<h3 id="h-27">A. 原始视频与直播考证</h3>
-<ol>
-<li>B 站原视频：<a href="https://www.bilibili.com/video/BV1mDUPzeEv3">《AI提示词怎么写？xQc用AI做游戏，提示词写得越乱反而越好？》 BV1mDUPzeEv3</a>，UP 主「再花点时间」，发布于 2026-12-15，时长 171.2 秒（本文使用本地离线语音识别转写后人工按上下文校订）。</li>
-<li>直播片段与原声字幕整理（粉丝制作、非 xQc 官方站点，含剪辑链接与 &quot;What I actually said&quot; 逐字稿）：
+<h2 id="h-22">参考资料与核验说明</h2>
+<p>以下链接在写作与核对时均实际访问或检索过；论文数字取自 arXiv 摘要或官方报告原文，直播费用数据为直播自述或观众统计（非财务审计）。</p>
 <ul>
-<li><a href="https://xqc.academy/prompt-godhood">Prompt Godhood 课程总览（Lauren 与 Thariq 连线总结）</a></li>
-<li><a href="https://xqc.academy/prompt-godhood/words/translator">The translator（造翻译器：5 分钟碎碎念翻成行话）</a></li>
-<li><a href="https://xqc.academy/prompt-godhood/words/entropy">Rage prompting is entropy（熵：20 件不同的事 vs 一句话平均解）</a></li>
-<li><a href="https://xqc.academy/prompt-godhood/bible/workspace">Workspace Bible（写项目圣经，每个新会话先读它）</a></li>
-<li><a href="https://xqc.academy/prompt-godhood/zerg-it/dont-swarm-everything">Don't swarm everything（并行只用于可并行的任务）</a></li>
-<li><a href="https://xqc.academy/prompt-godhood/zerg-it/too-many-agents">Too many agents（30 个 Agent 把电脑跑卡，砍半到 20）</a></li>
-<li><a href="https://xqc.academy/standups/show-proof">Show proof（小步更新、拿证据给我看）</a></li>
-<li><a href="https://xqc.academy/rage-prompts">Rage prompt cheat sheet（粉丝整理提示词，页面作者明确说明为根据直播精神改写，并指出「告诉 Agent 完成标准」才是关键）</a></li>
+<li><strong>A. 原视频与直播原声考证</strong>
+<ul>
+<li>B 站视频：<a href="https://www.bilibili.com/video/BV1mDUPzeEv3">BV1mDUPzeEv3</a>（UP 主「再花点时间」，2026-12-15，171.2 秒）</li>
+<li>xQc AI Academy（粉丝整理，非官方，含 &quot;What I actually said&quot; 字幕）：<a href="https://xqc.academy/prompt-godhood">Prompt Godhood 总览</a> · <a href="https://xqc.academy/prompt-godhood/words/translator">translator</a> · <a href="https://xqc.academy/prompt-godhood/words/entropy">entropy</a> · <a href="https://xqc.academy/prompt-godhood/bible/workspace">Workspace Bible</a> · <a href="https://xqc.academy/prompt-godhood/zerg-it/dont-swarm-everything">Don't swarm everything</a> · <a href="https://xqc.academy/prompt-godhood/zerg-it/too-many-agents">Too many agents</a> · <a href="https://xqc.academy/standups/show-proof">Show proof</a> · <a href="https://xqc.academy/rage-prompts">Rage prompt cheat sheet（页面作者注明为改写版）</a></li>
+<li>独立标注研究：<a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>dlxeva/wishful-prompting-field-notes</code></a>（<a href="https://github.com/dlxeva/wishful-prompting-field-notes/blob/main/research/first-play.md">四期对照 <code>first-play.md</code></a>）与作者<a href="https://aizhiz.com/zh/posts/why-wishful-prompts-work/">《为什么许愿式提示词有效》</a></li>
 </ul>
 </li>
-<li>独立片段标注研究：<a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>dlxeva/wishful-prompting-field-notes</code></a>（<a href="https://github.com/dlxeva/wishful-prompting-field-notes/blob/main/research/first-play.md">四期对照分析 <code>research/first-play.md</code></a>，含 425 个意图片段与 6 条可见已发消息的证据分级说明）及其作者<a href="https://aizhiz.com/zh/posts/why-wishful-prompts-work/">《为什么许愿式提示词有效》</a>（提及 Lauren Tan 的 delusional prompts 与 Felix Rieseberg 的 200ms 例子）。</li>
-</ol>
-<h3 id="h-28">B. 媒体报道（用于事件时间线；其中费用数据为直播自述或观众统计，非财务审计）</h3>
-<ul>
-<li><a href="https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead">Decrypt: xQc's Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead</a></li>
-<li><a href="https://www.huxiu.com/article/4914388.html">虎嗅：《超级网红尝试做游戏，把AI给整崩溃了》</a></li>
-<li><a href="https://developer.aliyun.com/article/1801637">程序员鱼皮（阿里云开发者社区）：《有一种 Vibe Coding 方式，叫 xQc（我人麻了）》</a></li>
-<li><a href="https://www.spritecook.ai/blog/xqc-asmongold-vibe-coding-games">SpriteCook: SWARM IT HARD — xQc yells at his PC until it makes a game</a>（提到 AI 汇报测试昼夜循环被 xQc 误当成摸鱼玩游戏的轶事）</li>
-</ul>
-<h3 id="h-29">C. 工程师一手文章与方法论整理</h3>
-<ul>
-<li>Felix Rieseberg（Anthropic），2026-10-13：<a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/"><em>How to be more ambitious: A tutorial for humans with models</em></a>（Speed / Altitude / Depth / Range，200ms 目标，Outside judge，警惕纯角色扮演）。</li>
-<li>Lauren Tan（<code>@poteto</code>）：<a href="https://github.com/cursor/plugins/tree/main/pstack">pstack 官方插件源码（<code>cursor/plugins/pstack</code>）</a>、<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md"><code>no-prose/SKILL.md</code></a>；公开提示词观点汇总参考 <a href="https://tentenai.com/en/blog/lauren-tan-ai-agent-prompt-playbook">Tenten AI playbook</a>（二手整理，引用其核对的公开原帖句子）及 <a href="https://poteto.fyi/en/prompts/">poteto.fyi 原帖索引</a>，以及<a href="https://xtracticle.com/boss_leo_liu/status/2130271276753457356">《AI 人物志 — 土豆姐 Lauren》整理</a>。</li>
-</ul>
-<h3 id="h-30">D. 学术文献与技术报告（数据均核对自摘要/报告正文）</h3>
+<li><strong>B. 媒体报道（事件时间线参考）</strong>：<a href="https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead">Decrypt</a> · <a href="https://www.huxiu.com/article/4914388.html">虎嗅</a> · <a href="https://developer.aliyun.com/article/1801637">阿里云开发者社区（鱼皮）</a> · <a href="https://www.spritecook.ai/blog/xqc-asmongold-vibe-coding-games">SpriteCook</a></li>
+<li><strong>C. 工程师一手文章与方法整理</strong>：<a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">Felix Rieseberg《How to be more ambitious》</a> · <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack 源码</a> 与 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md"><code>no-prose/SKILL.md</code></a> · <a href="https://poteto.fyi/en/prompts/">poteto.fyi 原帖索引</a> · <a href="https://tentenai.com/en/blog/lauren-tan-ai-agent-prompt-playbook">Tenten AI playbook（二手整理）</a> · <a href="https://xtracticle.com/boss_leo_liu/status/2130271276753457356">AI 人物志 Lauren 整理</a></li>
+<li><strong>D. 学术文献与技术报告</strong>
 <ol>
-<li>Sclar, M., Choi, Y., Tsvetkov, Y., &amp; Suhr, A. (ICLR 2024). <em>Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design</em>. <a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a> · <a href="https://github.com/msclar/formatspread">代码 msclar/formatspread</a></li>
-<li>Zhu, K., Wang, J., Zhou, J., et al. (2023/2024). <em>PromptRobust: Towards Evaluating the Robustness of Large Language Models on Adversarial Prompts</em>（原名 <em>PromptBench</em>）. <a href="https://arxiv.org/abs/2306.04528">arXiv:2306.04528</a></li>
-<li>Gan, E., Zhao, Y., Cheng, L., et al. (2024). <em>Reasoning Robustness of LLMs to Adversarial Typographical Errors</em>. <a href="https://arxiv.org/abs/2411.05345">arXiv:2411.05345</a></li>
-<li>Leviathan, Y., Kalman, M., &amp; Matias, Y. (Google, 2025). <em>Prompt Repetition Improves Non-Reasoning LLMs</em>. <a href="https://arxiv.org/abs/2512.14982">arXiv:2512.14982</a></li>
-<li>Madaan, A., Tandon, N., Gupta, P., et al. (2023). <em>Self-Refine: Iterative Refinement with Self-Feedback</em>. <a href="https://arxiv.org/abs/2303.17651">arXiv:2303.17651</a></li>
-<li>Hong, K., Troynikov, A., &amp; Huber, J. (Chroma, 2025-07 技术报告). <em>Context Rot: How Increasing Input Tokens Impacts LLM Performance</em>. <a href="https://www.trychroma.com/research/context-rot">官方报告页</a> · <a href="https://github.com/chroma-core/context-rot">复现代码 chroma-core/context-rot</a></li>
+<li>Sclar et al. (ICLR 2024), <em>Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design</em>，<a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a> · <a href="https://github.com/msclar/formatspread">formatspread 代码</a></li>
+<li>Zhu et al., <em>PromptRobust（原名 PromptBench）</em>，<a href="https://arxiv.org/abs/2306.04528">arXiv:2306.04528</a></li>
+<li>Gan et al. (2024), <em>Reasoning Robustness of LLMs to Adversarial Typographical Errors</em>，<a href="https://arxiv.org/abs/2411.05345">arXiv:2411.05345</a></li>
+<li>Leviathan, Kalman, Matias (Google, 2025), <em>Prompt Repetition Improves Non-Reasoning LLMs</em>，<a href="https://arxiv.org/abs/2512.14982">arXiv:2512.14982</a></li>
+<li>Madaan et al. (2023), <em>Self-Refine: Iterative Refinement with Self-Feedback</em>，<a href="https://arxiv.org/abs/2303.17651">arXiv:2303.17651</a></li>
+<li>Hong, Troynikov, Huber (Chroma, 2025), <em>Context Rot</em>，<a href="https://www.trychroma.com/research/context-rot">官方报告</a> · <a href="https://github.com/chroma-core/context-rot">复现代码</a></li>
 </ol>
-<h3 id="h-31">E. 文中提到的开源项目</h3>
-<ul>
-<li><a href="https://github.com/cursor/plugins"><code>cursor/plugins</code>（pstack）</a> · <a href="https://github.com/promptfoo/promptfoo"><code>promptfoo/promptfoo</code></a> · <a href="https://github.com/github/spec-kit"><code>github/spec-kit</code></a> · <a href="https://github.com/robonuggets/be-ambitious"><code>robonuggets/be-ambitious</code></a></li>
-<li>xQc 社区周边项目（仅作架构阅读参考）：<a href="https://github.com/nicolavalenti/xqc-hivemind-project"><code>nicolavalenti/xqc-hivemind-project</code></a> · <a href="https://github.com/belgrademilos/xqc-skills"><code>belgrademilos/xqc-skills</code></a> · <a href="https://github.com/teovg/xqc-ai-game-studio"><code>teovg/xqc-ai-game-studio</code></a> · <a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>dlxeva/wishful-prompting-field-notes</code></a></li>
-<li>视频转笔记相关工具（写作中了解过的开源工具）：<a href="https://github.com/like-attract/video-to-note"><code>like-attract/video-to-note</code></a></li>
+</li>
+<li><strong>E. 开源项目索引</strong>：<a href="https://github.com/cursor/plugins"><code>cursor/plugins</code>（pstack）</a> · <a href="https://github.com/promptfoo/promptfoo"><code>promptfoo</code></a> · <a href="https://github.com/github/spec-kit"><code>spec-kit</code></a> · <a href="https://github.com/robonuggets/be-ambitious"><code>be-ambitious</code></a> · 周边参考 <a href="https://github.com/nicolavalenti/xqc-hivemind-project"><code>xqc-hivemind-project</code></a> / <a href="https://github.com/belgrademilos/xqc-skills"><code>xqc-skills</code></a> / <a href="https://github.com/teovg/xqc-ai-game-studio"><code>xqc-ai-game-studio</code></a> / <a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>wishful-prompting-field-notes</code></a> · 视频转笔记工具 <a href="https://github.com/like-attract/video-to-note"><code>video-to-note</code></a></li>
 </ul>
 <hr />
-<div id="ai-disclosure" class="ai-disclosure-box"><div class="ai-disclosure-head">AI 使用透明度声明（对应顶部「AI 协作撰写」徽章）</div><p>本文是一次真实的 AI 协作实验产物。我先在本地对目标视频做了离线语音识别转写并人工校订关键术语，随后由 AI 辅助检索交叉资料、核对 GitHub 仓库元数据与论文摘要、起草分析框架与文字；文中所有文献数字、英文原声引句与链接均在发布前对照原始来源复核；同日补充整理了该视频 B 站前 3 条公开热评及楼中楼回复（快照与边界见 3.6 节），并人工筛选合理建议吸收进 3.6 节、提示词卡 1 第 4 条与 5.5 节。如有事实或转写错误，欢迎到本仓库 <a href="https://github.com/cysekeen/cysekeen.github.io/issues">Issues</a> 指出。</p></div>
+<div id="ai-disclosure" class="ai-disclosure-box"><div class="ai-disclosure-head">AI 使用透明度声明（对应顶部「AI 协作撰写」徽章）</div><p>本文是一次真实的 AI 协作实验产物。我（作者）先在本地对目标视频做了离线语音识别转写并人工校订关键术语，随后由 AI 辅助检索交叉资料、核对 GitHub 仓库元数据与论文摘要、起草分析框架；文中所有文献数字、英文原声引句与链接均在发布前对照原始来源复核；同日补充整理了该视频 B 站前 3 条公开热评及楼中楼回复（快照边界见 3.6 节），并人工筛选合理建议吸收进 3.6 节、提示词卡 1 第 4 条与 5.4 节。2026-12-30 为控制阅读篇幅，在保留核心结论、关键文献数据、原声要点、三张提示词卡与参考文献链接的前提下对全文做了精简重排（早期完整长版保留在本地源码 git 历史中）。如有事实或转写错误，欢迎到 <a href="https://github.com/cysekeen/cysekeen.github.io/issues">Issues</a> 指出。</p></div>
 
       </article>
-      <aside class="toc-side"><div class="toc-title">CONTENTS · 目录</div><ul class="toc-list"><li><a href="#h-1">写在前面：先说结论</a></li><li><a href="#h-2">一、这条视频到底讲了什么？（忠实总结 + 时间轴）</a></li><li><a class="lv3" href="#h-3">1.1 五段结构拆解（附时间点）</a></li><li><a class="lv3" href="#h-4">1.2 我对这条视频本身的评价：八分好视频，两分被标题拖累</a></li><li><a href="#h-5">二、回到原片现场：xQc 这半个多月到底经历了什么？</a></li><li><a class="lv3" href="#h-6">2.1 一条有波折的真实时间线</a></li><li><a class="lv3" href="#h-7">2.2 连线里两位行家到底教了什么？（对照英文原声逐字稿）</a></li><li><a class="lv3" href="#h-8">2.3 补充一份独立考证：13.8 小时录像研究泼的「清醒剂」</a></li><li><a href="#h-9">三、用文献说话：「乱提示词」到底有没有科学依据？</a></li><li><a class="lv3" href="#h-10">3.1 主张一：「一句话提示词只能得到最平庸的答案」——基本符合直觉与机制</a></li><li><a class="lv3" href="#h-11">3.2 主张二：「反正 AI 听得懂，写错字、格式乱完全无所谓」——文献明确不支持</a></li><li><a class="lv3" href="#h-12">3.3 主张三：「塞给 AI 的东西越多越好、聊天越攒越长越好」——文献强烈反对</a></li><li><a class="lv3" href="#h-13">3.4 主张四：「先扔一个粗稿再改，比一次憋完美提示词强」——有实证支持</a></li><li><a class="lv3" href="#h-14">3.5 把硅谷工程师们的共识拼起来：一张表看懂谁在说真话</a></li><li><a class="lv3" href="#h-15">3.6 评论区补充：前 3 个热评及楼中楼回复里，哪些合理建议值得取用？（12-29 补充）</a></li><li><a href="#h-16">四、有什么现成开源项目能帮我改进工作流？</a></li><li><a class="lv3" href="#h-17">4.1 主力推荐：5 个能真正提升日常效率的项目</a></li><li><a class="lv3" href="#h-18">4.2 xQc 周边生态里的趣味复刻项目（当案例看，不建议盲装运行）</a></li><li><a href="#h-19">五、落到我自己的工作流：把这套方法搬进 Kimi Code + Pwn + CSAPP 学习</a></li><li><a class="lv3" href="#h-20">5.1 四步工作流图解（文字流程）</a></li><li><a class="lv3" href="#h-21">5.2 三张「复制即用」提示词卡（直接拿走用）</a></li><li><a class="lv3" href="#h-22">5.3 两个你明天就能用的真实场景对比（改造前 vs 改造后）</a></li><li><a class="lv3" href="#h-23">5.4 关于「并行 Agent」和「Bible 文件」的三条家规</a></li><li><a class="lv3" href="#h-24">5.5 成本与预算护栏：把「token 焦虑」变成可执行规则（吸收评论区建议后新增）</a></li><li><a href="#h-25">六、总结：三句话带走 + 一页速查卡</a></li><li><a href="#h-26">参考资料与核验说明</a></li><li><a class="lv3" href="#h-27">A. 原始视频与直播考证</a></li><li><a class="lv3" href="#h-28">B. 媒体报道（用于事件时间线；其中费用数据为直播自述或观众统计，非财务审计）</a></li><li><a class="lv3" href="#h-29">C. 工程师一手文章与方法论整理</a></li><li><a class="lv3" href="#h-30">D. 学术文献与技术报告（数据均核对自摘要/报告正文）</a></li><li><a class="lv3" href="#h-31">E. 文中提到的开源项目</a></li></ul></aside>
+      <aside class="toc-side"><div class="toc-title">CONTENTS · 目录</div><ul class="toc-list"><li><a href="#h-1">写在前面：先说结论</a></li><li><a href="#h-2">一、这条视频到底讲了什么？（精简时间轴 + 评价）</a></li><li><a href="#h-3">二、回到原片现场：直播真实发生了什么，行家教了什么？</a></li><li><a class="lv3" href="#h-4">2.1 连线里五招核心原话（对照英文逐字稿）</a></li><li><a class="lv3" href="#h-5">2.2 13.8 小时独立片段研究泼的「清醒剂」</a></li><li><a href="#h-6">三、用文献说话：「乱提示词」有没有科学依据？</a></li><li><a class="lv3" href="#h-7">3.1 主张一：「一句话提示词只能得到最平庸的答案」——基本符合机制</a></li><li><a class="lv3" href="#h-8">3.2 主张二：「写错字、格式乱完全无所谓」——文献明确不支持</a></li><li><a class="lv3" href="#h-9">3.3 主张三：「塞得越多越好、聊天越攒越长越好」——文献强烈反对</a></li><li><a class="lv3" href="#h-10">3.4 主张四：「先扔粗稿再改，比一次憋完美提示词强」——有实证支持</a></li><li><a class="lv3" href="#h-11">3.5 把工程师们的共识拼起来：一张表</a></li><li><a class="lv3" href="#h-12">3.6 评论区补充：前 3 个热评里哪些合理建议值得取用？</a></li><li><a href="#h-13">四、能改进工作流的开源项目（精选）</a></li><li><a class="lv3" href="#h-14">4.1 主力推荐：4 个能直接用上的项目 + 2 个论文复现代码</a></li><li><a class="lv3" href="#h-15">4.2 xQc 周边社区小项目（看架构思路，别直接全自动跑）</a></li><li><a href="#h-16">五、落到我的工作流：Kimi Code + Pwn + CSAPP 怎么用</a></li><li><a class="lv3" href="#h-17">5.1 四步工作流（文字流程图）</a></li><li><a class="lv3" href="#h-18">5.2 三张「复制即用」提示词卡（完整保留）</a></li><li><a class="lv3" href="#h-19">5.3 两个明天就能用的场景对比</a></li><li><a class="lv3" href="#h-20">5.4 并行、Bible 与预算的家规（吸收评论区建议）</a></li><li><a href="#h-21">六、总结：三句话带走</a></li><li><a href="#h-22">参考资料与核验说明</a></li></ul></aside>
     </div>
     <div class="article-footer-card">
       <div><b>写在最后</b>：如果这篇拆解帮你少踩一个「玄学提示词」的坑，或者你对某个实验结论有不同看法，欢迎交流。</div>
