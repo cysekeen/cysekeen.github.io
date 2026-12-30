@@ -12,7 +12,7 @@ cysekeen 的个人学习博客：**CSAPP / Pwn 笔记、AI 使用心得与提示
 index.html                              # 首页（文章列表、标签筛选、搜索）
 about/index.html                        # 关于页
 posts/xqc-messy-prompts/index.html      # 第一篇博客（网页版，含目录、一键复制提示词）
-posts/xqc-messy-prompts/article.md      # 第一篇博客（Markdown 源稿，方便同步到看雪/知乎）
+
 assets/style.css                        # 全站样式（浅色/深色模式）
 assets/site.js                          # 主题切换、目录高亮、复制按钮、首页筛选
 assets/favicon.svg                      # 图标
@@ -23,7 +23,7 @@ feed.xml / sitemap.xml                  # RSS 订阅与站点地图
 ## 以后怎么更新文章
 
 ### 最简单的零命令行方式（GitHub 网页直接改）
-1. 要修改已有文章：在 GitHub 上打开对应的 `index.html` 或编辑 `posts/<slug>/article.md` 源稿。
+1. 要修改已有文章：在 GitHub 上打开对应的 `index.html` 修改网页内容（Markdown 源稿仅保存在本地，不公开到线上仓库）。
 2. 要发新文章：在仓库页面点 **Add file → Create new file**，路径填 `posts/你的新文章英文slug/index.html`（可参照第一篇的结构复制修改），然后在 `index.html` 的文章列表里加一张卡片即可。
 
 ### 本地 Git 方式（以后在电脑安装 Git 后）
