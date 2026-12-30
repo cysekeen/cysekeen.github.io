@@ -15,6 +15,7 @@ posts/xqc-messy-prompts/index.html      # 第一篇博客（网页版，含目�
 
 assets/style.css                        # 全站样式（浅色/深色模式）
 assets/site.js                          # 主题切换、目录高亮、复制按钮、首页筛选
+assets/skins.css / skins.js             # 首页与关于页的界面风格切换（原方案 / 终端 / 手帖）
 assets/favicon.svg                      # 图标
 feed.xml / sitemap.xml                  # RSS 订阅与站点地图
 .nojekyll                               # 关闭 Jekyll，直接静态托管
@@ -22,9 +23,12 @@ feed.xml / sitemap.xml                  # RSS 订阅与站点地图
 
 ## 以后怎么更新文章
 
-### 最简单的零命令行方式（GitHub 网页直接改）
-1. 要修改已有文章：在 GitHub 上打开对应的 `index.html` 修改网页内容（Markdown 源稿仅保存在本地，不公开到线上仓库）。
-2. 要发新文章：在仓库页面点 **Add file → Create new file**，路径填 `posts/你的新文章英文slug/index.html`（可参照第一篇的结构复制修改），然后在 `index.html` 的文章列表里加一张卡片即可。
-
-### 本地 Git 方式（以后在电脑安装 Git 后）
-克隆仓库到本地编辑，提交后 `git push`，GitHub Pages 会在几十秒内自动更新。
+### 本地 Git + SSH 方式（已配置）
+- 私有源稿目录（不上传公网）：`D:\deskbox\文档\个人博客源码\`，内含 `src_md/`、`about.md`、`meta.json`、`build_site.py`（该目录另有纯本地 git 快照，无远程仓库）。
+- 公开 Git 工作仓库（只放生成的静态网页）：`D:\deskbox\文档\cysekeen.github.io\`，通过 SSH `git@github.com:cysekeen/cysekeen.github.io.git` 推送。
+- Git 可执行文件位于 `D:\tools\Git\`（PortableGit，已加入用户 PATH）。
+- 更新流程：
+  1. 修改 `src_md/` 里的 Markdown 源稿或 `about.md` / `meta.json`。
+  2. 运行 `python build_site.py` 重新生成 `dist/`（源稿 `.md` 不会写入 `dist/`，不会公开）。
+  3. 将 `dist/` 中的文件同步到 `D:\deskbox\文档\cysekeen.github.io\`（注意不要删除仓库中 `dist/` 未包含的公开文件，先检查 `git status`）。
+  4. 在该仓库目录执行 `git add -A && git commit -m "更新说明" && git push`，GitHub Pages 约 1 分钟内自动发布。
