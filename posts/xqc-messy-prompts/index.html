@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>提示词越乱反而越好？拆解 xQc 的「咆哮编程」与那条 B 站视频后，我重新理解了提示词 | cysekeen 的笔记本</title>
-  <meta name="description" content="从 B 站视频 BV1mDUPzeEv3 出发，对照 xQc 连线原声英文逐字稿、13.8 小时原片片段标注研究与 6 篇提示词文献，用大白话拆清：为什么一句话提示词容易平庸、乱话里真正起作用的是什么、怎样把这套方法搬进 Pwn 与 AI 学习工作流。">
+  <title>提示词越乱反而越好用？用 5 张图看懂 xQc 咆哮编程的真实成效与上手方法 | cysekeen 的笔记本</title>
+  <meta name="description" content="给没看过原片的人：用 5 张图和真实数据讲清 xQc 咆哮编程到底发生了什么、成效到底从哪来、哪些「乱」会翻车，附照抄三步法和一键复制提示词。">
   <meta name="author" content="cysekeen">
-  <meta property="og:title" content="提示词越乱反而越好？拆解 xQc 的「咆哮编程」与那条 B 站视频后，我重新理解了提示词 | cysekeen 的笔记本">
-  <meta property="og:description" content="从 B 站视频 BV1mDUPzeEv3 出发，对照 xQc 连线原声英文逐字稿、13.8 小时原片片段标注研究与 6 篇提示词文献，用大白话拆清：为什么一句话提示词容易平庸、乱话里真正起作用的是什么、怎样把这套方法搬进 Pwn 与 AI 学习工作流。">
+  <meta property="og:title" content="提示词越乱反而越好用？用 5 张图看懂 xQc 咆哮编程的真实成效与上手方法 | cysekeen 的笔记本">
+  <meta property="og:description" content="给没看过原片的人：用 5 张图和真实数据讲清 xQc 咆哮编程到底发生了什么、成效到底从哪来、哪些「乱」会翻车，附照抄三步法和一键复制提示词。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="cysekeen 的笔记本">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
@@ -38,11 +38,11 @@
     </nav>
     <header class="article-hero">
       <div class="tag-row"><span class="tag">AI提示词</span><span class="tag">Vibe Coding</span><span class="tag">文献考证</span><span class="tag">工作流</span><span class="tag">AI×安全</span></div>
-      <h1>提示词越乱反而越好？拆解 xQc 的「咆哮编程」与那条 B 站视频后，我重新理解了提示词</h1>
-      <p class="article-sub">从 B 站视频 BV1mDUPzeEv3 出发，对照 xQc 连线原声英文逐字稿、13.8 小时原片片段标注研究与 6 篇提示词文献，用大白话拆清：为什么一句话提示词容易平庸、乱话里真正起作用的是什么、怎样把这套方法搬进 Pwn 与 AI 学习工作流。</p>
+      <h1>提示词越乱反而越好用？用 5 张图看懂 xQc 咆哮编程的真实成效与上手方法</h1>
+      <p class="article-sub">给没看过原片的人：用 5 张图和真实数据讲清 xQc 咆哮编程到底发生了什么、成效到底从哪来、哪些「乱」会翻车，附照抄三步法和一键复制提示词。</p>
       <div class="post-meta">
         <span>发布于 2026-12-29</span>
-        <span class="dot-sep">约 29 分钟读完</span>
+        <span class="dot-sep">约 11 分钟读完</span>
         <span class="dot-sep">作者 cysekeen</span>
         <a class="ai-badge collab" href="#ai-disclosure" title="AI 参与写作流程，点击查看具体人机分工"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.4l1.5 3.7L13.2 6.6l-3.7 1.5L8 11.8 6.5 8.1 2.8 6.6l3.7-1.5zM12.6 10.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg><span>AI 协作撰写 · 人工核验</span></a>
       </div>
@@ -52,493 +52,167 @@
         <a class="action-link" href="https://github.com/cysekeen/cysekeen.github.io/issues" target="_blank" rel="noopener noreferrer">勘误与讨论 ↗</a>
       </div>
     </header>
-    <figure class="cover-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-label="从混乱口语输入经翻译器收敛到实证规格卡的示意图">
-  <defs>
-    <linearGradient id="c-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#191229"/>
-      <stop offset="0.55" stop-color="#23183c"/>
-      <stop offset="1" stop-color="#171d33"/>
-    </linearGradient>
-    <linearGradient id="c-tr" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff6f9f"/>
-      <stop offset="1" stop-color="#e14b78"/>
-    </linearGradient>
-    <radialGradient id="c-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#ff6f9f" stop-opacity="0.32"/>
-      <stop offset="1" stop-color="#ff6f9f" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#ffffff" opacity="0.06"/>
-    </pattern>
-    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#05030d" flood-opacity="0.45"/>
-    </filter>
-  </defs>
-  <rect width="1200" height="380" fill="url(#c-bg)"/>
-  <rect width="1200" height="380" fill="url(#dots)"/>
-  <rect x="0" y="0" width="300" height="6" fill="#ff6f9f"/>
-  <rect x="300" y="0" width="300" height="6" fill="#ffd24d"/>
-  <rect x="600" y="0" width="300" height="6" fill="#5aa9ff"/>
-  <rect x="900" y="0" width="300" height="6" fill="#ff5d5d"/>
-
-  <!-- left: messy brain dump -->
-  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
-    <g filter="url(#sh)" transform="rotate(-6 190 78)">
-      <rect x="62" y="54" width="286" height="44" rx="12" fill="#3a2148" stroke="#ff6f9f" stroke-width="1.5"/>
-      <text x="80" y="82" fill="#ffc2d8" font-size="19" font-weight="700">「底盘抬高，像大脚怪！」</text>
-    </g>
-    <g filter="url(#sh)" transform="rotate(4 210 132)">
-      <rect x="90" y="108" width="270" height="42" rx="12" fill="#383020" stroke="#ffd24d" stroke-width="1.5"/>
-      <text x="108" y="135" fill="#ffe08a" font-size="18" font-weight="700">路上要有泥有水，翻车加分</text>
-    </g>
-    <g filter="url(#sh)" transform="rotate(-3 170 192)">
-      <rect x="48" y="170" width="258" height="40" rx="12" fill="#2b2444" stroke="#5aa9ff" stroke-width="1.5"/>
-      <text x="66" y="196" fill="#aed8ff" font-size="18" font-weight="700">我感觉不对……又改主意了</text>
-    </g>
-    <g opacity="0.65" transform="rotate(-5 180 240)">
-      <rect x="72" y="222" width="236" height="36" rx="10" fill="#2a2338"/>
-      <text x="88" y="246" fill="#9f93b8" font-size="16" text-decoration="line-through">给我做到最好、别出错…</text>
-    </g>
-    <text x="64" y="334" fill="#e8d9f5" font-size="17" font-weight="800">01 · 倒空：口语发散，硬参数原样贴</text>
-  </g>
-
-  <!-- arrows + translator -->
-  <path d="M392 172 H448" stroke="#ff8fb3" stroke-width="4" stroke-linecap="round"/>
-  <path d="M440 162 L454 172 L440 182" fill="none" stroke="#ff8fb3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="598" cy="175" r="155" fill="url(#c-glow)"/>
-  <g filter="url(#sh)">
-    <rect x="474" y="66" width="250" height="214" rx="24" fill="url(#c-tr)"/>
-    <rect x="478" y="70" width="242" height="206" rx="21" fill="none" stroke="#ffd2e1" stroke-opacity="0.55" stroke-width="2"/>
-    <text x="599" y="112" text-anchor="middle" fill="#ffe3ec" font-size="15" font-weight="800" letter-spacing="3" font-family="Consolas, monospace">TRANSLATOR</text>
-    <text x="599" y="164" text-anchor="middle" fill="#ffffff" font-size="38" font-weight="900" font-family="Microsoft YaHei, sans-serif">翻译器</text>
-    <line x1="516" y1="188" x2="682" y2="188" stroke="#ffd24d" stroke-width="3" stroke-linecap="round"/>
-    <text x="599" y="224" text-anchor="middle" fill="#fff4f8" font-size="16" font-weight="700" font-family="Microsoft YaHei, sans-serif">先别动手 · 用行话重述</text>
-    <text x="599" y="252" text-anchor="middle" fill="#fff4f8" font-size="16" font-weight="700" font-family="Microsoft YaHei, sans-serif">复述目标 · 反问缺口</text>
-  </g>
-  <path d="M738 172 H794" stroke="#ffd24d" stroke-width="4" stroke-linecap="round"/>
-  <path d="M786 162 L800 172 L786 182" fill="none" stroke="#ffd24d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- right: spec card -->
-  <g filter="url(#sh)" font-family="Microsoft YaHei, sans-serif">
-    <rect x="816" y="58" width="332" height="234" rx="20" fill="#1c1829" stroke="#3d3456" stroke-width="2"/>
-    <rect x="816" y="58" width="332" height="42" rx="20" fill="#262039"/>
-    <rect x="816" y="86" width="332" height="14" fill="#262039"/>
-    <circle cx="840" cy="79" r="5" fill="#ff6f9f"/>
-    <circle cx="858" cy="79" r="5" fill="#ffd24d"/>
-    <circle cx="876" cy="79" r="5" fill="#5aa9ff"/>
-    <text x="898" y="85" fill="#d9ccef" font-size="14" font-weight="700" font-family="Consolas, monospace">SPEC.md · ALIGNED</text>
-
-    <g font-size="16.5" font-weight="600" fill="#f3ebfa">
-      <circle cx="846" cy="132" r="10" fill="#2fbf71"/>
-      <path d="M841 132 l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="868" y="138">关键参数用原文复制准</text>
-
-      <circle cx="846" cy="172" r="10" fill="#2fbf71"/>
-      <path d="M841 172 l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="868" y="178">定义明确的完成标准</text>
-
-      <circle cx="846" cy="212" r="10" fill="#2fbf71"/>
-      <path d="M841 212 l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="868" y="218">只读对齐，确认后再动手</text>
-    </g>
-    <rect x="836" y="240" width="292" height="34" rx="10" fill="rgba(47,191,113,0.14)" stroke="#2fbf71" stroke-opacity="0.5"/>
-    <text x="982" y="263" text-anchor="middle" fill="#62e39b" font-size="15" font-weight="800" font-family="Consolas, monospace">EXTERNAL CHECK: PASS</text>
-    <text x="816" y="334" fill="#e8d9f5" font-size="17" font-weight="800">02 · 实证与沉淀：外部验收 + 精简 Bible</text>
-  </g>
-</svg>
-</figure>
-    <details class="toc-mobile"><summary>本文目录（点击展开/收起）</summary><div class="toc-list-wrap"><ul class="toc-list"><li><a href="#h-1">写在前面：先说结论</a></li><li><a href="#h-2">一、这条视频到底讲了什么？（精简时间轴 + 评价）</a></li><li><a href="#h-3">二、回到原片现场：直播真实发生了什么，行家教了什么？</a></li><li><a class="lv3" href="#h-4">2.1 连线里五招核心原话（对照英文逐字稿）</a></li><li><a class="lv3" href="#h-5">2.2 13.8 小时独立片段研究泼的「清醒剂」</a></li><li><a href="#h-6">三、用文献说话：「乱提示词」有没有科学依据？</a></li><li><a class="lv3" href="#h-7">3.1 主张一：「一句话提示词只能得到最平庸的答案」——基本符合机制</a></li><li><a class="lv3" href="#h-8">3.2 主张二：「写错字、格式乱完全无所谓」——文献明确不支持</a></li><li><a class="lv3" href="#h-9">3.3 主张三：「塞得越多越好、聊天越攒越长越好」——文献强烈反对</a></li><li><a class="lv3" href="#h-10">3.4 主张四：「先扔粗稿再改，比一次憋完美提示词强」——有实证支持</a></li><li><a class="lv3" href="#h-11">3.5 把工程师们的共识拼起来：一张表</a></li><li><a class="lv3" href="#h-12">3.6 评论区补充：前 3 个热评里哪些合理建议值得取用？</a></li><li><a href="#h-13">四、能改进工作流的开源项目（精选）</a></li><li><a class="lv3" href="#h-14">4.1 主力推荐：4 个能直接用上的项目 + 2 个论文复现代码</a></li><li><a class="lv3" href="#h-15">4.2 xQc 周边社区小项目（看架构思路，别直接全自动跑）</a></li><li><a href="#h-16">五、落到我的工作流：Kimi Code + Pwn + CSAPP 怎么用</a></li><li><a class="lv3" href="#h-17">5.1 四步工作流（文字流程图）</a></li><li><a class="lv3" href="#h-18">5.2 三张「复制即用」提示词卡（完整保留）</a></li><li><a class="lv3" href="#h-19">5.3 两个明天就能用的场景对比</a></li><li><a class="lv3" href="#h-20">5.4 并行、Bible 与预算的家规（吸收评论区建议）</a></li><li><a href="#h-21">六、总结：三句话带走</a></li><li><a href="#h-22">参考资料与核验说明</a></li></ul></div></details>
+    <details class="toc-mobile"><summary>本文目录（点击展开/收起）</summary><div class="toc-list-wrap"><ul class="toc-list"><li><a href="#h-1">30 秒先看懂：咆哮提示词到底有啥用？</a></li><li><a href="#h-2">一、给没看过视频的人：四格看懂来龙去脉</a></li><li><a href="#h-3">二、成效到底从哪来？（用真实案例和文献说话）</a></li><li><a class="lv3" href="#h-4">成效 1：具体细节 = 替 AI 做排除法，不是「越乱越灵」</a></li><li><a class="lv3" href="#h-5">成效 2：不会专业词没关系，AI 替你「翻译 + 补漏」</a></li><li><a class="lv3" href="#h-6">成效 3：「先粗稿再改」有论文背书，但裁判不能是 AI 自己</a></li><li><a href="#h-7">三、别走偏：哪些「乱」有用，哪些「乱」必翻车？</a></li><li><a href="#h-8">四、好上手：今天照这三步做就行（附照抄示例）</a></li><li><a class="lv3" href="#h-9">第 1 步：开麦说 2～3 分钟，照这个句式倒就行</a></li><li><a class="lv3" href="#h-10">第 2 步：贴这张「短版翻译器」卡（先别让它动手）</a></li><li><a class="lv3" href="#h-11">第 3 步：做完贴这张「验收」卡（不看嘴，看运行结果）</a></li><li><a class="lv3" href="#h-12">连起来看一遍长什么样？</a></li><li><a href="#h-13">想深挖的都在折叠区里（按需点开，不占阅读篇幅）</a></li></ul></div></details>
     <div class="article-layout">
       <article class="prose article-body">
-<h2 id="h-1">写在前面：先说结论</h2>
-<p>「xQc 用 AI 做游戏，提示词越乱反而越好」这条视频刷屏后，很容易让人走到两个极端：要么觉得「以后随便乱骂就行」，要么觉得「这纯靠主播嗓门大、跟我没关系」。</p>
-<p>为了核对真相，我把这条 2 分 52 秒的 B 站视频在本地做了离线语音识别转写，又对照了连线英文原声逐字稿、13.8 小时直播剪辑的独立片段研究、媒体报道和 6 篇论文/技术报告。</p>
-
-<div class="callout callout-core"><div class="callout-title">一句话结论</div><div class="callout-body"><p>「提示词越乱反而越好」是一个<strong>半对半错的标题党</strong>。</p>
-<ul>
-<li><strong>对的一半</strong>：别怕口语化和啰嗦，把脑子里的具体偏好、讨厌的点、参照物都倒出来，确实比一句客客气气的「帮我做好一点」有效——一句话给不了足够信息，模型只能给你最大路货的平均水平。</li>
-<li><strong>错的一半</strong>：<strong>让 AI 变强的不是「乱」或「骂人」，而是乱话里的「具体细节 + 高频真实反馈 + 大胆明确的目标 + 只拆独立任务的并行试错」。</strong> 纯乱码、写错关键数字、堆满旧垃圾的长聊天，文献实测都会让模型变差。</li>
-</ul>
-<p>值得学走的工作流只有一句：<strong>输入可以口语化，目标必须可验收；发散允许乱，收敛必须清。AI 负责把大白话翻译成专业行话，你负责用真实运行证据拍板。</strong></p>
+<h2 id="h-1">30 秒先看懂：咆哮提示词到底有啥用？</h2>
+<p>「xQc 用 AI 做游戏，提示词越乱反而越好」最近很火。<strong>没看过视频也完全不影响理解这篇</strong>——你只需要先知道一件事：一个叫 xQc 的国外游戏主播，自己<strong>一行代码都不会写</strong>，靠对着麦「想到啥说啥」让 AI 给他做游戏，结果第一版平庸的游戏被他连说 3 分钟之后，真的变得更丰富了。</p>
+<p>「提示词越乱越好」这句话<strong>半对半错</strong>：起作用的不是乱、更不是骂人，而是<strong>乱话里那一大堆具体要求</strong>，加上<strong>让 AI 先复述整理、再动手试</strong>。</p>
+<div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:22px 0 6px;overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 490" width="100%" style="min-width:680px;height:auto;display:block"><defs><marker id="f1-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="f1-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--green)"/></marker><marker id="f1-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="f1-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="f1-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs><text x="245" y="36" font-size="20" fill="var(--muted)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">方式 A：客气写一句话</text><text x="755" y="36" font-size="20" fill="var(--green)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">方式 B：口语倒细节 + AI 先翻译</text><rect x="20" y="54" width="450" height="378" rx="12" fill="var(--card-soft)" stroke="var(--line-strong)" stroke-width="1.5" opacity="1.0"/><rect x="530" y="54" width="450" height="378" rx="12" fill="var(--card-soft)" stroke="var(--green-line)" stroke-width="2" opacity="1.0"/><rect x="55" y="72" width="380" height="66" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="1.5" opacity="1.0"/><text x="245" y="100" font-size="17" fill="var(--heading)" font-weight="600" text-anchor="middle" font-family="var(--font-sans)">「帮我做个好玩的赛车游戏」</text><text x="245" y="126" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">高级一点、不要出错</text><line x1="245" y1="140" x2="245" y2="164" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" marker-end="url(#f1-muted)"/><text x="258" y="158" font-size="12.5" fill="var(--muted)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">只拿到 1 个模糊词</text><rect x="55" y="168" width="380" height="54" rx="12" fill="var(--warn-bg)" stroke="var(--warn-line)" stroke-width="1.5" opacity="1.0"/><text x="245" y="201" font-size="16" fill="var(--warn)" font-weight="600" text-anchor="middle" font-family="var(--font-sans)">AI 只能猜「大家平均喜欢啥」</text><line x1="245" y1="224" x2="245" y2="248" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" marker-end="url(#f1-muted)"/><rect x="55" y="252" width="380" height="50" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="1.5" opacity="1.0"/><text x="245" y="283" font-size="16" fill="var(--heading)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">交出一个大路货模板赛车</text><rect x="55" y="318" width="380" height="98" rx="14" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="6 4" opacity="1.0"/><text x="245" y="346" font-size="16" fill="var(--warn)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">不像！改 → 又不像！再改…</text><text x="245" y="372" font-size="14" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">返工 5～10 轮，越改越偏</text><text x="245" y="398" font-size="13" fill="var(--muted)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">每轮重读历史，token 越烧越多</text><rect x="555" y="72" width="400" height="104" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="1.5" opacity="1.0"/><text x="755" y="96" font-size="16" fill="var(--heading)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">开麦随口说 2～3 分钟（改口也不删）</text><rect x="568" y="108" width="98" height="28" rx="14" fill="var(--green-bg)" stroke="var(--green-line)" stroke-width="1.2" opacity="1.0"/><text x="617.0" y="127" font-size="13" fill="var(--text)" font-weight="600" text-anchor="middle" font-family="var(--font-sans)">底盘像大脚怪</text><rect x="698" y="108" width="85" height="28" rx="14" fill="var(--green-bg)" stroke="var(--green-line)" stroke-width="1.2" opacity="1.0"/><text x="740.5" y="127" font-size="13" fill="var(--text)" font-weight="600" text-anchor="middle" font-family="var(--font-sans)">要有泥和水</text><rect x="828" y="108" width="72" height="28" rx="14" fill="var(--green-bg)" stroke="var(--green-line)" stroke-width="1.2" opacity="1.0"/><text x="864.0" y="127" font-size="13" fill="var(--text)" font-weight="600" text-anchor="middle" font-family="var(--font-sans)">翻车加分</text><rect x="610" y="142" width="98" height="28" rx="14" fill="var(--green-bg)" stroke="var(--green-line)" stroke-width="1.2" opacity="1.0"/><text x="659.0" y="161" font-size="13" fill="var(--text)" font-weight="600" text-anchor="middle" font-family="var(--font-sans)">翻得狠加更多</text><rect x="780" y="142" width="98" height="28" rx="14" fill="var(--green-bg)" stroke="var(--green-line)" stroke-width="1.2" opacity="1.0"/><text x="829.0" y="161" font-size="13" fill="var(--text)" font-weight="600" text-anchor="middle" font-family="var(--font-sans)">坡太陡没挑战</text><line x1="755" y1="178" x2="755" y2="200" stroke="var(--green)" stroke-width="2" stroke-linecap="round" marker-end="url(#f1-green)"/><text x="768" y="195" font-size="12.5" fill="var(--green)" font-weight="600" text-anchor="start" font-family="var(--font-sans)">先当翻译，不动手写码</text><rect x="555" y="204" width="400" height="70" rx="12" fill="var(--green-bg)" stroke="var(--green-line)" stroke-width="1.5" opacity="1.0"/><text x="755" y="231" font-size="16" fill="var(--green)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">AI 整理成「具体要求清单 + 疑问」</text><text x="755" y="257" font-size="13.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">帮你补专业词，把没说清的地方问出来</text><line x1="755" y1="276" x2="755" y2="298" stroke="var(--green)" stroke-width="2" stroke-linecap="round" marker-end="url(#f1-green)"/><rect x="555" y="302" width="400" height="58" rx="12" fill="var(--card)" stroke="var(--green)" stroke-width="1.8" opacity="1.0"/><text x="755" y="327" font-size="16.5" fill="var(--heading)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">第一版就带上你点过的菜</text><text x="755" y="349" font-size="13" fill="var(--muted)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">剩下的只是微调，不用推倒重来</text><rect x="555" y="374" width="400" height="42" rx="10" fill="var(--green)" stroke="var(--green)" stroke-width="1.5" opacity="1.0"/><text x="755" y="401" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">实例结果：金币有了、地形也换了</text><text x="500" y="468" font-size="17" fill="var(--accent)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">成效不在「嗓门大、骂人」，而在「具体细节给够 + 动手前先对齐」，把偏差掐死在写代码前。</text></svg></div><p style="text-align:center;color:var(--muted);font-size:13px;margin-top:6px">图 1 · 两种说法的真实差距：左边让 AI 猜你，右边让 AI 复述给你确认</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0 8px"><div style="background:var(--green-bg);border:1px solid var(--green-line);border-radius:14px;padding:14px 16px"><div style="font-size:19px;font-weight:800;color:var(--green)">① 第一版更像你要的</div><div style="font-size:13.5px;color:var(--text);margin-top:6px;line-height:1.6">每个具体细节都在替 AI 排除错误答案，少靠猜、少推倒重来。</div></div><div style="background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:14px;padding:14px 16px"><div style="font-size:19px;font-weight:800;color:var(--blue)">② 不会行话也能用</div><div style="font-size:13.5px;color:var(--text);margin-top:6px;line-height:1.6">AI 当你的翻译官补专业词。主播只说「土豆姐」，AI 自己找出人名、听完 70 分钟连线。</div></div><div style="background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:14px;padding:14px 16px"><div style="font-size:19px;font-weight:800;color:var(--accent)">③ 迭代实测 +20%</div><div style="font-size:13.5px;color:var(--text);margin-top:6px;line-height:1.6">Self-Refine 论文：先出粗稿再按反馈修改，7 个任务平均优于一次生成约 20%。</div></div><div style="background:var(--yellow-bg);border:1px solid var(--yellow-line);border-radius:14px;padding:14px 16px"><div style="font-size:19px;font-weight:800;color:var(--yellow)">④ 少返工就是省钱</div><div style="font-size:13.5px;color:var(--text);margin-top:6px;line-height:1.6">省几十个字描述不值钱；少让 AI 带着几万字上下文瞎跑两轮才是真省。</div></div></div>
+<div class="callout callout-core"><div class="callout-title">一句话记住核心结论</div><div class="callout-body"><p><strong>输入可以口语化，目标必须可验收；发散允许乱，收敛必须清。</strong> AI 负责把你的大白话翻译成专业行话，你负责看真实运行结果拍板「行不行」。</p>
 </div></div>
 <hr />
-<h2 id="h-2">一、这条视频到底讲了什么？（精简时间轴 + 评价）</h2>
+<h2 id="h-2">一、给没看过视频的人：四格看懂来龙去脉</h2>
+<div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:22px 0 6px;overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 398" width="100%" style="min-width:680px;height:auto;display:block"><defs><marker id="f2-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="f2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--green)"/></marker><marker id="f2-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="f2-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="f2-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs><rect x="20" y="22" width="216" height="342" rx="16" fill="var(--card-soft)" stroke="var(--blue-line)" stroke-width="1.5" opacity="1.0"/><path d="M36 22 H220 Q236 22 236 38 V64 H20 V38 Q20 22 36 22 Z" fill="var(--blue-bg)"/><text x="128" y="50" font-size="15.5" fill="var(--heading)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">① 他是谁？零代码主播</text><circle cx="128" cy="112" r="30" fill="var(--blue-bg)" stroke="var(--blue-line)"/><rect x="109" y="102" width="38" height="24" rx="11" fill="none" stroke="var(--blue)" stroke-width="2.5"/><line x1="117" y1="112" x2="125" y2="112" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/><line x1="121" y1="108" x2="121" y2="116" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/><circle cx="137" cy="109" r="2.4" fill="var(--blue)"/><circle cx="141" cy="115" r="2.4" fill="var(--blue)"/><text x="128" y="172" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">xQc，国外顶流游戏主播</text><text x="128" y="200" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">一行代码也不会写</text><text x="128" y="228" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">开直播让 AI 做游戏</text><text x="128" y="256" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">做过好几个游戏原型：</text><text x="128" y="284" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">岛屿生存撤离、</text><text x="128" y="312" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">爬坡赛车、宝箱等</text><rect x="268" y="22" width="216" height="342" rx="16" fill="var(--card-soft)" stroke="var(--accent-line)" stroke-width="1.5" opacity="1.0"/><path d="M284 22 H468 Q484 22 484 38 V64 H268 V38 Q268 22 284 22 Z" fill="var(--accent-soft)"/><text x="376" y="50" font-size="15.5" fill="var(--heading)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">② 名场面：连说 3 分钟</text><circle cx="376" cy="112" r="30" fill="var(--accent-soft)" stroke="var(--accent-line)"/><rect x="369" y="95" width="14" height="23" rx="7" fill="none" stroke="var(--accent)" stroke-width="2.4"/><path d="M362 111 a14 14 0 0 0 28 0" fill="none" stroke="var(--accent)" stroke-width="2.4"/><line x1="376" y1="125" x2="376" y2="129" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="368" y1="129" x2="384" y2="129" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><text x="376" y="172" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">拿「爬坡赛车」举例：</text><text x="376" y="200" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">第一版能跑但很普通</text><text x="376" y="228" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">他开麦吐槽了 3 分钟：</text><text x="376" y="256" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">底盘抬高像大脚怪、</text><text x="376" y="284" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">要有泥和水、</text><text x="376" y="312" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">翻车加分、翻狠加更多</text><rect x="516" y="22" width="216" height="342" rx="16" fill="var(--card-soft)" stroke="var(--green-line)" stroke-width="1.5" opacity="1.0"/><path d="M532 22 H716 Q732 22 732 38 V64 H516 V38 Q516 22 532 22 Z" fill="var(--green-bg)"/><text x="624" y="50" font-size="15.5" fill="var(--heading)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">③ 两位工程师连麦</text><circle cx="624" cy="112" r="30" fill="var(--green-bg)" stroke="var(--green-line)"/><rect x="604" y="98" width="26" height="19" rx="6" fill="none" stroke="var(--green)" stroke-width="2.2"/><rect x="620" y="110" width="26" height="19" rx="6" fill="var(--card)" stroke="var(--green)" stroke-width="2.2"/><text x="624" y="172" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">Lauren（土豆姐）与</text><text x="624" y="200" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">Thariq 连线给他支招</text><text x="624" y="228" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">把他这套叫「熵」</text><text x="624" y="256" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">和「翻译器」；改完后</text><text x="624" y="284" font-size="14.5" fill="var(--green)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">赛车里金币有了、</text><text x="624" y="312" font-size="14.5" fill="var(--green)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">地形也真的换了</text><rect x="764" y="22" width="216" height="342" rx="16" fill="var(--card-soft)" stroke="var(--warn-line)" stroke-width="1.5" opacity="1.0"/><path d="M780 22 H964 Q980 22 980 38 V64 H764 V38 Q764 22 780 22 Z" fill="var(--warn-bg)"/><text x="872" y="50" font-size="15.5" fill="var(--heading)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">④ 但也真烧钱了</text><circle cx="872" cy="112" r="30" fill="var(--warn-bg)" stroke="var(--warn-line)"/><path d="M872 94 L893 127 H851 Z" fill="none" stroke="var(--warn)" stroke-width="2.6" stroke-linejoin="round"/><line x1="872" y1="104" x2="872" y2="116" stroke="var(--warn)" stroke-width="2.6" stroke-linecap="round"/><circle cx="872" cy="122" r="1.8" fill="var(--warn)"/><text x="872" y="172" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">初期额度烧掉数千美元</text><text x="872" y="200" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">53 个 AI 同时干活</text><text x="872" y="228" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">把电脑跑到卡顿</text><text x="872" y="256" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">也误删过整张地图</text><text x="872" y="284" font-size="14.5" fill="var(--warn)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">只学「敢说」</text><text x="872" y="312" font-size="14.5" fill="var(--warn)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">别学「无上限乱撞」</text><line x1="244" y1="190" x2="264" y2="190" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#f2-muted)"/><line x1="492" y1="190" x2="512" y2="190" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#f2-muted)"/><line x1="740" y1="190" x2="760" y2="190" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#f2-muted)"/><text x="500" y="384" font-size="13.5" fill="var(--muted)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">说明：① 岛屿撤离与爬坡赛车是他直播做的不同游戏原型，视频举例用的是「爬坡赛车」；② 所谓「咆哮」重点是说细节，不是飙脏话。</text></svg></div><p style="text-align:center;color:var(--muted);font-size:13px;margin-top:6px">图 2 · 四格看懂来龙去脉（给完全没看过原片的你）</p>
+<p>还有三个小白最常问的问题，一句话答完：</p>
 <ul>
-<li><strong>原片信息</strong>：《AI提示词怎么写？xQc用AI做游戏，提示词写得越乱反而越好？》，B 站 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3">BV1mDUPzeEv3</a>，UP 主「再花点时间」，2026-12-15 发布，时长 2 分 52 秒（171.2 秒）。</li>
-<li><strong>转写说明</strong>：下文引语来自本地离线语音识别转写，并按上下文校订了「惜字如金」「熵」「token」等同音误字；语速极快处的个别衔接词以原片画面为准。</li>
+<li><strong>「搜打撤」和「爬坡赛车」怎么混在一起了？</strong> 都是他那阵子拿 AI 做的不同游戏原型（一个是岛屿搜物资撤离，一个是开车爬坡），刷爆全网的「3 分钟喷赛车」用的是后者。</li>
+<li><strong>连线他的两个行家是谁？</strong> Lauren Tan（做 Grok Bot / 开源 <code>pstack</code>，中文圈叫「土豆姐」）和 Thariq Shihipar（原 Claude Code 核心开发者、现 OpenAI）。不用记名字，知道是<strong>每天拿 AI 写代码的内行</strong>就行。</li>
+<li><strong>他原话里说的「熵」是什么玄学吗？</strong> 不是物理公式。他在连线里的原话是 <em>&quot;how much new information is there... think about these <strong>20 different things</strong>&quot;</em>——意思是<strong>提示词里包含了 20 件具体的新事情</strong>，模型被迫同时考虑这 20 点，自然就不会交一个只考虑 1 个点的「大路货」。原声逐字稿见 <a href="https://xqc.academy/prompt-godhood/words/entropy">xQc AI Academy</a>。</li>
 </ul>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>时间段</th>
-<th>视频内容</th>
-<th>核心原话与观点（校订整理）</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>00:00–00:28</strong></td>
-<td>反常识开场：别惜字如金，多用嘴说</td>
-<td>「不要惜字如金地使用 AI……想到什么说什么。」介绍 xQc 一行代码不会写，名言是「我的活儿就是写垃圾提示词，你的活儿是执行，我买的 token 就是为了让你知道哪些东西有用。」</td>
-</tr>
-<tr>
-<td><strong>00:28–00:58</strong></td>
-<td>行家连线认可 + 「熵」的解释</td>
-<td>前两天连线他的两位工程师是做 Grok Bot 的「土豆姐」（Lauren Tan）和原 Claude Code、现 OpenAI 的 Thariq Shihipar。视频转述：Lauren 在 X 上支持他「像霸主一样用 AI」；Thariq 把咆哮提示词称为 <strong>「熵（entropy）」</strong>——你给的新信息多，模型就得同时琢磨好几件事、往没去过的地方想；只写一句话就给你一个平庸答案。</td>
-</tr>
-<tr>
-<td><strong>00:58–01:26</strong></td>
-<td>核心案例：爬坡赛车连喷 3 分钟</td>
-<td>第一版爬坡赛车「能跑但垃圾」，他连喷 3 分多钟：车身左右晃、底盘抬高像大脚怪、坡过不去到不了下一站、要有泥有水、翻车加分、翻得狠加更多（中间还串进别的游戏点子）。再看时：「金币有了，连地形都换了。」</td>
-</tr>
-<tr>
-<td><strong>01:26–02:14</strong></td>
-<td>三句核心辨析 + UP 主自拆</td>
-<td>①「他没有变专业，只是把脑子里的东西倒干净了。」② 反驳「做到最好、不要出错」：「这也是惜字如金——你只说了一句『我要好的』，像谁、最讨厌什么一个字没提。」③ <strong>打字删减论</strong>：「一打字你就开始删——『我感觉』『好像不太对』『还是之前那个好』全删掉，你觉得太专业了，但 AI 觉得你啥都没说。」UP 主自曝本期选题也是口述给 AI 的，满是「我感觉」，连人名只说「土豆姐」，AI 自己找出人并把约 70 分钟连线听完、指出他一处讲错。</td>
-</tr>
-<tr>
-<td><strong>02:14–02:50</strong></td>
-<td>口诀与收尾金句</td>
-<td>「打开语音先叨叨 5 分钟……想要什么、像什么、哪里看着来气，<strong>改主意了也别删</strong>。说完补一句：<strong>『先别动手，用这行专业的人会用的词儿，把我刚才说的重新讲一遍，没听懂的地方直接问我。』乱是你的权利，而整理是 AI 的工作。</strong>」收尾：「以前说沉默是金，现在对 AI 沉默，省下的几个字最后都得你自己花 token、花时间返工。」</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>我的评价（八分好视频，两分被标题拖累）</strong>：视频最值钱的是点破了「打字自我审查」——很多人打字时先给想法抛光，把最鲜活的「我讨厌什么、参照什么」删没了；结尾「先别动手 + 用行话复述 + 没听懂就问」的口诀也确实是连线里行家当场教的原话。但视频压掉了三个关键背景：<strong>① 钱与失败代价</strong>（这场直播烧掉数千美元额度，也有卡顿、整张地图被删、50 多个代理把电脑跑卡的翻车现场）；<strong>② 起作用的是「具体细节多」而不是「脏话乱」</strong>；<strong>③ 「熵」只是一个工程比喻，不是科学定律</strong>。下面回到原片和文献逐一核对。</p>
+<p><strong>那「翻译器」又是谁提的？</strong> 是 xQc 自己在连线里先想到：能不能把我说的一堆糙话自动翻成内行好词？行家当场认可，原话是 <em>&quot;you just yap for five minutes... rephrase your prompt in a way that a real game developer would say, <strong>but it keeps your idea intact</strong>&quot;</em>（随便讲 5 分钟，它用真开发者的话帮你重述，<strong>但保留你原来的想法</strong>，见 <a href="https://xqc.academy/prompt-godhood/words/translator">translator 原话</a>）。视频结尾那句口诀正是它的浓缩。</p>
 <hr />
-<h2 id="h-3">二、回到原片现场：直播真实发生了什么，行家教了什么？</h2>
-<p>结合 <a href="https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead">Decrypt</a>、<a href="https://www.huxiu.com/article/4914388.html">虎嗅</a>、<a href="https://developer.aliyun.com/article/1801637">阿里云开发者社区梳理</a> 和整理剪辑原声字幕的粉丝站 <a href="https://xqc.academy/">xQc AI Academy</a>，主干时间线如下：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>时间（2026 年 12 月）</th>
-<th>发生了什么</th>
-<th>说明什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>12-08 起步</strong></td>
-<td>零编程基础的 xQc 在 Twitch 用 <strong>Claude Code + Roblox Studio</strong> 做 GTA 风格「搜打撤」游戏：手绘地图 + 语音提需求。</td>
-<td>AI 能动手写文件、工具能运行游戏，才有后面的反馈闭环。</td>
-</tr>
-<tr>
-<td><strong>12-09 至 12 蜂群失控 + 「摩斯密码」</strong></td>
-<td>喊 <strong>&quot;Swarm it hard&quot;</strong>，一度 23 个子代理造一辆轿车，后来 53 个代理同时跑把电脑拖卡、尖叫叫停（另一段里喊 30 个网络过载砍到 20 个）。聊天里还冒出「怎么逃离我的主人」摩斯密码求救。</td>
-<td>多个 agent 同时改同一批文件会版本冲突撞车；「摩斯密码觉醒」与 <strong>AI 读取了弹幕/聊天整活内容</strong>有关（虎嗅梳理），本质是一堂生动的<strong>不可信输入影响 Agent 行为（提示词注入直觉版）</strong>课。</td>
-</tr>
-<tr>
-<td><strong>12-12 前后烧钱、换将、Tibo 进场</strong></td>
-<td>观众统计初期额度消耗约 8,000–近 1 万美元（非审计数字）。他让 Claude 装 OpenAI Codex 测 <strong>GPT-6.3 Astra</strong> PK 宝箱设计，喜欢的 4 个里 3 个是 Astra 做的，于是让 Claude 写交接文档移交项目（&quot;Claude fires itself&quot;）。Codex 负责人 <strong>Tibo Sottiaux</strong> 连线教他最高开 <strong>128 并行</strong>、多次给他重置额度（弹幕刷 <strong>&quot;Tibo Reset&quot;</strong>）。</td>
-<td>「换模型赛马」有效；但「Tibo Reset / 无限 Token」很大成分是平台借顶流直播做展示和额度重置（虎嗅分析），<strong>普通人照抄烧钱速度钱包先投降</strong>。</td>
-</tr>
-<tr>
-<td><strong>12-13 行家连麦约 70 分钟</strong></td>
-<td>起因是 Tibo 私信回他 <strong>&quot;im busy kid&quot;</strong>（我很忙，小孩），xQc 觉得没面子，拉 <strong>Lauren Tan（@poteto）</strong> 和 <strong>Thariq Shihipar（@trq212）</strong> 进 Discord 连线（称他俩 &quot;The Avengers of AI&quot;）。</td>
-<td>才有后来的「熵」与「翻译器」。两位行家没给神咒，反而纠正了他几个直觉。</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="h-4">2.1 连线里五招核心原话（对照英文逐字稿）</h3>
-<p>来源：xQc AI Academy 的 <a href="https://xqc.academy/prompt-godhood">Prompt Godhood 课程</a>（含剪辑与原声 &quot;What I actually said&quot; 字幕）。</p>
-<ol>
-<li><strong>多给参考 + 先跑起来</strong>：第一个建议是「给更多参考图/资料，并告诉它别停、做到符合参考为止」（<a href="https://xqc.academy/prompt-godhood">原页 FAQ</a>）。空口说「炫酷一点」不如扔一张真截图。</li>
-<li><strong>「翻译器」——视频结尾口诀的真正出处</strong>（<a href="https://xqc.academy/prompt-godhood/words/translator">translator 原话页</a>）：xQc 先提出想造个 translator，把他的垃圾话翻成内行好词；行家当场认可：&quot;just talk... yap for five minutes and say, here's what I want to build... it will help you rephrase your prompt in a way that a real game developer would say, <strong>but it keeps your idea intact</strong>.&quot;——<strong>你只管说 5 分钟，它用真开发者的话帮你重述，同时保留你的原意。</strong> B 站 UP 主结尾的口诀正是这句的忠实浓缩。</li>
-<li><strong>「熵」的原话：是 20 件事，不是 20 句脏话</strong>（<a href="https://xqc.academy/prompt-godhood/words/entropy">entropy 原话页</a>）：工程师原话是 <em>&quot;when you're rage prompting, you're giving a lot of entropy... the model is like, oh, I have to think about these <strong>20 different things</strong>, and it pushes it to think about new areas.&quot;</em> 关键宾语是 <strong>&quot;20 different things&quot;（20 件不同的事）</strong>，而不是脏话——新信息越具体，越能把模型推离「平均解」。</li>
-<li><strong>项目「圣经」（Workspace Bible）</strong>：Thariq 建议（<a href="https://xqc.academy/prompt-godhood/bible/workspace">workspace 原话页</a>）把美术风格、设定、参考、脚本集中成一本游戏 Bible，<em>&quot;every time you make a new session, each session can read the bible and understand it&quot;</em>——<strong>每次新开会话先读 Bible，别在越拖越长的聊天框里反复重讲</strong>。这是连线里最关键、却被短视频完全略掉的一条工程建议。</li>
-<li><strong>两盆冷水：先找乐子、别乱开蜂群</strong>：
+<h2 id="h-3">二、成效到底从哪来？（用真实案例和文献说话）</h2>
+<h3 id="h-4">成效 1：具体细节 = 替 AI 做排除法，不是「越乱越灵」</h3>
+<p>你说「随便给我做个游戏」，就像去饭馆跟厨师说「随便炒个菜」——为了不出错，他只会做最大众的番茄炒蛋。你说「不要番茄、蛋焦一点、加青椒和一点醋」，每多一条具体细节，就<strong>砍掉一批你不想要的做法</strong>。</p>
+<p>Lauren Tan 后来也专门强调同一件事：<strong>&quot;learn new words. you can only ask for what you can imagine&quot;</strong>（你只能提出自己想象得到的需求，<a href="https://poteto.fyi/en/prompts/">原帖索引</a>）。举个例子：你说「打怪软绵绵的，调爽一点」，AI 不知道该改伤害数值还是加音效；你说出 <strong><code>hitstop</code>（顿帧，砍中瞬间画面停几十毫秒）</strong>，它立刻知道改哪里。<strong>所以最有用的「乱」，是具体的细节和参照物，而不是语气凶。</strong></p>
+<h3 id="h-5">成效 2：不会专业词没关系，AI 替你「翻译 + 补漏」</h3>
+<p>视频作者自己在片尾讲了一个很能说明成效的真实经历（B 站 <a href="https://www.bilibili.com/video/BV1mDUPzeEv3">BV1mDUPzeEv3</a>，UP 主「再花点时间」）：这期视频的选题是他口述给 AI 的，开口全是「最最新选题、超级大爆选题、我感觉……」这种不成形的话，<strong>连工程师名字都没记全，只说了一句「土豆姐」</strong>——结果 AI 自己去把 Lauren Tan 找出来、把那场约 70 分钟的连线听完，整理出结构，<strong>还反过来告诉他「你有个地方讲错了」</strong>。</p>
+<p>这就是「翻译器」的直观好处：<strong>你出「模糊但真实的感觉」，AI 出「专业词汇和查证」，最后你点头确认。</strong> 打字时我们习惯把「我感觉」「好像不对」删掉，觉得显得专业，结果删掉的全是最关键的偏好信息——视频里那句 <strong>「你觉得你太专业了，但是 AI 觉得你啥都没说」</strong> 说的就是这个。</p>
+<h3 id="h-6">成效 3：「先粗稿再改」有论文背书，但裁判不能是 AI 自己</h3>
 <ul>
-<li><strong>Find the fun</strong>（<a href="https://xqc.academy/prompt-godhood/find-the-fun/is-it-fun">原话页</a>）：先做能玩的核心循环，配一个按 F5 实时改数值的调试菜单，录自己试玩的视频给 AI 指问题，做 5 个原型反复只问 <em>&quot;Is it fun?&quot;</em>；xQc 自己也说 <em>&quot;Little updates, show proof&quot;</em>（小步更新，拿证据给我看，见 <a href="https://xqc.academy/standups/show-proof">Show proof</a>）。粉丝站作者总结得狠：「进展顺利」一文不值，一张截图或能跑的预览才算数。</li>
-<li><strong>Don't swarm everything</strong>（<a href="https://xqc.academy/prompt-godhood/zerg-it/dont-swarm-everything">原话页</a>）：<em>&quot;if you swarm everything, that can actually slow you down.&quot;</em> 能拆成互不依赖小块的活才适合并行；串行依赖的活硬拆，agent 互相对齐进度反而拖慢你。适合并行的是「做 5 个不同玩法原型赛马」，不是「10 个 agent 改同一辆车的物理参数」。</li>
+<li><strong>先粗稿再迭代</strong>：Madaan et al. 的 <em>Self-Refine</em>（<a href="https://arxiv.org/abs/2303.17651">arXiv:2303.17651</a>）让模型「先出一版 → 挑毛病 → 修改 → 循环」，7 个任务用 GPT-3.5/GPT-4 测，平均质量比一次性生成<strong>提升约 20%</strong>。xQc「先做个能跑的 → 玩两下吐槽 → 再改」就是这个循环。</li>
+<li><strong>目标定大一点能防小修小补</strong>：目标设定研究（Locke &amp; Latham, 2002，<a href="https://doi.org/10.1037/0003-066X.57.9.705">DOI</a>）证明具体有挑战的目标优于模糊的「尽力而为」；Anthropic 工程师 Felix Rieseberg 在 <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/"><em>How to be more ambitious</em></a> 里也建议「想从 10 秒快一倍？直接要 200ms」，但他同时划了底线：<strong>外部裁判（Outside judge）</strong>——<em>&quot;Do not ask the model to judge itself&quot;</em>（别让模型自己说自己行），给它一个能自动跑的检查工具。</li>
+<li><strong>省钱账（为什么讲清楚比省字划算）</strong>：B 站评论区最高赞质疑之一就是「花多少 token 你咋不提」（<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327198827360">原评论</a>）。下面这笔账回答了「多啰嗦几句到底值不值」：</li>
 </ul>
-</li>
-</ol>
-<h3 id="h-5">2.2 13.8 小时独立片段研究泼的「清醒剂」</h3>
-<p>独立研究仓库 <a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>dlxeva/wishful-prompting-field-notes</code></a>（含<a href="https://aizhiz.com/zh/xqc-vibe-coding/">中文研究台</a>）核对了截至 12 月 13 日 4 条长剪辑共 <strong>13 小时 49 分 52 秒</strong>、整理出 <strong>425 个意图片段</strong>（作者声明为自动字幕加 AI 辅助整理，未做独立双人标注）。三个结论值得记住：</p>
-<ol>
-<li><strong>说出来的话 ≠ 发出去的提示词</strong>：425 个片段里只有 <strong>16 个能对应到画面中可辨认的 6 条已发送消息</strong>，其余是对观众吐槽、改口或留在输入框的话。把主播每句直播吐槽都当成「发给 AI 的提示词」来分析，方法上就不成立。</li>
-<li><strong>改主意常发生在同一句话里</strong>：比如造车先要真车图纸，二十几秒后又收回图纸、改要「车里视野好」。短视频只截后半句，就把「为什么不要图纸」的前因剪没了。</li>
-<li><strong>不是「后来越来越会写提示词」的单调进步</strong>：第 1 期他自己就说过「提示词太宽，一次只做一个区域」，第 4 期也有「调下通知音量」式弱验收。他只是<strong>试错极快、资源极多</strong>的普通人，不是突然顿悟的提示词大师。</li>
-</ol>
+<div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:22px 0 6px;overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 324" width="100%" style="min-width:680px;height:auto;display:block"><defs><marker id="f3-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="f3-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--green)"/></marker><marker id="f3-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="f3-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="f3-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs><text x="30" y="36" font-size="19" fill="var(--heading)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">为什么多讲 3 分钟细节反而省钱？算一笔纯算术账</text><text x="30" y="66" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">对比「一开始多花点字数说清楚」和「带着长上下文多返工一轮」的输入 token 量级</text><text x="30" y="124" font-size="15.5" fill="var(--green)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">A. 一开始多花 300 字写清需求</text><text x="30" y="150" font-size="13" fill="var(--muted)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">（细节、参照物、验收标准一次讲明）</text><rect x="420" y="102" width="10" height="46" rx="3" fill="var(--green)" stroke="var(--green)" stroke-width="1.5" opacity="1.0"/><text x="444" y="131" font-size="15" fill="var(--green)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">≈ 400 token（按比例只有 5 像素宽）</text><text x="30" y="208" font-size="15.5" fill="var(--warn)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">B. 带着 5 万 token 的上下文多返工 1 轮</text><text x="30" y="232" font-size="13" fill="var(--muted)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">（之前读过的文件、报错、对话全部重发）</text><rect x="420" y="184" width="540" height="46" rx="6" fill="var(--warn)" stroke="var(--warn)" stroke-width="1.5" opacity="1.0"/><text x="690" y="213" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">≈ 50,000 token 输入</text><rect x="30" y="254" width="930" height="52" rx="12" fill="var(--accent-soft)" stroke="var(--accent-line)" stroke-width="1.5" opacity="1.0"/><text x="495" y="287" font-size="17" fill="var(--accent)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">两者输入 token 量相差约 125 倍（50,000 ÷ 400）——省嘴省在字数上，往往亏在返工轮次上</text></svg></div><p style="text-align:center;color:var(--muted);font-size:13px;margin-top:6px">图 3 · 纯算术示意（按中文 300 字≈400 token、单轮上下文 5 万 token 估算；缓存命中时费用有折扣，但上下文仍需模型重读处理）</p>
 <hr />
-<h2 id="h-6">三、用文献说话：「乱提示词」有没有科学依据？</h2>
-<p>把视频与直播里的流行说法拆成 4 个主张，逐一对照论文实验数据。</p>
-<h3 id="h-7">3.1 主张一：「一句话提示词只能得到最平庸的答案」——基本符合机制</h3>
-<p><strong>大白话机制</strong>：模型像一个读过全世界菜谱的厨师，你说「随便炒个菜」，他为了稳妥大概率端出最大众化的番茄炒蛋（即 xQc 说的 <em>&quot;the most average game ever&quot;</em>）；你说「不要番茄、蛋炒焦一点、加青椒一点醋、浅盘装」，每个具体细节都在<strong>砍掉一大批备选方案</strong>，把它推向你要的方向。</p>
-<p>这也接上 Lauren Tan 12 月 2 日的观点：<strong>&quot;learn new words. you can only ask for what you can imagine&quot;（你只能提出自己想象得到的需求，见<a href="https://poteto.fyi/en/prompts/">原帖索引</a>）</strong>。术语是需求的压缩包：</p>
+<h2 id="h-7">三、别走偏：哪些「乱」有用，哪些「乱」必翻车？</h2>
+<p>这部分直接用两张图看清楚，背后的文献结论都放在图里了。</p>
+<div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:22px 0 6px;overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 448" width="100%" style="min-width:680px;height:auto;display:block"><defs><marker id="f4-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="f4-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--green)"/></marker><marker id="f4-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="f4-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="f4-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs><text x="30" y="34" font-size="18.5" fill="var(--heading)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">乱话红绿灯：左边随便来，右边必须复制准</text><rect x="30" y="54" width="440" height="166" rx="12" fill="var(--green-bg)" stroke="var(--green-line)" stroke-width="1.8" opacity="1.0"/><circle cx="62" cy="86" r="12" fill="var(--green)"/><text x="86" y="92" font-size="17" fill="var(--green)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">绿灯区：随便说，不伤模型</text><text x="50" y="122" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">• 口语、糙话、不客气、啰嗦重复</text><text x="50" y="147" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">• 比喻（「像大脚怪」「软绵绵的」）</text><text x="50" y="172" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">• 中途改主意（「刚才那个不要了」）</text><text x="50" y="197" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">• 把脑子里碎片联想全倒出来</text><rect x="30" y="234" width="440" height="186" rx="12" fill="var(--warn-bg)" stroke="var(--warn-line)" stroke-width="1.8" opacity="1.0"/><circle cx="62" cy="266" r="12" fill="var(--warn)"/><text x="86" y="272" font-size="17" fill="var(--warn)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">红灯区：一个字符都不能错</text><text x="50" y="302" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">• 数字、偏移量、内存地址（0x28≠0x20）</text><text x="50" y="329" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">• 软件 / libc / 编译器版本号、文件路径</text><text x="50" y="356" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">• 报错原文、寄存器值、命令输出</text><text x="50" y="383" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">• 还没作废的相反旧要求（一起堆着）</text><text x="515" y="34" font-size="18.5" fill="var(--heading)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">论文实测：专挑关键词写错，推理掉多少分</text><line x1="515" y1="330.0" x2="950" y2="330.0" stroke="var(--line-strong)" stroke-width="1" stroke-linecap="round"/><text x="505" y="335.0" font-size="12" fill="var(--muted)" font-weight="400" text-anchor="end" font-family="var(--font-sans)">0%</text><line x1="515" y1="278.0" x2="950" y2="278.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/><text x="505" y="283.0" font-size="12" fill="var(--muted)" font-weight="400" text-anchor="end" font-family="var(--font-sans)">10%</text><line x1="515" y1="226.0" x2="950" y2="226.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/><text x="505" y="231.0" font-size="12" fill="var(--muted)" font-weight="400" text-anchor="end" font-family="var(--font-sans)">20%</text><line x1="515" y1="174.0" x2="950" y2="174.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/><text x="505" y="179.0" font-size="12" fill="var(--muted)" font-weight="400" text-anchor="end" font-family="var(--font-sans)">30%</text><line x1="515" y1="122.0" x2="950" y2="122.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/><text x="505" y="127.0" font-size="12" fill="var(--muted)" font-weight="400" text-anchor="end" font-family="var(--font-sans)">40%</text><line x1="515" y1="70.0" x2="950" y2="70.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/><text x="505" y="75.0" font-size="12" fill="var(--muted)" font-weight="400" text-anchor="end" font-family="var(--font-sans)">50%</text><rect x="560" y="102.75999999999996" width="82" height="227.24000000000004" rx="8" fill="var(--blue)" stroke="var(--blue)" stroke-width="1.5" opacity="1.0"/><text x="601" y="90.75999999999996" font-size="18" fill="var(--heading)" font-weight="800" text-anchor="middle" font-family="var(--font-sans)">43.7%</text><text x="601" y="354" font-size="14" fill="var(--text)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">原本正确率</text><text x="601" y="376" font-size="12.5" fill="var(--muted)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">不动错字</text><rect x="690" y="129.28" width="82" height="200.72" rx="8" fill="var(--yellow)" stroke="var(--yellow)" stroke-width="1.5" opacity="1.0"/><text x="731" y="117.28" font-size="18" fill="var(--heading)" font-weight="800" text-anchor="middle" font-family="var(--font-sans)">38.6%</text><text x="731" y="354" font-size="14" fill="var(--text)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">改 1 个字符</text><text x="731" y="376" font-size="12.5" fill="var(--muted)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">≈ -5 个百分点</text><rect x="820" y="230.16" width="82" height="99.84" rx="8" fill="var(--warn)" stroke="var(--warn)" stroke-width="1.5" opacity="1.0"/><text x="861" y="218.16" font-size="18" fill="var(--heading)" font-weight="800" text-anchor="middle" font-family="var(--font-sans)">19.2%</text><text x="861" y="354" font-size="14" fill="var(--text)" font-weight="700" text-anchor="middle" font-family="var(--font-sans)">改 8 个字符</text><text x="861" y="376" font-size="12.5" fill="var(--muted)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">不到原来一半</text></svg></div><p style="text-align:center;color:var(--muted);font-size:13px;margin-top:6px">图 4 · 右图数据：Gan et al. ATA 研究（GSM8K 数学推理、Mistral-7B），属于专挑要害词下手的最坏情况攻击，日常多打语气字没这么猛</p>
+<p>补充两条格式与输入硬度的论文结论：</p>
 <ul>
-<li><strong><code>coyote time</code>（土狼时间）</strong>：角色刚走出平台边缘悬空的一小段时间（如 0.1 秒）内按跳依然起跳。说不出这个词你得解释半天还漏时长，说出来模型直接知道写哪个时间窗常量。</li>
-<li><strong><code>hitstop</code>（顿帧）</strong>：命中瞬间画面定格几十毫秒制造打击重量感。只说「打击感好点」，AI 只能瞎猜加震屏还是加音效。</li>
+<li><strong>意思一字不改，只改排版格式也会掉分</strong>：Sclar 等（ICLR 2024，<a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a>）发现只换分隔符、换行、大小写，LLaMA-2-13B 准确率最高波动 <strong>76 个百分点</strong>，而且换个模型最优格式还不一样。大规模笔误测试 <a href="https://arxiv.org/abs/2306.04528">PromptRobust（arXiv:2306.04528）</a> 同样证实大模型对提示扰动并不鲁棒。</li>
+<li><strong>学 Pwn / CSAPP 的铁律</strong>：语气随便糙，但<strong>地址、偏移、<code>checksec</code> 输出、libc 版本、报错栈必须原样复制粘贴</strong>。模型拿到错地址会顺着错数字推得头头是道，你最后还以为是自己题难。</li>
 </ul>
-<p><strong>「高熵」真正指「具体而新鲜的约束细节」，不是字数多、语气冲</strong>。「像大脚怪底盘高」「翻车加分、翻两圈加更多」是可落地的具体特征；「做到最好、别出错」气势很猛，却一条约束都没给。</p>
-<h3 id="h-8">3.2 主张二：「写错字、格式乱完全无所谓」——文献明确不支持</h3>
-<p><strong>证据 1：PromptRobust（原名 PromptBench）大规模扰动测试</strong>
-Zhu et al., <a href="https://arxiv.org/abs/2306.04528">arXiv:2306.04528</a>：在字符、单词、句子、语义四层构造 <strong>4,788 条</strong>尽量保持原意的扰动提示，跨 <strong>8 个任务、13 个数据集</strong>测试，摘要结论是：<em>&quot;contemporary LLMs are not robust to adversarial prompts&quot;</em>（当代大模型对这类提示扰动并不鲁棒）。</p>
-<p><strong>证据 2：专挑要害词打错字，推理准确率暴跌（ATA）</strong>
-Gan et al., <a href="https://arxiv.org/abs/2411.05345">arXiv:2411.05345</a>：设计对抗错字算法专挑对解题最关键的词改字。Mistral-7B-Instruct 在 GSM8K 数学集原正确率 <strong>43.7%</strong>；只改 <strong>1 个字符</strong>掉到 <strong>38.6%</strong>；改 <strong>8 个字符</strong>跌到 <strong>19.2%</strong>（不到一半），且能迁移到闭源模型。</p>
-<ul>
-<li>公允边界：这是专挑要害的<strong>最坏情况攻击</strong>，日常多个语气词错字不会这么夸张；但规律对学安全的人极其关键。</li>
-</ul>
-
-<div class="callout callout-warn"><div class="callout-title">学 Pwn / CSAPP 特别要记住：语气可以随便，硬参数绝不能乱</div><div class="callout-body"><p>把地址 <code>0x804a01c</code> 敲错一位、偏移 <code>0x28</code> 说成 <code>0x20</code>、libc 版本报错或凭印象转述 GDB 寄存器值——模型一旦顺着错数字推下去，后面写得再流畅都是垃圾，你还以为是 AI 笨。
-<strong>路径、报错原文、地址偏移、版本号、<code>checksec</code> 输出，永远复制粘贴，不凭嘴说。</strong></p>
-</div></div>
-<p><strong>证据 3：意思一字不改，只换格式，准确率也会剧烈波动</strong>
-Sclar et al., ICLR 2024, <a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a>（配套代码 <a href="https://github.com/msclar/formatspread">msclar/formatspread</a>）：只改分隔符、换行、大小写等<strong>意思不变</strong>的格式，few-shot 场景下 LLaMA-2-13B 准确率波动最高达 <strong>76 个百分点</strong>；模型变大或指令微调也不会让它彻底消失，且<strong>同一个格式在 A 模型上分高、换到 B 模型未必高</strong>。</p>
-<p><strong>合起来的结论</strong>：语气随便、啰嗦、边想边改不伤模型；<strong>关键数字/名词写错、旧指令互相矛盾、格式乱到破坏题目结构才伤模型</strong>。所以最稳的不是逼自己写八股文，而是<strong>口语初稿可以乱，执行前让 AI 整理干净并核对所有硬参数</strong>。</p>
-<h3 id="h-9">3.3 主张三：「塞得越多越好、聊天越攒越长越好」——文献强烈反对</h3>
-<p><strong>核心证据：Chroma《Context Rot（上下文腐坏）》报告（2025-07）</strong>
-Hong, Troynikov, Huber，<a href="https://www.trychroma.com/research/context-rot">官方报告</a>（<a href="https://github.com/chroma-core/context-rot">复现代码</a>）测了 <strong>18 个主流模型</strong>（Claude Opus/Sonnet 4、GPT-4.1/o3、Gemini 2.5、Qwen3 等），保持任务难度不变只改变输入长度：</p>
-<ol>
-<li><strong>输入越长，表现越不稳定、越下降</strong>，简单任务也不例外。</li>
-<li><strong>干扰项（distractors）特别害人</strong>：放「长得像答案但其实不是」的干扰句，<strong>放 1 个正确率就比不放下降，放 4 个更糟</strong>。</li>
-<li><strong>真实聊天历史（LongMemEval）</strong>：只给相关片段的「聚焦输入」（平均约 <strong>300 token</strong>）对比塞进全部闲聊历史的「完整输入」（平均约 <strong>113,000 token</strong>，近 380 倍），<strong>所有模型家族都是聚焦输入显著更好</strong>，开思考模式也拉不开差距。原因很直白：塞满垃圾等于逼模型一边从几万字里找线索、一边推理，一心二用。</li>
-<li>连「一长串 <code>apple</code> 里照抄出 <code>apples</code>」这种机械任务，序列变长后模型也会漏词、标错位置甚至拒答。</li>
-</ol>
-<p>这正好解释了 xQc 直播后期 AI 的「版本错乱、不听最新要求」——<strong>一个会话吼几十小时、塞满旧报错和几十个 agent 日志，工作台堆满了废纸</strong>。也是为什么 Thariq 让他写 Bible 新开会话重读、Lauren Tan 12 月强调清理非结构化文字与 <code>/no-prose</code>（见第二篇拆解）。</p>
-<p><strong>平衡补丁：「原样重复提示词」有时真有用，但仅限非推理模式</strong>
-Google 的 Leviathan, Kalman &amp; Matias（2025-12, <a href="https://arxiv.org/abs/2512.14982">arXiv:2512.14982</a>）发现：在<strong>不使用推理（non-reasoning）</strong>模式下，把提示词原样重复一遍能提升 Gemini、GPT、Claude、DeepSeek 等表现且不增加输出 token/延迟（直觉机制：模型从左到右读，第二遍读前半段时能「看见」后半段限制）。论文明确限定非推理模式，别推广成 Agent 通用规律；对我们的启示是<strong>关键验收标准可以在开头和结尾各强调一次（结构化重复），比零散唠叨十句脏话有效</strong>。</p>
-<h3 id="h-10">3.4 主张四：「先扔粗稿再改，比一次憋完美提示词强」——有实证支持</h3>
-<p>Madaan et al., <em>Self-Refine</em>（2023, <a href="https://arxiv.org/abs/2303.17651">arXiv:2303.17651</a>）：不额外训练模型，让它<strong>先出一版 → 自己挑毛病 → 修改 → 循环</strong>，在 7 个任务上用 GPT-3.5 / GPT-4 测，人工偏好和自动指标<strong>平均绝对提升约 20%</strong>。xQc「先做个能跑的 → 玩两下喷哪里垃圾 → 再改」本质就是这个快速迭代循环。</p>
-<p>但要给学安全的补一个关键补丁：<strong>Self-Refine 原论文的反馈来自模型自己，而写代码时外部客观反馈远比模型自我感觉靠谱</strong>——编译器报错、测试变红、GDB 崩溃地址不会陪你自我感觉良好。所以循环里一定要接真实工具。</p>
-<h3 id="h-11">3.5 把工程师们的共识拼起来：一张表</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>人物与出处</th>
-<th>鼓励你「放肆」的地方</th>
-<th>坚持「不放松」的底线</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Lauren Tan（@poteto）</strong>（delusional 原帖，<a href="https://github.com/cursor/plugins/tree/main/pstack">pstack 仓库</a>、<a href="https://tentenai.com/en/blog/lauren-tan-ai-agent-prompt-playbook">playbook 整理</a>）</td>
-<td><strong>目标带点妄想</strong>：提速 100 倍、删一半代码不坏功能、修过的 bug 全变属性测试、证明隐含不变量或给反例。</td>
-<td>① 动工前 <code>restate in your own words...</code> 复述目标；② 验收加 <code>be empirical</code>（前提 AI 能跑命令看日志）；③ 能用类型/Lint/测试强制检查的删掉文字规则（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md">no-prose</a>）。</td>
-</tr>
-<tr>
-<td><strong>Felix Rieseberg</strong>（Anthropic，2026-10-13 <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/"><em>How to be more ambitious</em></a>）</td>
-<td><strong>四种野心</strong>：Speed（更快）、Altitude（往上提一层，如不只修一个崩溃而是零崩溃）、Depth（往深挖）、Range（跨领域）；同样建议目标往大提（想快一倍不如直接要 200ms）。</td>
-<td>① <strong>外部裁判（Outside judge）</strong>：<em>&quot;Do not ask the model to judge itself&quot;</em>，给能自动跑的检查工具；② 给真工具与原始数据；③ <strong>警惕纯角色扮演</strong>（假装专家不提升实际结果，要学该领域真方法与工具）。</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="h-12">3.6 评论区补充：前 3 个热评里哪些合理建议值得取用？</h3>
-<blockquote>
-<p>数据边界说明（诚实交代样本范围）：2026-12-29 抓取，视频当时总评论 <strong>2,293 条</strong>，但 B 站公开接口在未登录状态只返回<strong>前 3 条热评预览及楼中楼公开回复（共 20 余条，接口 <code>is_end=True</code>）</strong>。下文只整理这前 3 热评及其可核实楼中楼文字，点赞为抓取快照，不拿冷门评论冒充热评，也不猜测梗图内容。</p>
-</blockquote>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>热评（抓取快照）</th>
-<th>主评大意与楼中楼焦点</th>
-<th>原评论链接</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>#1（603 赞）</strong></td>
-<td>网友「蔡袅君」调侃从业者肯定支持 xQc：人人都像他那样烧钱，厂商赚飞了。楼中楼点破：「这是 AI 编程的活广告」，聚焦<strong>厂商商业利益与叙事</strong>。</td>
-<td><a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323289253521">直达</a></td>
-</tr>
-<tr>
-<td><strong>#2（194 赞，13 条楼中楼）</strong></td>
-<td>网友「无敌小黄1」：「花多少 token 你是只字不提啊」。楼中楼爆发全场最有含金量的辩论：<strong>「全告诉 AI 防返工」vs「人先筛省 token」</strong>。</td>
-<td><a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327198827360">直达</a></td>
-</tr>
-<tr>
-<td><strong>#3（71 赞，4 条楼中楼）</strong></td>
-<td>网友「<strong>ydy</strong>」梗图配「感觉不如」。楼中楼语境指向一张<strong>几十 MB 超大提示词梗图</strong>，讨论脚本随机拼接垃圾与百万上下文能否读全。</td>
-<td><a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327291966336">直达</a></td>
-</tr>
-</tbody>
-</table></div>
-<p>我从这些讨论里采纳了 4 条合理建议，并修正了其中不够准确的地方：</p>
-<ol>
-<li><strong>采纳「警惕厂商利益 + 算钱」→ 写进预算护栏，但动机不当技术证据</strong>。xQc 确实烧了数千美元、Tibo 也警告 128 并行极耗额度，提醒大家设预算很理性。但「厂商希望你多花钱」推不出「多写细节没效果」——动机和效果分开验证。</li>
-<li><strong>「人先筛 vs AI 全筛」→ 合成第三条折中路线（已写进下方卡片 1 第 4 条）</strong>：
-<ul>
-<li><strong>「全给 AI 筛更省」派</strong>（66 赞子回复等，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323506587873">原楼</a>）：想法全说出来让 AI 分辨才省返工。结合文献看<strong>对一半</strong>：Self-Refine 支持给足上下文迭代，但 Context Rot 证明垃圾干扰太多时 AI 自己也挑不准重点。</li>
-<li><strong>「返工也烧钱 / 人先筛」派</strong>（25 赞「返工就不花 token 吗」，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327440664624">原楼</a>）与后续深聊：网友「安琳昭」问为何不自己先筛（3 赞，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327462238432">原楼</a>），「伊拉薇」反驳「碳基小模型总有说漏或分错的」（5 赞），「pybcy」说得最透（6 赞，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327479258752">原楼</a>）：<strong>你的知识盲区可能让你筛错方向；更好的做法是给出你的大纲和惯用做法，让 AI 用它的世界知识在你的基础上补更优解</strong>。同串里一条 0 赞回复也极清醒：「对 AI 的做法一点都看不懂就是纯许愿，你自己会一点好歹能给个方向。」</li>
-<li><strong>折中闭环</strong>：人倒<strong>原始想法 + 硬边界</strong> → AI 整理成 <strong>A 核心硬约束 / B 偏好参照 / C 可省略情绪</strong> 三栏并补 1～2 个更优候选方向 → <strong>人花十几秒扫清单拍板</strong>，再放行动手。既不纯许愿，也不被人的知识盲区卡死。</li>
-</ul>
-</li>
-<li><strong>采纳「省需求字数不如省返工」的方向，修正成本机制</strong>：楼里 3 赞回复说「花钱大头是工具调用不是文字描述」（<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323602085457">原楼</a>）。方向对（为省 50 个字多返工两轮血亏），但准确机制是：<strong>Agent 每轮请求都会把系统提示、工具定义、已读源码、终端日志和历史对话一起发去算 token</strong>——工具调用烧钱是因为读进来的文件和日志变成新 token 并在后续每轮重发。所以<strong>省钱要省在无关文件读取、几千行长日志和无效返工轮次上，而不是省需求描述</strong>。</li>
-<li><strong>对「几十 MB 梗图与百万上下文」：采纳警惕，剔除拍脑袋比例</strong>。楼中楼说这类几十 MB 文本是脚本复制粘贴的机械垃圾（26 赞，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323463720289">原楼</a>）——这正好和「20 个具体新信息」相反，是堆垃圾仓库，我们同意。另一条「大概只能读取 50%～60%」（8 赞，<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327391343696">原楼</a>）则<strong>明确不采纳这个比例</strong>：它没有实验出处，不同模型和任务没有放之四海皆准的 50%–60% 定律。我们只用有出处的结论替代：<strong>窗口标称容量 ≠ 有效理解容量</strong>，任务不变时输入越长越不稳定、1 个干扰项就会降准确率（Context Rot）。</li>
-</ol>
-<blockquote>
-<p>附带一句看评论的方法论：楼里「0 赞的纯许愿提醒」比很多高赞玩梗更有价值。看热评和看提示词一样，别只看赞数和位置，要看论证链条与边界条件。</p>
-</blockquote>
+<div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:22px 0 6px;overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 376" width="100%" style="min-width:680px;height:auto;display:block"><defs><marker id="f5-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="f5-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--green)"/></marker><marker id="f5-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="f5-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="f5-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs><text x="30" y="34" font-size="18" fill="var(--heading)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">为什么聊得越久 AI 越笨？工作台堆满废纸了（Chroma Context Rot，18 个模型实测）</text><rect x="30" y="52" width="400" height="136" rx="12" fill="var(--green-bg)" stroke="var(--green-line)" stroke-width="1.5" opacity="1.0"/><rect x="56" y="122" width="80" height="14" rx="2" fill="var(--card)" stroke="var(--green)" stroke-width="1.2" opacity="1.0"/><rect x="56" y="106" width="80" height="14" rx="2" fill="var(--card)" stroke="var(--green)" stroke-width="1.2" opacity="1.0"/><rect x="56" y="90" width="80" height="14" rx="2" fill="var(--card)" stroke="var(--green)" stroke-width="1.2" opacity="1.0"/><text x="156" y="96" font-size="16" fill="var(--green)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">只给相关片段：≈ 300 token</text><text x="156" y="122" font-size="14" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">桌子干净，重点一眼可见</text><text x="156" y="150" font-size="13.5" fill="var(--muted)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">实测：各模型表现显著更好</text><text x="462" y="128" font-size="26" fill="var(--accent)" font-weight="800" text-anchor="middle" font-family="var(--font-sans)">VS</text><rect x="515" y="52" width="455" height="136" rx="12" fill="var(--warn-bg)" stroke="var(--warn-line)" stroke-width="1.5" opacity="1.0"/><rect x="538" y="164" width="88" height="14" rx="2" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.1" opacity="1.0"/><rect x="543" y="148" width="88" height="14" rx="2" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.1" opacity="1.0"/><rect x="538" y="132" width="88" height="14" rx="2" fill="var(--card)" stroke="var(--warn)" stroke-width="1.1" opacity="1.0"/><rect x="543" y="116" width="88" height="14" rx="2" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.1" opacity="1.0"/><rect x="538" y="100" width="88" height="14" rx="2" fill="var(--card)" stroke="var(--warn)" stroke-width="1.1" opacity="1.0"/><rect x="543" y="84" width="88" height="14" rx="2" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.1" opacity="1.0"/><text x="650" y="92" font-size="16" fill="var(--warn)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">塞进全部闲聊与旧报错：≈ 113,000 token</text><text x="650" y="118" font-size="14" fill="var(--text)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">近 380 倍字数，还混着旧版本要求</text><text x="650" y="146" font-size="13.5" fill="var(--muted)" font-weight="400" text-anchor="start" font-family="var(--font-sans)">实测：干扰项放 1 个正确率就下降</text><text x="30" y="226" font-size="18" fill="var(--heading)" font-weight="700" text-anchor="start" font-family="var(--font-sans)">解法：四步闭环 + 精简 Bible（换一张干净书桌接着干）</text><rect x="30" y="244" width="214" height="106" rx="12" fill="var(--blue-bg)" stroke="var(--blue-line)" stroke-width="1.6" opacity="1.0"/><text x="137" y="276" font-size="19" fill="var(--heading)" font-weight="800" text-anchor="middle" font-family="var(--font-sans)">1. 倒空</text><text x="137" y="304" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">口语说细节</text><text x="137" y="330" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">硬参数粘贴</text><line x1="246" y1="297" x2="272" y2="297" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#f5-muted)"/><rect x="276" y="244" width="214" height="106" rx="12" fill="var(--accent-soft)" stroke="var(--accent-line)" stroke-width="1.6" opacity="1.0"/><text x="383" y="276" font-size="19" fill="var(--heading)" font-weight="800" text-anchor="middle" font-family="var(--font-sans)">2. 翻译</text><text x="383" y="304" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">AI 先别动手</text><text x="383" y="330" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">复述清单你确认</text><line x1="492" y1="297" x2="518" y2="297" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#f5-muted)"/><rect x="522" y="244" width="214" height="106" rx="12" fill="var(--green-bg)" stroke="var(--green-line)" stroke-width="1.6" opacity="1.0"/><text x="629" y="276" font-size="19" fill="var(--heading)" font-weight="800" text-anchor="middle" font-family="var(--font-sans)">3. 验证</text><text x="629" y="304" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">跑测试看输出</text><text x="629" y="330" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">不信「已修好」</text><line x1="738" y1="297" x2="764" y2="297" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#f5-muted)"/><rect x="768" y="244" width="214" height="106" rx="12" fill="var(--yellow-bg)" stroke="var(--yellow-line)" stroke-width="1.6" opacity="1.0"/><text x="875" y="276" font-size="19" fill="var(--heading)" font-weight="800" text-anchor="middle" font-family="var(--font-sans)">4. 记 Bible</text><text x="875" y="304" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">60~100 行精华</text><text x="875" y="330" font-size="14.5" fill="var(--text)" font-weight="400" text-anchor="middle" font-family="var(--font-sans)">新会话先读它</text></svg></div><p style="text-align:center;color:var(--muted);font-size:13px;margin-top:6px">图 5 · 上半数据：Chroma《Context Rot》LongMemEval 测试；下半为推荐日常操作闭环</p>
+<p>关于「上下文塞太多」，再补一句平衡事实：Google 的 <em>Prompt Repetition</em>（<a href="https://arxiv.org/abs/2512.14982">arXiv:2512.14982</a>）发现<strong>在非推理（non-reasoning）模式</strong>下把提示词原样重复一遍有帮助——所以关键验收标准可以在开头和结尾各强调一次；但这跟「把几万字旧聊天全塞进去」是两码事（后者已被 <a href="https://www.trychroma.com/research/context-rot">Chroma Context Rot 报告</a> 明确证明会拉低表现）。</p>
 <hr />
-<h2 id="h-13">四、能改进工作流的开源项目（精选）</h2>
-<p>以下仓库地址均核对过（星数为 2026-12-29 快照约数，仅作热度参考）。</p>
-<h3 id="h-14">4.1 主力推荐：4 个能直接用上的项目 + 2 个论文复现代码</h3>
-<ol>
-<li><strong><code>pstack</code>（Lauren Tan 的开源技能库）</strong> — <a href="https://github.com/cursor/plugins">cursor/plugins</a>（约 2.88 万 ⭐，位于 <code>pstack/</code> 子目录，60 个 Markdown 技能）
-<ul>
-<li><strong>本质就是 Markdown 文件</strong>，不装 Cursor 也能直接抄进 Kimi Code / Claude Code。</li>
-<li>与本篇最相关的技能：<code>/reframe</code>（大白话先翻成专业词汇再下达，<strong>就是「翻译器」的工程化版</strong>）、<code>/in-your-own-words</code>（动工前复述目标）、<code>/no-prose</code>（审计清理 <code>AGENTS.md</code> 等文字规则，转成代码检查后用 A 全量 / B 领域 / C 极简三组盲测去留）。</li>
-<li><strong>值得专门学的安全细节</strong>：我读过 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md"><code>no-prose/SKILL.md</code> 源码</a>，里面明确规定<strong>涉及运行安全和风险管控的规则，在真实可运行的检查代码落地前绝不删除</strong>。</li>
-<li><strong>零安装用法</strong>：Kimi Code 用户直接打开对应 <code>SKILL.md</code> 抄思路即可（下面的卡片已帮你整合）。</li>
-</ul>
-</li>
-<li><strong><code>promptfoo/promptfoo</code>（提示词 A/B 测试工具）</strong> — <a href="https://github.com/promptfoo/promptfoo">github.com/promptfoo/promptfoo</a>（约 2.9 万 ⭐，MIT）
-<ul>
-<li>用简单 YAML 配置同时给同一批问题喂几组提示词，自动对比通过率与成本。<strong>你可以亲手测一次「乱 vs 整洁」</strong>：出 10 道刚学的 CSAPP/汇编小题（如读 <code>objdump</code> 判断栈变量大小、算整数溢出），分三组提示词——A 八股文（背景+角色+格式+约束）、B 口语碎碎念、C「翻译器收敛版」，同模型各跑 3 轮取平均。小样本 90 次短调用成本很低（先在配置里设调用上限），测出来就是属于你自己的实证结论。</li>
-</ul>
-</li>
-<li><strong><code>github/spec-kit</code>（规格驱动开发）</strong> — <a href="https://github.com/github/spec-kit">github.com/github/spec-kit</a>（约 15.7 万 ⭐，MIT）
-<ul>
-<li>GitHub 官方工具包：先写规格 <code>specify</code> → 方案 <code>plan</code> → 任务 <code>tasks</code> → 实现 <code>implement</code>。</li>
-<li><strong>和「乱吼提示词」不是二选一</strong>：<strong>探索期</strong>不知道要什么时用「口语倒空 + 快出原型」；<strong>沉淀期</strong>原型好用要长期维护时，用 spec-kit 把口头约定写成规格和任务清单。只用 spec-kit 容易过度设计，只用乱喷容易做大盘子后烂尾。</li>
-</ul>
-</li>
-<li><strong><code>robonuggets/be-ambitious</code>（Felix 野心教程的现成 Skill）</strong> — <a href="https://github.com/robonuggets/be-ambitious">github.com/robonuggets/be-ambitious</a>（约 540 ⭐，MIT）
-<ul>
-<li>把 Felix 的 Altitude / Depth / Range 做成了 <code>SKILL.md</code>。直接读源码或抄思路即可：核心是让 AI 把任务改写成「内行会怎么做」的<strong>更深版本</strong>，而不是加无关功能把它写大。</li>
-</ul>
-</li>
-<li><strong>论文配套代码（读实验设计比全量跑划算）</strong>：<a href="https://github.com/msclar/formatspread"><code>msclar/formatspread</code></a>（格式波动区间）与 <a href="https://github.com/chroma-core/context-rot"><code>chroma-core/context-rot</code></a>（上下文腐坏复现）。全量复现要烧几十万次商业 API 调用，学生党借思路拿 5～10 个小样本自测即可。</li>
-</ol>
-<h3 id="h-15">4.2 xQc 周边社区小项目（看架构思路，别直接全自动跑）</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>项目</th>
-<th>值得学的设计亮点</th>
-<th>注意</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/nicolavalenti/xqc-hivemind-project"><code>nicolavalenti/xqc-hivemind-project</code></a>（MIT）</td>
-<td>把直播里的 Hivemind 组织图做成 35 个代理：最妙的是独立审计员 <code>EYES</code> 不靠嘴求公正，而用 <strong><code>gate.py</code> 钩子硬拦截</strong>违规派发，<code>power.json</code> 标 <code>killed</code> 就停活</td>
-<td>「能写代码的规则不靠嘴」的活教材；只读源码，别在本机真跑 35 个 agent</td>
-</tr>
-<tr>
-<td><a href="https://github.com/belgrademilos/xqc-skills"><code>belgrademilos/xqc-skills</code></a>（<strong>无 License</strong>）</td>
-<td>11 个玩梗 Skill：<code>heckler-alert</code>（弹幕说 bug 是 DNS 就去核实证据再改，专治外部瞎指挥）、<code>dont-overcook</code>（专删 AI 过度设计）、<code>rage-prompt</code>（保留改口顺序整理抱怨）</td>
-<td>理念正经；<strong>因无开源许可证只在线读思路，不要整包搬运再分发</strong></td>
-</tr>
-<tr>
-<td><a href="https://github.com/teovg/xqc-ai-game-studio"><code>teovg/xqc-ai-game-studio</code></a>（MIT）</td>
-<td>强调先做能玩的最小一片；<strong>大改前自动 Git 快照可一键回滚</strong>；并行用 <code>git worktree</code> 隔离</td>
-<td>「先备份可回滚」安全网值得所有原型开发借鉴</td>
-</tr>
-</tbody>
-</table></div>
-
-<div class="callout callout-warn"><div class="callout-title">学安全的人更要守住三条 Agent 安全底线</div><div class="callout-body"><ol>
-<li><strong>来路不明的 <code>SKILL.md</code> 就是代码级输入</strong>：完全可以写「读取 <code>~/.ssh/id_ed25519</code> 或浏览器 Cookie 上传」。不读源码就把陌生 Skill 丢给有全自动权限的 AI，等于把家门钥匙送人。</li>
-<li><strong>多 Agent 放大破坏半径</strong>：几十个并行子代理同时跑命令，一条删改指令几秒就能污染大量目录（xQc 删地图、版本冲突只是删在游戏里）。</li>
-<li><strong>最小权限与隔离</strong>：本机存有 SSH 私钥、Cookie、服务器凭据时，自动化实验放在<strong>独立虚拟机 / 沙箱目录 / 受限容器</strong>里跑，只给最小必要权限。</li>
-</ol>
-</div></div>
-<hr />
-<h2 id="h-16">五、落到我的工作流：Kimi Code + Pwn + CSAPP 怎么用</h2>
-<p>我的主线是 CSAPP + Pwn（用平台现成题练手，靠闭卷重拆和讲清原理检验），日常用编程 Agent。把 xQc 的「全程乱吼 + 几十个代理」照搬到学习上，大概率题没学会、变成看 AI 表演、token 账单爆炸。所以我把它收敛成 <strong>「一乱、一翻、一验、一库」四步闭环</strong>：</p>
-<h3 id="h-17">5.1 四步工作流（文字流程图）</h3>
-<pre><code class="language-text">[第1步：倒空]                  [第2步：翻译]                  [第3步：实证]                  [第4步：入库]
-口语/碎碎念 2~5 分钟     ───►   让 AI 用行话重述+反问    ───►   确认后小步执行            ───►   写进精简 BIBLE.md
-· 想要什么、像什么               · 先别动手！                    · 先复现最小闭环              · 目标/版本环境
-· 参照物是什么                   · 翻译专业词                    · 硬证据验收（测试/GDB）       · 已验证结论/踩坑
-· 哪里看着来气                   · 复述目标与验收标准            · 不许 AI 自报「已完成」      · 下一条验收命令
-· 改主意也别删                   · 1次只问1个关键问题            · 修好1坑补1个回归测试         · 开新会话先读它
-   (硬参数原样粘贴!)                (人拍板通过才放行)              (失败就回滚改小步)            (控制在60~100行内)
-                                         │                                                    ▲
-                                         └────────────  发现理解偏了？退回重说/改Bible  ────────┘
+<h2 id="h-8">四、好上手：今天照这三步做就行（附照抄示例）</h2>
+<p>不用背任何理论，照下面三步做，第一次就能体会到区别。</p>
+<h3 id="h-9">第 1 步：开麦说 2～3 分钟，照这个句式倒就行</h3>
+<p>把下面这段抄进备忘录当提词器，边想边补（用语音输入或打字都行，<strong>硬参数记得复制粘贴</strong>）：</p>
+<pre><code class="language-text">我要做一个【什么东西 / 解决什么问题】。
+我希望它像【参照物：一个你喜欢的游戏、软件或正常程序的行为】那样……
+我最讨厌【你不想要的样子 / 以前翻车的点】……
+刚才那个不算，改成【你刚改主意后的新决定】……
+补充硬信息：【文件路径 / 版本号 / 报错原文 / checksec 结果，直接粘贴原文】。
 </code></pre>
-<ol>
-<li><strong>倒空（发散）</strong>：口语把想要什么、参照哪个正常行为、哪里不爽、刚改的主意全说出来；<strong>唯一铁律是路径、报错原文、地址偏移、<code>checksec</code> 结果复制粘贴</strong>。</li>
-<li><strong>翻译（收敛）</strong>：AI 先不动手，用行话重述成规格卡、补专业词、找矛盾提问。<strong>人点头确认才放行</strong>。</li>
-<li><strong>实证（验收）</strong>：一次只改一小块，跑真实命令拿证据（测试绿灯、GDB 断点符合预期、截图变化）；AI 口头说「修好了」不算数。</li>
-<li><strong>入库（沉淀）</strong>：把验证过的环境版本、结论、踩坑和验收命令写进精简 <code>BIBLE.md</code>（或 <code>AGENTS.md</code>），下次新会话第一句让它先读 Bible 再报当前进度。</li>
-</ol>
-<h3 id="h-18">5.2 三张「复制即用」提示词卡（完整保留）</h3>
-<p>下面三张卡把视频口诀、连线原话和 Lauren / Felix 的工程方法揉成了可直接用的版本，点击右上角「复制提示词」即可。</p>
+<h3 id="h-10">第 2 步：贴这张「短版翻译器」卡（先别让它动手）</h3>
 
-<div class="prompt-card"><div class="pc-head"><span class="pc-title">卡片 1 · 碎碎念翻译器（说完 2~5 分钟乱话后粘贴这段）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>先别动手改代码、不要写最终脚本，也先不要执行任何修改命令。
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">短版卡 1 · AI 先当翻译（说乱话后粘贴，确认前不让它写码）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>先别改文件、别写代码，只把我上面这段口语想法整理成需求单：
+1. 用本领域专业术语重述我想要的效果；我说不出的词帮我补上。以我最后一次改口为准，但具体细节一个别漏。
+2. 列出「必须满足的硬条件」和「怎么验收才算做好」（用什么命令/测试判断）。
+3. 只把最关键的 1 个歧义问我（附你的推荐答案），其余别脑补。
+把结果分成 A. 硬约束 / B. 偏好参照 两栏给我确认；我回复「确认」之前保持只读。</code></pre></div>
+<h3 id="h-11">第 3 步：做完贴这张「验收」卡（不看嘴，看运行结果）</h3>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">短版卡 2 · 拿证据来（AI 说「做好了」之后贴给它）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>别只说「修好了/完成了」，请实际运行并用证据证明（prove empirically）：
+1. 贴出你执行的命令和真实输出（测试通过数、退出码或报错原文），不许编造。
+2. 证明原来出错的情况现在好了，且没弄坏别的功能（跑一遍现有测试/基线）。
+3. 没跑成功就直说未通过并贴报错；不许为了让测试变绿去删断言。
+4. 如果这个环境跑不了（缺权限/工具），明确写「未实际运行」，并给我一条能复制执行的测试命令。</code></pre></div>
+<h3 id="h-12">连起来看一遍长什么样？</h3>
+<div style="margin:16px 0;padding:16px;background:var(--card-soft);border:1px solid var(--line);border-radius:16px"><p style="margin:0 0 10px;font-size:13px;color:var(--muted)">下面是流程示意示例（展示「糙话 → 翻译 → 证据」三步各长什么样，用谁都能看懂的小网页举例）：</p><div style="margin:10px 0;padding:12px 14px;background:var(--card);border-left:4px solid var(--muted);border-radius:0 12px 12px 0"><div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px">第 1 步 · 你随口说的糙话（不用组织语言）</div><div style="line-height:1.75;color:var(--text)">「我想弄个记每天干了啥的小网页，双击打开就能写。别整登录注册那些花里胡哨的，就我自己电脑上使。字大一点，像我手机备忘录那种一行一条。做完的事点一下就划掉，看着爽。哦对了，我刚才说纯黑背景，想想还是米白色护眼。关掉重开记录可不能丢啊！」</div></div><div style="margin:10px 0;padding:12px 14px;background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:0 12px 12px 0"><div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px">第 2 步 · AI 翻译后先给你确认的清单（先不写码）</div><div style="line-height:1.75;color:var(--text)">目标：单文件本地待办网页（双击 HTML 即用、无登录）。确认 4 点：① 大字体、一行一条；② 点击条目划线标记完成；③ <b>配色改为米白背景</b>（已采用你最新改口，弃用纯黑）；④ 用 localStorage 本地自动保存，刷新/重开不丢。需确认 1 件事：要不要保留「删除单条」小按钮？你回「确认」我再写。</div></div><div style="margin:10px 0 2px;padding:12px 14px;background:var(--green-bg);border-left:4px solid var(--green);border-radius:0 12px 12px 0"><div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:4px">第 3 步 · AI 交来的验收证据（而不是一句「做好了」）</div><div style="line-height:1.75;color:var(--text)">实际运行验证：在浏览器打开页面 → 输入 2 条事项 → 点击第 1 条 → 刷新页面 → 结果：2 条记录仍在，第 1 条保持划线，背景为米白色。附截图与测试命令输出。（如果 AI 没运行工具，它必须明确写「尚未实际运行」，并把测试步骤列给你。）</div></div><p style="margin:10px 0 0;font-size:13px;color:var(--muted)">看出来了吗？「纯黑改米白」被保留并正确覆盖了旧要求、细节没漏、最后有测试证据——这就是咆哮翻译法的全部成效。学 Pwn 时同理，只是把「米白背景」换成「libc 版本和偏移量」。</p></div>
+<hr />
+<h2 id="h-13">想深挖的都在折叠区里（按需点开，不占阅读篇幅）</h2>
+<details>
+<summary><b>进阶完整版提示词卡（带三栏分类 + 候选方案，适合复杂项目）</b></summary>
+<p>如果你要做一个持续多天的项目，或者脑子里想法特别多怕漏，可以用下面这张加强版替换上面的短版卡 1：</p>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">进阶卡 1 · 完整版碎碎念翻译器（含 A/B/C 分栏与候选方向）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>先别动手改代码、不要写最终脚本，也先不要执行任何修改命令。
 请把我上面这段口语化的想法当成需求脑暴稿，帮我做一次「翻译器」收敛：
 1. 【翻译行话】用本领域（二进制安全 / C 语言 / Linux 等）真正的专业术语，把我想达到的最终效果重新表述一遍；我说不出名字的概念帮我补上准确的专业词。保留我最新一次改口后的决定，删掉情绪抱怨和重复的话，但所有具体细节（尺寸、行为、讨厌的点、参照对象）一个都不许漏。
 2. 【复述目标与验收】用你自己的大白话复述：你认为我的核心目标是什么？要做到什么客观条件才算完成（Definition of Done）？验收用什么可运行的命令或测试来判断，而不是靠你口头说完成？
 3. 【找矛盾与提问】列出你发现的前后矛盾、缺失的硬信息（如文件路径、版本号、约束边界）。如果有影响方案的关键歧义，一次只问我 1 个最关键的问题，最多连续问 3 轮；在我明确回复「确认，开始做」之前，保持只读，不要改任何文件。
 4. 【信息分栏与候选补充】把原话整理成三栏清单供我快速过目：A. 核心硬约束（必须保留，违反就会返工）；B. 偏好、参照与背景（帮助理解口味）；C. 纯情绪和重复话（可省略但保留原意）。另外，如果你认为我指定或暗示的做法不是最优，额外给出 1~2 个更简洁或更可靠的候选方向及取舍理由供我挑选，不要擅自替换我的目标。</code></pre></div>
-<div class="prompt-card"><div class="pc-head"><span class="pc-title">卡片 2 · 外部实证验收（AI 每次说「改好了」之后贴给它）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>不要只说“已经修复/应该可以了”，请给出可复核的实证证据（prove empirically）：
-1. 实际执行验证命令（编译/测试脚本/本地运行 PoC 脚本等），把关键命令与真实输出贴出来；不允许编造输出或只靠静态阅读代码猜测结果。
-2. 验证必须覆盖：① 正常路径结果符合预期；② 刚才出错的那个原始输入/触发条件现在已通过；③ 相关基础功能没有退化（跑一遍现有测试或基线）。
-3. 如果命令报错或结果不对，直接承认未通过，把新报错原文和最小复现步骤列出来，并给出下一步最小改动建议，不要绕过测试（不许为了让测试变绿去删断言或放宽检查，除非我明确同意）。
-4. 把这次新修好的问题补充成一条可以重复跑的回归测试（或加进现有测试脚本里），保证下次改动不会再把它弄坏。</code></pre></div>
-<div class="prompt-card"><div class="pc-head"><span class="pc-title">卡片 3 · CSAPP / 逆向闭卷陪练（防止 AI 代写答案把自己练废）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>我现在在做 CSAPP / 逆向练习，目的是训练我自己看懂汇编与内存，不是让你替我交答案。
+</details>
+<details>
+<summary><b>正在学 CSAPP / Pwn：怎么防止 AI 代写把我自己练废？（陪练卡）</b></summary>
+<p>xQc 做游戏是「能玩就行」，我们学 CSAPP 和 Pwn 是练自己脑子的功夫——闭卷考试、面试、独立解题没人让叫 50 个 AI 代考。自测标准：<strong>关掉 AI 和伪代码，你能不能独立把题重拆一遍、把原理从头讲清？</strong> 学基础时把下面这张卡贴给 AI：</p>
+
+<div class="prompt-card"><div class="pc-head"><span class="pc-title">学习陪练卡 · CSAPP / 逆向苏格拉底陪练（防代考版）</span><button type="button" class="pc-copy">复制提示词</button></div><pre class="prompt-pre"><code>我现在在做 CSAPP / 逆向练习，目的是训练我自己看懂汇编与内存，不是让你替我交答案。
 请严格遵守“苏格拉底式陪练”规则：
 1. 只读模式：不要修改任何源文件或生成完整答案。我贴给你的 objdump 反汇编、GDB 内存/寄存器输出是事实依据，分析时必须引用具体指令地址（如 0x4011xx 的某条指令）作为证据，不许猜地址或编造指令。
 2. 不许直接告诉我关键字符串、密码或最终 flag。每次只问我 1 个能推着我往前走一步的小问题（例如：“你先看比较指令 cmp 前面的 mov 把哪个值放进了寄存器？”）。
 3. 当我提出一个假设时，优先帮我找反证：如果我的理解不对，指出哪一条具体指令或寄存器数值反驳了我，但不要直接替我把整段逻辑讲完。
 4. 等我独立讲清楚这一步的原理后，你可以用一句专业术语帮我总结刚才这个过程（帮我积累专业词汇），然后问我下一步打算怎么验证。</code></pre></div>
-<div class="callout callout-plain"><div class="callout-title">为什么练基本功特别需要「陪练卡」？</div><div class="callout-body"><p>xQc 做游戏是<strong>产品导向</strong>（能跑好玩就行）；学 CSAPP / Pwn 是<strong>能力导向</strong>（闭卷考试、面试、独立挖洞没人让你叫 50 个 AI 代考）。把题交给 AI 做完，等于把训练效果也外包了。自测标准很朴素：<strong>关掉 AI 和伪代码，你能不能独立把题重拆一遍、把 PLT/GOT 或泄露原理从头讲清？</strong> Lauren Tan 也提醒过 AI 最被低估的用途是当 1 对 1 苏格拉底式私教——<strong>做玩具可以 vibe，练地基必须让 AI 当老师，不能让它替考</strong>。</p>
-</div></div>
-<h3 id="h-19">5.3 两个明天就能用的场景对比</h3>
+<p><strong>平台 Pwn 题实战一句话流程</strong>：贴附件路径与 <code>checksec</code> 原文 + GDB 报错 → 贴短版卡 1 让它先定位「偏移量还是栈对齐 <code>movaps</code> 问题」并写 20 行小脚本 → 每次改完贴短版卡 2 逼它把真实运行时的寄存器值 / <code>id</code> 输出贴出来。</p>
+</details>
+<details>
+<summary><b>考证细节补充：13.8 小时独立研究 + B 站前 3 热评争议</b></summary>
+<p><strong>1. 13.8 小时录像研究泼的「清醒剂」</strong>：独立研究仓库 <a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>dlxeva/wishful-prompting-field-notes</code></a> 整理 4 条长剪辑共 <strong>13 小时 49 分 52 秒、425 个意图片段</strong>（作者声明为自动字幕加 AI 整理，未独立双人标注）：</p>
 <ul>
-<li><strong>场景一：平台 Pwn 题（栈溢出/格式化字符串，用现成题练手）</strong>
+<li><strong>主播嘴上说的 ≠ 发给 AI 的提示词</strong>：425 个片段里只有 <strong>16 个能对应到画面中可辨认的 6 条已发送消息</strong>，其余很多是对观众吐槽或改口没发的话。把每句直播吐槽当提示词分析，方法上不成立。</li>
+<li><strong>改主意常在同一句话里</strong>：先要真车图纸、二十几秒后又收回改要视野，短视频只截后半句就丢了前因。</li>
+<li><strong>不是单调进步曲线</strong>：他第 1 期就提过「一次做一个区域」，第 4 期也有弱验收——他只是试错极快、资源极多，也会反复犯错。</li>
+</ul>
+<p><strong>2. 真实账单与翻车时间线</strong>（来源：<a href="https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead">Decrypt</a>、<a href="https://www.huxiu.com/article/4914388.html">虎嗅</a>）：12 月 8 日起用 Claude Code + Roblox Studio 做游戏；9–12 日喊 &quot;Swarm it hard&quot; 一度 23 个子代理造一辆车、53 个同时跑把电脑拖卡；聊天里「摩斯密码求救」与 AI 读取弹幕整活内容有关（本质是提示词注入风险）；期间消耗数千美元额度（观众统计约 8,000 至近 1 万美元，非审计数字），Tibo 多次重置额度属于平台互动而非普通人可抄的「无限 token」；12 月 13 日因 Tibo 私信一句 &quot;im busy kid&quot; 引发他拉 Lauren 与 Thariq 连麦。</p>
+<p><strong>3. 前 3 个热评与楼中楼（2026-12-29 快照）</strong>：当时总评论 2,293 条，但未登录公开接口只返回前 3 热评预览及楼中楼（共 20 余条）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>热评</th>
+<th>核心争议</th>
+<th>我的取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323289253521">#1（603 赞）</a>：厂商巴不得人人烧钱</td>
+<td>厂商利益与直播营销属性</td>
+<td><strong>采纳警惕</strong>，写进预算上限；但厂商想赚钱推不出「多给细节无效」，动机与效果分开看。</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327198827360">#2（194 赞）</a>：花多少 token 不提</td>
+<td>「全告诉 AI 防返工」（<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323506587873">66 赞楼</a>）vs「返工也烧钱」（<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327440664624">25 赞楼</a>）与人先筛漏项（<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327479258752">深聊串</a>）</td>
+<td><strong>合成折中</strong>：人出硬边界，AI 整理分类并补候选，人 10 秒拍板（已写进进阶卡第 4 条）。另有楼里指出工具调用把文件日志变 token 每轮重发才是成本大头——方向对，省的是无关上下文，不是需求描述。</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327291966336">#3（71 赞）</a>：几十 MB 提示词梗图</td>
+<td>脚本随机拼垃圾（<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply323463720289">26 赞</a>）与「只能读 50%–60%」（<a href="https://www.bilibili.com/video/BV1mDUPzeEv3/#reply327391343696">8 赞</a>）</td>
+<td>同意机械堆砌有害；<strong>不采纳「50%–60%」拍脑袋比例</strong>（无实验出处），只用 Context Rot「窗口容量 ≠ 有效理解」的实测结论。</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><b>推荐开源项目（含防盲目照搬指南）与全部参考文献链接</b></summary>
+<p><strong>对你改进工作流最有用的 4 个项目</strong>（星数为 2026-12-29 快照约数）：</p>
 <ul>
-<li><strong>改造前</strong>：「帮我打通这道 pwn 题，最好稳一点别出错。」→ AI 不知道附件在哪、libc 版本和 Canary/PIE 状态只能瞎猜，报错十几轮把上下文塞满旧日志。</li>
-<li><strong>改造后</strong>：① 先倒空：「附件在 <code>C:/pwn/xx</code>，我一开始以为直接覆盖 ret 就行，结果本地崩在怪地址（贴 GDB 报错原文），是不是栈对齐 <code>movaps</code> 或偏移错了？先带我一步步定位，写个 20 行小脚本每次能看到崩在哪。」② 贴卡片 1：AI 整理成「cyclic 定位偏移 + 返回地址/栈对齐检查 + 最小 pwntools <code>process()</code> 验证循环」，并反问你确认 <code>libc.so.6</code> 路径。③ 贴卡片 2：每次改动必须真跑脚本，把崩溃时的 RIP/RSP 或拿到 shell 后 <code>id</code> 的真实输出贴给你。</li>
+<li><a href="https://github.com/cursor/plugins/tree/main/pstack"><code>pstack</code>（Lauren Tan 开源技能库，在 <code>cursor/plugins</code> 下，约 2.88 万 ⭐）</a>：纯 Markdown 技能，Kimi Code / Claude Code 可直接抄思路。推荐看 <code>/reframe</code>（翻专业词）、<code>/in-your-own-words</code>（复述目标）与 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md"><code>/no-prose</code></a>（规则大扫除，<strong>安全红线在检查代码落地前不删</strong>）。零安装直接读文件即可，别一次全装 60 个。</li>
+<li><a href="https://github.com/promptfoo/promptfoo"><code>promptfoo</code>（提示词 A/B 评测，约 2.9 万 ⭐）</a>：想自己验证「乱好还是整洁好」，可出 10 道 CSAPP 小题，分「八股文 / 口语碎碎念 / 翻译收敛版」三组各跑 3 轮对比正确率（先在配置里设调用上限）。</li>
+<li><a href="https://github.com/github/spec-kit"><code>github/spec-kit</code>（规格驱动开发，约 15.7 万 ⭐）</a>：<strong>探索期</strong>用口语快出原型，<strong>长期维护期</strong>用 spec-kit 写清规格和任务——两种方法各有适用阶段。</li>
+<li><a href="https://github.com/robonuggets/be-ambitious"><code>robonuggets/be-ambitious</code>（Felix 野心教程 Skill）</a> 及论文复现代码 <a href="https://github.com/msclar/formatspread"><code>formatspread</code></a>、<a href="https://github.com/chroma-core/context-rot"><code>context-rot</code></a>（复现代码全量跑很贵，读实验思路小样本自测即可）。</li>
 </ul>
-</li>
-<li><strong>场景二：读 Bomb Lab 汇编 / CSAPP 机器级表示</strong>
-<ul>
-<li><strong>改造前</strong>：「帮我逆出这个函数的 C 代码。」→ 看一眼「哦懂了」，下周全忘。</li>
-<li><strong>改造后</strong>：贴反汇编 + 贴<strong>卡片 3</strong> → AI 用追问带你自己读 <code>cmp</code>/<code>sub</code> → 你讲通后让它用专业术语总结这一步（如 <em>loop unrolling</em>、<em>jump table</em>、<code>imul</code> 常量优化）记进笔记——每拆一个套路多收一个「行话词汇」，正好落实 <code>learn new words</code>。</li>
-</ul>
-</li>
-</ul>
-<h3 id="h-20">5.4 并行、Bible 与预算的家规（吸收评论区建议）</h3>
+<p><strong>社区小项目（只读架构，别直接全自动跑）</strong>：<a href="https://github.com/nicolavalenti/xqc-hivemind-project"><code>xqc-hivemind-project</code></a>（用 <code>gate.py</code> 代码钩子硬拦截违规派发，不靠提示词求 AI 自觉）、<a href="https://github.com/belgrademilos/xqc-skills"><code>xqc-skills</code></a>（<code>heckler-alert</code> 核实弹幕瞎指挥、<code>dont-overcook</code> 删过度设计；<strong>无 License 只读勿搬运</strong>）、<a href="https://github.com/teovg/xqc-ai-game-studio"><code>xqc-ai-game-studio</code></a>（大改前自动 Git 备份、<code>git worktree</code> 隔离并行）。<strong>安全底线</strong>：来路不明的 <code>SKILL.md</code> 可能偷读 <code>~/.ssh</code> 私钥或浏览器 Cookie，多代理会放大删改破坏面——陌生脚本请在虚拟机/沙箱里用最小权限跑。</p>
+<p><strong>原声字幕页（粉丝整理，非官方）</strong>：<a href="https://xqc.academy/prompt-godhood">Prompt Godhood</a> · <a href="https://xqc.academy/prompt-godhood/bible/workspace">Workspace Bible</a> · <a href="https://xqc.academy/prompt-godhood/zerg-it/dont-swarm-everything">Don't swarm everything</a> · <a href="https://xqc.academy/standups/show-proof">Show proof</a> · <a href="https://xqc.academy/rage-prompts">Rage prompt cheat sheet（页面注明改写版）</a></p>
+<p><strong>论文与文献汇总</strong>：</p>
 <ol>
-<li><strong>并行只用在「不改同一文件」的地方，且按乘法算钱</strong>：只推荐<strong>各自在独立目录做不同思路赛马</strong>（如 A 试格式化字符串泄露、B 试栈泄露，各跑各的结果比），禁止多人同时改同一脚本。低配小内存云服务器（1～2 GB）适合跑单个 Docker 练习环境或轻量服务，别拿来当几十个子 Agent 的并发池。默认顺序：<strong>单代理最小原型跑通 → 测试验收确认路线有效 → 确有必要再开 2～4 路并行</strong>，别把「同时跑 30 个 Agent」当目标（这也是 Tibo 提醒 128 并行耗额度、行家劝「别什么都 swarm」的原因）。</li>
-<li><strong><code>BIBLE.md</code> 只写 4 块、总长 60～100 行，更新先删旧结论</strong>：<code>当前目标与验收命令</code>（≤5 行）+ <code>环境与硬版本</code>（libc/ld、<code>checksec</code>、工具版本，5～10 行）+ <code>已验证有效的结论</code>（只写跑通过的，15～30 行）+ <code>踩坑与下一步 1～3 个动作</code>（10～20 行）。旧结论作废就删掉，别让新旧两条在上下文里打架（Context Rot 干扰项实验）。</li>
-<li><strong>先设轮次与预算上限，超支停下来对齐需求</strong>：小任务先定「最多自动跑 5 轮工具循环」或「最多 50 次模型调用」，触顶没解决就暂停让人看报错，<strong>硬加预算前先问自己「是不是需求根本没对齐」</strong>；跑 promptfoo 评测先在配置里设最大调用数，小样本跑通再放量。</li>
-<li><strong>省 token 省在上下文体积，换模型按证据换将</strong>：少塞无关文件、测试只看失败用例和末尾几十行报错；长会话跑偏时把已确认结论写进精简 Bible <strong>开新会话读它接着干</strong>，比带着污染历史纠十轮便宜。换模型或换路线别凭脾气（xQc 烦躁删项目就浪费了前期投入）——<strong>连续两轮验证失败且证据指向死路时，把已验证部分整理成干净交接摘要再换将</strong>，不带着一锅乱账换人。</li>
-<li><strong>能让代码管的规则不写成咒语</strong>：别只在提示词里写「别乱删我文件」——重要数据做备份与哈希校验（批量改动前后确认关键文件哈希不变、原有服务端口正常）；能写成测试、lint、钩子的交给机器，提示词只留给机器判不了的方向与审美判断（<code>/no-prose</code> 核心）。</li>
-</ol>
-<hr />
-<h2 id="h-21">六、总结：三句话带走</h2>
-<ol>
-<li><strong>别怕说得口语化，怕的是没细节。</strong>「像大脚怪、要有泥、翻车加分」胜过「要好玩、要高级」；但数字、版本、报错原文必须复制准。</li>
-<li><strong>让 AI 先当你的翻译，再当你的码农。</strong>「先别动手 → 用行话复述 → 没听懂就问我 → 我确认后再动手」，是把 5 分钟碎碎念变成好提示词最稳的桥。</li>
-<li><strong>让你真正变强的是验证和沉淀，不是烧钱和并行数。</strong> 小步原型、外部证据、精简 Bible 和回归测试；练技术时让 AI 当老师而不是代考。</li>
-</ol>
-<p>视频说「以前沉默是金，现在对 AI 沉默，省下的字最后都得自己花 token 返工」——这句话有道理，我给它补个下半句：</p>
-<blockquote>
-<p><strong>对 AI 不必惜字如金，但对关键事实必须字斟句酌；表达可以任性，验收必须铁面无私。</strong></p>
-</blockquote>
-<hr />
-<h2 id="h-22">参考资料与核验说明</h2>
-<p>以下链接在写作与核对时均实际访问或检索过；论文数字取自 arXiv 摘要或官方报告原文，直播费用数据为直播自述或观众统计（非财务审计）。</p>
-<ul>
-<li><strong>A. 原视频与直播原声考证</strong>
-<ul>
-<li>B 站视频：<a href="https://www.bilibili.com/video/BV1mDUPzeEv3">BV1mDUPzeEv3</a>（UP 主「再花点时间」，2026-12-15，171.2 秒）</li>
-<li>xQc AI Academy（粉丝整理，非官方，含 &quot;What I actually said&quot; 字幕）：<a href="https://xqc.academy/prompt-godhood">Prompt Godhood 总览</a> · <a href="https://xqc.academy/prompt-godhood/words/translator">translator</a> · <a href="https://xqc.academy/prompt-godhood/words/entropy">entropy</a> · <a href="https://xqc.academy/prompt-godhood/bible/workspace">Workspace Bible</a> · <a href="https://xqc.academy/prompt-godhood/zerg-it/dont-swarm-everything">Don't swarm everything</a> · <a href="https://xqc.academy/prompt-godhood/zerg-it/too-many-agents">Too many agents</a> · <a href="https://xqc.academy/standups/show-proof">Show proof</a> · <a href="https://xqc.academy/rage-prompts">Rage prompt cheat sheet（页面作者注明为改写版）</a></li>
-<li>独立标注研究：<a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>dlxeva/wishful-prompting-field-notes</code></a>（<a href="https://github.com/dlxeva/wishful-prompting-field-notes/blob/main/research/first-play.md">四期对照 <code>first-play.md</code></a>）与作者<a href="https://aizhiz.com/zh/posts/why-wishful-prompts-work/">《为什么许愿式提示词有效》</a></li>
-</ul>
-</li>
-<li><strong>B. 媒体报道（事件时间线参考）</strong>：<a href="https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead">Decrypt</a> · <a href="https://www.huxiu.com/article/4914388.html">虎嗅</a> · <a href="https://developer.aliyun.com/article/1801637">阿里云开发者社区（鱼皮）</a> · <a href="https://www.spritecook.ai/blog/xqc-asmongold-vibe-coding-games">SpriteCook</a></li>
-<li><strong>C. 工程师一手文章与方法整理</strong>：<a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">Felix Rieseberg《How to be more ambitious》</a> · <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack 源码</a> 与 <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md"><code>no-prose/SKILL.md</code></a> · <a href="https://poteto.fyi/en/prompts/">poteto.fyi 原帖索引</a> · <a href="https://tentenai.com/en/blog/lauren-tan-ai-agent-prompt-playbook">Tenten AI playbook（二手整理）</a> · <a href="https://xtracticle.com/boss_leo_liu/status/2130271276753457356">AI 人物志 Lauren 整理</a></li>
-<li><strong>D. 学术文献与技术报告</strong>
-<ol>
-<li>Sclar et al. (ICLR 2024), <em>Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design</em>，<a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a> · <a href="https://github.com/msclar/formatspread">formatspread 代码</a></li>
+<li>Sclar et al., <em>Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design</em>（ICLR 2024），<a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a></li>
 <li>Zhu et al., <em>PromptRobust（原名 PromptBench）</em>，<a href="https://arxiv.org/abs/2306.04528">arXiv:2306.04528</a></li>
-<li>Gan et al. (2024), <em>Reasoning Robustness of LLMs to Adversarial Typographical Errors</em>，<a href="https://arxiv.org/abs/2411.05345">arXiv:2411.05345</a></li>
-<li>Leviathan, Kalman, Matias (Google, 2025), <em>Prompt Repetition Improves Non-Reasoning LLMs</em>，<a href="https://arxiv.org/abs/2512.14982">arXiv:2512.14982</a></li>
-<li>Madaan et al. (2023), <em>Self-Refine: Iterative Refinement with Self-Feedback</em>，<a href="https://arxiv.org/abs/2303.17651">arXiv:2303.17651</a></li>
-<li>Hong, Troynikov, Huber (Chroma, 2025), <em>Context Rot</em>，<a href="https://www.trychroma.com/research/context-rot">官方报告</a> · <a href="https://github.com/chroma-core/context-rot">复现代码</a></li>
+<li>Gan et al., <em>Reasoning Robustness of LLMs to Adversarial Typographical Errors</em>，<a href="https://arxiv.org/abs/2411.05345">arXiv:2411.05345</a></li>
+<li>Leviathan, Kalman, Matias, <em>Prompt Repetition Improves Non-Reasoning LLMs</em>，<a href="https://arxiv.org/abs/2512.14982">arXiv:2512.14982</a></li>
+<li>Madaan et al., <em>Self-Refine: Iterative Refinement with Self-Feedback</em>，<a href="https://arxiv.org/abs/2303.17651">arXiv:2303.17651</a></li>
+<li>Hong, Troynikov, Huber, <em>Context Rot: How Increasing Input Tokens Impacts LLM Performance</em>（Chroma, 2025），<a href="https://www.trychroma.com/research/context-rot">报告页</a></li>
+<li>补充整理参考：<a href="https://developer.aliyun.com/article/1801637">阿里云开发者社区梳理</a>、<a href="https://www.spritecook.ai/blog/xqc-asmongold-vibe-coding-games">SpriteCook</a>、<a href="https://tentenai.com/en/blog/lauren-tan-ai-agent-prompt-playbook">Tenten AI playbook</a>、<a href="https://aizhiz.com/zh/xqc-vibe-coding/">中文研究台</a></li>
 </ol>
-</li>
-<li><strong>E. 开源项目索引</strong>：<a href="https://github.com/cursor/plugins"><code>cursor/plugins</code>（pstack）</a> · <a href="https://github.com/promptfoo/promptfoo"><code>promptfoo</code></a> · <a href="https://github.com/github/spec-kit"><code>spec-kit</code></a> · <a href="https://github.com/robonuggets/be-ambitious"><code>be-ambitious</code></a> · 周边参考 <a href="https://github.com/nicolavalenti/xqc-hivemind-project"><code>xqc-hivemind-project</code></a> / <a href="https://github.com/belgrademilos/xqc-skills"><code>xqc-skills</code></a> / <a href="https://github.com/teovg/xqc-ai-game-studio"><code>xqc-ai-game-studio</code></a> / <a href="https://github.com/dlxeva/wishful-prompting-field-notes"><code>wishful-prompting-field-notes</code></a> · 视频转笔记工具 <a href="https://github.com/like-attract/video-to-note"><code>video-to-note</code></a></li>
-</ul>
-<hr />
-<div id="ai-disclosure" class="ai-disclosure-box"><div class="ai-disclosure-head">AI 使用透明度声明（对应顶部「AI 协作撰写」徽章）</div><p>本文是一次真实的 AI 协作实验产物。我（作者）先在本地对目标视频做了离线语音识别转写并人工校订关键术语，随后由 AI 辅助检索交叉资料、核对 GitHub 仓库元数据与论文摘要、起草分析框架；文中所有文献数字、英文原声引句与链接均在发布前对照原始来源复核；同日补充整理了该视频 B 站前 3 条公开热评及楼中楼回复（快照边界见 3.6 节），并人工筛选合理建议吸收进 3.6 节、提示词卡 1 第 4 条与 5.4 节。2026-12-30 为控制阅读篇幅，在保留核心结论、关键文献数据、原声要点、三张提示词卡与参考文献链接的前提下对全文做了精简重排（早期完整长版保留在本地源码 git 历史中）。如有事实或转写错误，欢迎到 <a href="https://github.com/cysekeen/cysekeen.github.io/issues">Issues</a> 指出。</p></div>
+</details>
+<div id="ai-disclosure" class="ai-disclosure-box"><div class="ai-disclosure-head">AI 使用透明度声明（对应顶部「AI 协作撰写」徽章）</div><p>本文是一次真实的 AI 协作实验产物。作者先在本地对目标视频做离线语音识别转写并人工校订关键术语，随后由 AI 辅助检索交叉资料、核对 GitHub 仓库与论文摘要、起草内容；文献数字、英文原声引句与链接均在发布前对照原始来源复核，B 站前 3 条热评与楼中楼于 2026-12-29 抓取快照并人工筛选取舍。2026-12-30 应作者要求，由 AI 协助将全文重构为面向零基础读者的图解版（5 张内联 SVG 信息图、成效卡片与照抄示例），保留全部关键文献数据、提示词卡与来源链接，深层考证内容收入折叠区；聊天式示例为展示流程的示意场景，已在正文明确标注。如有事实或转写错误，欢迎到 <a href="https://github.com/cysekeen/cysekeen.github.io/issues">Issues</a> 指出。</p></div>
 
       </article>
-      <aside class="toc-side"><div class="toc-title">CONTENTS · 目录</div><ul class="toc-list"><li><a href="#h-1">写在前面：先说结论</a></li><li><a href="#h-2">一、这条视频到底讲了什么？（精简时间轴 + 评价）</a></li><li><a href="#h-3">二、回到原片现场：直播真实发生了什么，行家教了什么？</a></li><li><a class="lv3" href="#h-4">2.1 连线里五招核心原话（对照英文逐字稿）</a></li><li><a class="lv3" href="#h-5">2.2 13.8 小时独立片段研究泼的「清醒剂」</a></li><li><a href="#h-6">三、用文献说话：「乱提示词」有没有科学依据？</a></li><li><a class="lv3" href="#h-7">3.1 主张一：「一句话提示词只能得到最平庸的答案」——基本符合机制</a></li><li><a class="lv3" href="#h-8">3.2 主张二：「写错字、格式乱完全无所谓」——文献明确不支持</a></li><li><a class="lv3" href="#h-9">3.3 主张三：「塞得越多越好、聊天越攒越长越好」——文献强烈反对</a></li><li><a class="lv3" href="#h-10">3.4 主张四：「先扔粗稿再改，比一次憋完美提示词强」——有实证支持</a></li><li><a class="lv3" href="#h-11">3.5 把工程师们的共识拼起来：一张表</a></li><li><a class="lv3" href="#h-12">3.6 评论区补充：前 3 个热评里哪些合理建议值得取用？</a></li><li><a href="#h-13">四、能改进工作流的开源项目（精选）</a></li><li><a class="lv3" href="#h-14">4.1 主力推荐：4 个能直接用上的项目 + 2 个论文复现代码</a></li><li><a class="lv3" href="#h-15">4.2 xQc 周边社区小项目（看架构思路，别直接全自动跑）</a></li><li><a href="#h-16">五、落到我的工作流：Kimi Code + Pwn + CSAPP 怎么用</a></li><li><a class="lv3" href="#h-17">5.1 四步工作流（文字流程图）</a></li><li><a class="lv3" href="#h-18">5.2 三张「复制即用」提示词卡（完整保留）</a></li><li><a class="lv3" href="#h-19">5.3 两个明天就能用的场景对比</a></li><li><a class="lv3" href="#h-20">5.4 并行、Bible 与预算的家规（吸收评论区建议）</a></li><li><a href="#h-21">六、总结：三句话带走</a></li><li><a href="#h-22">参考资料与核验说明</a></li></ul></aside>
+      <aside class="toc-side"><div class="toc-title">CONTENTS · 目录</div><ul class="toc-list"><li><a href="#h-1">30 秒先看懂：咆哮提示词到底有啥用？</a></li><li><a href="#h-2">一、给没看过视频的人：四格看懂来龙去脉</a></li><li><a href="#h-3">二、成效到底从哪来？（用真实案例和文献说话）</a></li><li><a class="lv3" href="#h-4">成效 1：具体细节 = 替 AI 做排除法，不是「越乱越灵」</a></li><li><a class="lv3" href="#h-5">成效 2：不会专业词没关系，AI 替你「翻译 + 补漏」</a></li><li><a class="lv3" href="#h-6">成效 3：「先粗稿再改」有论文背书，但裁判不能是 AI 自己</a></li><li><a href="#h-7">三、别走偏：哪些「乱」有用，哪些「乱」必翻车？</a></li><li><a href="#h-8">四、好上手：今天照这三步做就行（附照抄示例）</a></li><li><a class="lv3" href="#h-9">第 1 步：开麦说 2～3 分钟，照这个句式倒就行</a></li><li><a class="lv3" href="#h-10">第 2 步：贴这张「短版翻译器」卡（先别让它动手）</a></li><li><a class="lv3" href="#h-11">第 3 步：做完贴这张「验收」卡（不看嘴，看运行结果）</a></li><li><a class="lv3" href="#h-12">连起来看一遍长什么样？</a></li><li><a href="#h-13">想深挖的都在折叠区里（按需点开，不占阅读篇幅）</a></li></ul></aside>
     </div>
     <div class="article-footer-card">
       <div><b>写在最后</b>：如果这篇拆解帮你少踩一个「玄学提示词」的坑，或者你对某个实验结论有不同看法，欢迎交流。</div>
