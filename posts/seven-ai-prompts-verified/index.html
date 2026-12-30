@@ -13,7 +13,9 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
   <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/skins.css">
   <script>(function(){try{var t=localStorage.getItem('cysekeen_blog_theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem("cysekeen_blog_skin");if(s!=="terminal"&&s!=="paper"&&s!=="orig")s="orig";document.documentElement.setAttribute("data-skin",s);}catch(e){document.documentElement.setAttribute("data-skin","orig");}})();</script>
 </head>
 <body>
   <div class="read-progress" id="readProgress"></div>
@@ -25,6 +27,7 @@
       </a>
       <nav class="nav" aria-label="主导航">
         <a class="nav-link active" href="../../index.html">首页</a><a class="nav-link" href="../../about/index.html">关于</a><a class="nav-link" href="https://github.com/cysekeen">GitHub</a><a class="nav-link" href="../../feed.xml">RSS</a>
+        <div class="skin-switch" role="group" aria-label="界面风格切换"><button type="button" class="skin-btn" data-skin-pick="orig">原方案</button><button type="button" class="skin-btn" data-skin-pick="terminal">终端</button><button type="button" class="skin-btn" data-skin-pick="paper">手帖</button></div>
         <button type="button" class="theme-toggle" id="themeToggle">深色模式</button>
       </nav>
     </div>
@@ -420,5 +423,6 @@
   </footer>
   <button type="button" class="back-top" id="backTop" aria-label="回到顶部">↑</button>
   <script src="../../assets/site.js"></script>
+  <script src="../../assets/skins.js"></script>
 </body>
 </html>
