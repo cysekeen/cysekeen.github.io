@@ -11,6 +11,8 @@ cysekeen 的个人学习博客：**CSAPP / Pwn 笔记、AI 使用心得与提示
 ```text
 index.html                              # 首页（文章列表、标签筛选、搜索）
 about/index.html                        # 关于页
+videos/index.html                       # 「影像记录」视频栏目首页
+videos/2026-annual-summary/             # 2026 年度切片视频播放页与本地同步媒体文件
 posts/xqc-messy-prompts/index.html      # 第 001 篇博客（网页版，含目录、一键复制提示词）
 posts/seven-ai-prompts-verified/index.html # 第 002 篇博客（7 条提示词逐条核对）
 
